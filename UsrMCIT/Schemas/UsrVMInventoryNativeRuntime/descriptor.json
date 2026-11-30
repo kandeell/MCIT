@@ -1,0 +1,9 @@
+﻿{
+  "Descriptor": {
+    "UId": "8d5333a7-5ced-46ad-8ba7-214d3909380c",
+    "Name": "UsrVMInventoryNativeRuntime",
+    "ModifiedOnUtc": "\/Date(1795944472000)\/",
+    "ManagerName": "ClientUnitSchemaManager",
+    "Caption": "VM Inventory Native Runtime"
+  }
+}
