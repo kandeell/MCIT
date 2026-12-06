@@ -1,0 +1,10 @@
+﻿{
+  "Descriptor": {
+    "UId": "e2a6e38d-d95a-44d0-9f70-6fc63f129fae",
+    "Name": "UsrMCITTechnicalApprovalService",
+    "ModifiedOnUtc": "\/Date(1795962237000)\/",
+    "ManagerName": "SourceCodeSchemaManager",
+    "Caption": "MCIT Technical Approval Service",
+    "DependsOn": []
+  }
+}

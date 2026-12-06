@@ -1,0 +1,10 @@
+﻿{
+  "Descriptor": {
+    "UId": "b81e5ef2-797b-4ed9-8a17-47b9f6e354c8",
+    "Name": "UsrMCITCloseProvisionedRequest",
+    "ModifiedOnUtc": "\/Date(1795995061000)\/",
+    "ManagerName": "ProcessSchemaManager",
+    "Caption": "MCIT Close Provisioned Request",
+    "DependsOn": []
+  }
+}

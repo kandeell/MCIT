@@ -2,43 +2,6 @@
 <Resources Culture="pt-BR">
 	<Group Type="String">
 		<Items>
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Account.Caption" Value="Conta" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityCategory.Caption" Value="Categoria" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityPriority.Caption" Value="Prioridade" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityResult.Caption" Value="Resultado da atividade" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Application.Caption" Value="Aplicação" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Case.Caption" Value="Caso" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Change.Caption" Value="Alterar" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Contact.Caption" Value="Contato" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Contract.Caption" Value="Contrato" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.CurrentActivityId.Caption" Value="Identidade da tarefa" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Document.Caption" Value="Documento" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Duration.Caption" Value="Duração" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.DurationPeriod.Caption" Value="Duração (período)" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ExecutionContext.Caption" Value="Contexto da execução" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.FinApplication.Caption" Value="Aplicação" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Incident.Caption" Value="Incidente" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.InformationOnStep.Caption" Value="Informações sobre o passo" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Invoice.Caption" Value="Fatura" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.IsActivityCompleted.Caption" Value="Atividade concluída" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Lead.Caption" Value="Lead" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Listing.Caption" Value="Listagens" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Opportunity.Caption" Value="Oportunidade" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Order.Caption" Value="Pedido" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.OwnerId.Caption" Value="Proprietário" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Problem.Caption" Value="Problema" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Project.Caption" Value="Projeto" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Property.Caption" Value="Propriedades" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.QueueItem.Caption" Value="Item da fila" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Recommendation.Caption" Value="Recomendação" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Release.Caption" Value="Liberação" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBefore.Caption" Value="Lembrar o proprietário com antecedência" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBeforePeriod.Caption" Value="Lembrar o proprietário com antecedência (período)" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Requests.Caption" Value="Solicitar" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowExecutionPage.Caption" Value="Mostrar a página de execução automaticamente" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowInScheduler.Caption" Value="Mostrar no calendário" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartIn.Caption" Value="Iniciar a execução em" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartInPeriod.Caption" Value="Iniciar a execução em (período)" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.ConsiderTimeInFilter.Caption" Value="Considerar o tempo nos filtros" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.DataSourceFilters.Caption" Value="Filtros da fonte de dados" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.EntitySchemaId.Caption" Value="Objeto" />

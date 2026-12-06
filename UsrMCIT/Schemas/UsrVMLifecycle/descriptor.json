@@ -1,0 +1,14 @@
+﻿{
+  "Descriptor": {
+    "UId": "27debd0d-b510-4f43-bb8c-40dc8ebfdfc2",
+    "Name": "UsrVMLifecycle",
+    "ModifiedOnUtc": "\/Date(1796085791000)\/",
+    "Parent": {
+      "UId": "1bab9dcf-17d5-49f8-9536-8e0064f1dce0",
+      "Name": "BaseEntity"
+    },
+    "ManagerName": "EntitySchemaManager",
+    "Caption": "VM Lifecycle",
+    "DependsOn": []
+  }
+}

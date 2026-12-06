@@ -975,8 +975,30 @@ define("UsrMCITWizardRuntime", ["@creatio-devkit/common"], function(sdk) {
             String(selectedId(parent?.UsrContract)||"").toLowerCase()!==selectedContract.toLowerCase()) {
             throw new Error("Saved request and selected Contract do not match. Reload the draft.");
         }
-        const calculated=vmCostAndResources(item.points,item,cfg);
-        const dto={
+const calculated=vmCostAndResources(item.points,item,cfg);
+
+const contract = await readRecord(
+    "UsrMCITContract",
+    selectedContract,
+    ["Id", "UsrCurrency"]
+);
+
+const contractCurrencyId = selectedId(contract?.UsrCurrency);
+
+if (!validGuid(contractCurrencyId) ||
+    contractCurrencyId === "00000000-0000-0000-0000-000000000000") {
+    throw new Error("The selected contract has no valid currency.");
+}
+
+if (calculated.currencyId &&
+    calculated.currencyId.toLowerCase() !==
+    contractCurrencyId.toLowerCase()) {
+    throw new Error(
+        "Pricing currency does not match the contract currency."
+    );
+}
+
+const resolvedCurrencyId = contractCurrencyId;        const dto={
             UsrRequest:key,
             UsrName:item.name,
             UsrPurpose:item.name,
@@ -996,8 +1018,8 @@ define("UsrMCITWizardRuntime", ["@creatio-devkit/common"], function(sdk) {
             UsrInternetMbps:item.internetMbps,
             UsrDisplayOrder:editIndex>=0?editIndex+1:vmState(ctx).length+1
         };
-        if (calculated.currencyId) {dto.UsrCurrency=calculated.currencyId;}
-        const model=await sdk.Model.create("UsrVMRequestItem");
+dto.UsrCurrency = resolvedCurrencyId;
+		const model=await sdk.Model.create("UsrVMRequestItem");
         const beforeIds=new Set(vmState(ctx).map(row=>String(row.id).toLowerCase()));
         const existing=editIndex>=0?vmState(ctx)[editIndex]:null;
         let result;

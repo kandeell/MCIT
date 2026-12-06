@@ -21,6 +21,10 @@ namespace Terrasoft.Configuration {
             internal decimal Points;
             internal decimal Amount;
         }
+        private sealed class AddOnCharge {
+            internal Guid Id, RateId;
+            internal decimal Amount;
+        }
 
         public UsrMCITAtomicCommitmentService(UserConnection uc) {
             _uc = uc ?? throw new ArgumentNullException(nameof(uc));
@@ -503,6 +507,21 @@ WHERE Id=@VmId AND UsrContractId=@ContractId AND UsrStatusId=@ActiveVmStatus
         public bool CommitApprovedResize(Guid requestId, Guid initiatingContactId,
             Guid vmId, Guid itemId, Guid allowedTestContractId,
             bool allowMonetaryCharges) {
+            return CommitApprovedResizeCore(requestId,initiatingContactId,
+                vmId,itemId,allowedTestContractId,allowMonetaryCharges,false);
+        }
+
+        // The dedicated lifecycle route permits version-priced add-ons. Existing
+        // resize callers retain the base-only contract through the wrapper above.
+        public bool CommitApprovedLifecycleUpgrade(Guid requestId, Guid initiatingContactId,
+            Guid vmId, Guid itemId, Guid authorizedContractId) {
+            return CommitApprovedResizeCore(requestId,initiatingContactId,
+                vmId,itemId,authorizedContractId,true,true);
+        }
+
+        private bool CommitApprovedResizeCore(Guid requestId, Guid initiatingContactId,
+            Guid vmId, Guid itemId, Guid allowedTestContractId,
+            bool allowMonetaryCharges, bool includeConfiguredAddOns) {
             if (requestId == Guid.Empty || initiatingContactId == Guid.Empty ||
                 vmId == Guid.Empty || itemId == Guid.Empty || allowedTestContractId==Guid.Empty ||
                 _uc.CurrentUser == null || _uc.CurrentUser.ContactId != initiatingContactId)
@@ -565,7 +584,7 @@ SELECT r.UsrContractId,r.UsrConfigVersionId,r.UsrStatusId,
  i.UsrTotalAmountSnapshot,i.UsrCurrencyId,i.UsrResourceRateId,
  v.UsrAllocatedPoints,v.UsrCPU,v.UsrRAMGB,v.UsrStorageGB,
  origin.UsrTotalAmountSnapshot,i.UsrCPU,i.UsrRAMGB,i.UsrStorageGB,
- origin.Id
+  origin.Id,r.UsrRequesterId,r.UsrLifecycleAction,r.UsrLifecycleDetails
 FROM dbo.UsrVMRequest r WITH (UPDLOCK,HOLDLOCK)
 JOIN dbo.UsrVMRequestItem i WITH (UPDLOCK,HOLDLOCK)
  ON i.UsrRequestId=r.Id AND i.Id=@ItemId
@@ -574,44 +593,88 @@ JOIN dbo.UsrVirtualMachine v WITH (UPDLOCK,HOLDLOCK)
  AND v.UsrContractId=r.UsrContractId
 JOIN dbo.UsrVMRequestItem origin WITH (UPDLOCK,HOLDLOCK)
  ON origin.Id=v.UsrSourceRequestItemId
-JOIN dbo.UsrConfigResourceRate rate WITH (UPDLOCK,HOLDLOCK)
+LEFT JOIN dbo.UsrConfigResourceRate rate WITH (UPDLOCK,HOLDLOCK)
  ON rate.Id=i.UsrResourceRateId
  AND rate.UsrConfigVersionId=r.UsrConfigVersionId
  AND rate.UsrCurrencyId=i.UsrCurrencyId
 WHERE r.Id=@RequestId AND ISNULL(r.UsrIsArchived,0)=0
  AND r.UsrResizeAdditionalPointsPreview>0
- AND r.UsrResizeReductionPointsPreview=0
+  AND r.UsrResizeReductionPointsPreview=0
  AND v.UsrStatusId=@ActiveVmStatus
- AND i.UsrProvisioningStatusId=@Provisioned
+ AND (@AllowAddOns=1 OR i.UsrProvisioningStatusId=@Provisioned)
  AND i.UsrConfigVersionId=r.UsrConfigVersionId
  AND origin.UsrCurrencyId=i.UsrCurrencyId
- AND i.UsrPointsPerUnitSnapshot=rate.UsrPointsPerUnit
- AND i.UsrAmountPerUnitSnapshot=rate.UsrAmountPerUnit
+ AND (
+   (rate.Id IS NOT NULL
+    AND i.UsrPointsPerUnitSnapshot=rate.UsrPointsPerUnit
+    AND i.UsrAmountPerUnitSnapshot=rate.UsrAmountPerUnit
+    AND (@AllowAddOns=0 OR (
+      rate.UsrPointsPerUnit>0 AND rate.UsrAmountPerUnit>=0
+      AND EXISTS (
+        SELECT 1 FROM dbo.UsrMCITResourceType t
+        WHERE t.Id=rate.UsrResourceTypeId
+          AND t.UsrCode=N'VM' AND t.UsrActive=1
+      )
+      AND (SELECT COUNT(*) FROM dbo.UsrConfigResourceRate rr
+           JOIN dbo.UsrMCITResourceType t ON t.Id=rr.UsrResourceTypeId
+           WHERE rr.UsrConfigVersionId=r.UsrConfigVersionId
+             AND t.UsrCode=N'VM' AND t.UsrActive=1)=1
+    )))
+   OR
+   (@AllowAddOns=1
+    AND (i.UsrResourceRateId IS NULL OR
+         i.UsrResourceRateId='00000000-0000-0000-0000-000000000000')
+    AND i.UsrPointsPerUnitSnapshot=1
+    AND i.UsrAmountPerUnitSnapshot=0
+    AND i.UsrTotalAmountSnapshot=0
+    AND i.UsrBillableUnits=i.UsrTotalPointsSnapshot
+    AND i.UsrBillableUnits>0
+    AND NOT EXISTS (
+      SELECT 1 FROM dbo.UsrConfigResourceRate rr
+      JOIN dbo.UsrMCITResourceType t ON t.Id=rr.UsrResourceTypeId
+      WHERE rr.UsrConfigVersionId=r.UsrConfigVersionId
+        AND t.UsrCode=N'VM' AND t.UsrActive=1
+    ))
+ )
  AND i.UsrTotalPointsSnapshot=i.UsrBillableUnits*i.UsrPointsPerUnitSnapshot
  AND i.UsrTotalAmountSnapshot=i.UsrBillableUnits*i.UsrAmountPerUnitSnapshot
  AND i.UsrEstimatedPoints=i.UsrTotalPointsSnapshot
  AND i.UsrAdditionalRAMGB=0 AND i.UsrAdditionalStorageGB=0
  AND i.UsrVPNMbps=0 AND i.UsrInternetMbps=0
  AND (SELECT COUNT(*) FROM dbo.UsrVMRequestItem WHERE UsrRequestId=r.Id)=1
- AND NOT EXISTS(SELECT 1 FROM dbo.UsrVMRequestItemAddOn a WHERE a.UsrRequestItemId=i.Id)
- AND NOT EXISTS(SELECT 1 FROM dbo.UsrVMRequestItemAddOn a WHERE a.UsrRequestItemId=origin.Id)")
+ AND (@AllowAddOns=1 OR
+      NOT EXISTS(SELECT 1 FROM dbo.UsrVMRequestItemAddOn a WHERE a.UsrRequestItemId=i.Id))
+ AND (@AllowAddOns=1 OR
+      NOT EXISTS(SELECT 1 FROM dbo.UsrVMRequestItemAddOn a WHERE a.UsrRequestItemId=origin.Id))")
                             .WithParameter("RequestId", requestId).WithParameter("ItemId", itemId)
                             .WithParameter("VmId", vmId).WithParameter("Provisioned", Provisioned)
                             .WithParameter("ActiveVmStatus", new Guid("41bb88e4-90bf-4a7e-8544-0af669ab6cbe"))
+                            .WithParameter("AllowAddOns",includeConfiguredAddOns?1:0)
                             .ExecuteReader(db)) {
-                        if (!reader.Read() || Enumerable.Range(0,17).Any(reader.IsDBNull))
-                            throw new InvalidOperationException("A base-only approved resize snapshot is required.");
+                        if (!reader.Read() || Enumerable.Range(0,17).Any(
+                            n => (n != 7 || !includeConfiguredAddOns) && reader.IsDBNull(n)))
+                            throw new InvalidOperationException("An approved resize pricing snapshot is required.");
                         contractId=reader.GetGuid(0);versionId=reader.GetGuid(1);statusId=reader.GetGuid(2);
                         var delta=reader.GetDecimal(3);newPoints=reader.GetDecimal(4);
                         newAmount=reader.GetDecimal(5);currencyId=reader.GetGuid(6);
-                        rateId=reader.GetGuid(7);oldPoints=reader.GetDecimal(8);
+                        rateId=reader.IsDBNull(7)?Guid.Empty:reader.GetGuid(7);
+                        oldPoints=reader.GetDecimal(8);
                         oldAmount=reader.GetDecimal(12);
                         cpu=reader.GetInt32(13);ram=reader.GetDecimal(14);storage=reader.GetDecimal(15);
                         currentCpu=reader.GetInt32(9);
                         currentRam=reader.GetDecimal(10);currentStorage=reader.GetDecimal(11);
                         originalItemId=reader.GetGuid(16);
+                        if(includeConfiguredAddOns &&
+                           (reader.IsDBNull(17) || reader.GetGuid(17)!=initiatingContactId))
+                            throw new UnauthorizedAccessException("Lifecycle requester identity changed.");
+                        if(includeConfiguredAddOns &&
+                           (reader.IsDBNull(18) || reader.GetString(18)!="upgrade" ||
+                            reader.IsDBNull(19) ||
+                            !reader.GetString(19).Contains("\"origin\":\"VM_LIFECYCLE_V5_DRAFT\"")))
+                            throw new InvalidOperationException("Only a marked lifecycle upgrade can use add-on posting.");
                         if (contractId==Guid.Empty || versionId==Guid.Empty ||
-                            currencyId==Guid.Empty || rateId==Guid.Empty ||
+                            currencyId==Guid.Empty ||
+                            (rateId==Guid.Empty && (!includeConfiguredAddOns || newAmount!=0m)) ||
                             delta<=0 || newPoints<oldPoints ||
                             newAmount<0 || oldAmount<0 || cpu<currentCpu ||
                             ram<currentRam || storage<currentStorage)
@@ -666,6 +729,51 @@ WHERE UsrRequestItemId=@OriginItemId AND UsrVirtualMachineId=@VmId
                         .WithParameter("Type",new Guid("4e5e00af-f080-40e7-aa98-b6bbcaa474ba"))
                         .ExecuteScalar<int>(db)!=1)
                         throw new InvalidOperationException("Original VM financial charge is missing or ambiguous.");
+                    var addOns=new List<AddOnCharge>();
+                    if(includeConfiguredAddOns) {
+                        using(var addOnReader=new CustomQuery(_uc,@"
+SELECT a.Id,a.UsrConfigAddOnRateId,a.UsrTotalAmountSnapshot,
+ a.UsrQuantity,a.UsrUnitPriceSnapshot,a.UsrUnitSnapshot,
+ a.UsrCurrencyId,a.UsrConfigVersionId,a.UsrAddOnId,
+ ar.UsrUnitPrice,ar.UsrUnit,ar.UsrCurrencyId,ar.UsrConfigVersionId,
+ ar.UsrAddOnId,ar.UsrMinQuantity,ar.UsrMaxQuantity,ar.UsrIncrement,
+ ar.UsrActive,feature.UsrActive
+FROM dbo.UsrVMRequestItemAddOn a WITH(UPDLOCK,HOLDLOCK)
+LEFT JOIN dbo.UsrConfigAddOnRate ar WITH(UPDLOCK,HOLDLOCK)
+ ON ar.Id=a.UsrConfigAddOnRateId
+LEFT JOIN dbo.UsrMCITAddOn feature ON feature.Id=ar.UsrAddOnId
+WHERE a.UsrRequestItemId=@ItemId")
+                            .WithParameter("ItemId",itemId).ExecuteReader(db)) {
+                            var seenRates=new HashSet<Guid>();
+                            while(addOnReader.Read()) {
+                                if(Enumerable.Range(0,19).Any(addOnReader.IsDBNull))
+                                    throw new InvalidOperationException("Add-on rate or monetary snapshot is missing.");
+                                var rate=addOnReader.GetGuid(1);
+                                var amount=addOnReader.GetDecimal(2);
+                                var quantity=addOnReader.GetDecimal(3);
+                                var unitAmount=addOnReader.GetDecimal(4);
+                                var min=addOnReader.GetDecimal(14);
+                                var max=addOnReader.GetDecimal(15);
+                                var step=addOnReader.GetDecimal(16);
+                                if(!seenRates.Add(rate) || amount<0 || quantity<=0 ||
+                                   amount!=quantity*unitAmount ||
+                                   unitAmount!=addOnReader.GetDecimal(9) ||
+                                   addOnReader.GetString(5)!=addOnReader.GetString(10) ||
+                                   addOnReader.GetGuid(6)!=currencyId ||
+                                   addOnReader.GetGuid(11)!=currencyId ||
+                                   addOnReader.GetGuid(7)!=versionId ||
+                                   addOnReader.GetGuid(12)!=versionId ||
+                                   addOnReader.GetGuid(8)!=addOnReader.GetGuid(13) ||
+                                   !addOnReader.GetBoolean(17) || !addOnReader.GetBoolean(18) ||
+                                   (min>0 && quantity<min) || (max>0 && quantity>max) ||
+                                   (step>0 && (quantity-min)%step!=0))
+                                    throw new InvalidOperationException("Approved add-on snapshot differs from its active configured rate.");
+                                addOns.Add(new AddOnCharge {Id=addOnReader.GetGuid(0),
+                                    RateId=rate,Amount=amount});
+                            }
+                        }
+                    }
+                    var addOnAmount=addOns.Sum(a=>a.Amount);
                     // Financial policy remains explicit. Earlier charges for this VM
                     // and its origin form its historical, immutable monetary baseline.
                     var priorResizeCharges=new CustomQuery(_uc,@"
@@ -675,10 +783,10 @@ WHERE UsrVirtualMachineId=@VmId AND UsrRequestId<>@RequestId
                         .WithParameter("VmId",vmId).WithParameter("RequestId",requestId)
                         .ExecuteScalar<decimal>(db);
                     var expectedAmount=Math.Max(0,newAmount-oldAmount-priorResizeCharges);
-                    if(expectedAmount>0 && !allowMonetaryCharges)
+                    if(expectedAmount+addOnAmount>0 && !allowMonetaryCharges)
                         throw new InvalidOperationException("Incremental monetary posting is disabled by process policy.");
                     var approvedMonetaryDelta=expectedAmount;
-                    if(approvedMonetaryDelta>0) {
+                    if(approvedMonetaryDelta+addOnAmount>0) {
                         var budget=new CustomQuery(_uc,@"
 SELECT CAST(c.UsrInitialBudget AS decimal(18,8)) + COALESCE(SUM(
  CASE f.UsrTransactionTypeId
@@ -697,14 +805,17 @@ WHERE UsrRequestId=@RequestId AND UsrRequestItemId=@ItemId
                             .WithParameter("RequestId",requestId).WithParameter("ItemId",itemId)
                             .WithParameter("Type",new Guid("4e5e00af-f080-40e7-aa98-b6bbcaa474ba"))
                             .ExecuteScalar<decimal>(db);
-                        if(budget+postedForRequest<approvedMonetaryDelta)
+                        if(budget+postedForRequest<approvedMonetaryDelta+addOnAmount)
                             throw new InvalidOperationException("Insufficient financial budget for approved resize.");
                     }
                     var financialCount=new CustomQuery(_uc,@"
 SELECT COUNT(*) FROM dbo.UsrFinancialTransaction WITH(UPDLOCK,HOLDLOCK)
 WHERE UsrRequestId=@RequestId AND UsrRequestItemId=@ItemId
- AND UsrTransactionTypeId=@Type")
+ AND UsrTransactionTypeId=@Type
+ AND (@AllowAddOns=0 OR UsrName=@BaseName)")
                         .WithParameter("RequestId",requestId).WithParameter("ItemId",itemId)
+                        .WithParameter("AllowAddOns",includeConfiguredAddOns?1:0)
+                        .WithParameter("BaseName","MCIT-COMMIT-RESIZE-"+itemId)
                         .WithParameter("Type",new Guid("4e5e00af-f080-40e7-aa98-b6bbcaa474ba"))
                         .ExecuteScalar<int>(db);
                     if(financialCount>1 || (approvedMonetaryDelta==0 && financialCount!=0))
@@ -733,12 +844,65 @@ WHERE UsrRequestId=@RequestId AND UsrRequestItemId=@ItemId
                         .WithParameter("VmId",vmId)
                         .WithParameter("Operation","MCIT-CONSUME-"+itemId)
                         .ExecuteScalar<int>(db);
+                    if(includeConfiguredAddOns) {
+                        var chargeable=addOns.Where(a=>a.Amount>0).ToList();
+                        var unexpected=new CustomQuery(_uc,@"
+SELECT COUNT(*) FROM dbo.UsrFinancialTransaction f WITH(UPDLOCK,HOLDLOCK)
+WHERE f.UsrRequestId=@RequestId AND f.UsrRequestItemId=@ItemId
+ AND (f.UsrTransactionTypeId<>@Type OR
+      (f.UsrName<>@BaseName AND NOT EXISTS(
+       SELECT 1 FROM dbo.UsrVMRequestItemAddOn a
+       WHERE a.Id=TRY_CONVERT(uniqueidentifier,
+        SUBSTRING(f.UsrName,LEN(N'MCIT-COMMIT-ADDON-')+1,36))
+        AND f.UsrName=N'MCIT-COMMIT-ADDON-'+CONVERT(nvarchar(36),a.Id)
+        AND a.UsrRequestItemId=@ItemId AND a.UsrTotalAmountSnapshot>0)))")
+                            .WithParameter("RequestId",requestId)
+                            .WithParameter("ItemId",itemId)
+                            .WithParameter("BaseName","MCIT-COMMIT-RESIZE-"+itemId)
+                            .WithParameter("Type",new Guid("4e5e00af-f080-40e7-aa98-b6bbcaa474ba"))
+                            .ExecuteScalar<int>(db);
+                        if(unexpected!=0)
+                            throw new InvalidOperationException("Unexpected financial posting is linked to this upgrade.");
+                        var addonRows=new CustomQuery(_uc,@"
+SELECT COUNT(*) FROM dbo.UsrFinancialTransaction WITH(UPDLOCK,HOLDLOCK)
+WHERE UsrRequestId=@RequestId AND UsrRequestItemId=@ItemId
+ AND UsrName LIKE N'MCIT-COMMIT-ADDON-%'")
+                            .WithParameter("RequestId",requestId)
+                            .WithParameter("ItemId",itemId).ExecuteScalar<int>(db);
+                        if((priorPointCount==0 && addonRows!=0) ||
+                           (priorPointCount>0 && addonRows!=chargeable.Count))
+                            throw new InvalidOperationException("Add-on financial and point histories disagree.");
+                        if(priorPointCount>0) {
+                            foreach(var addon in chargeable) {
+                                var verified=new CustomQuery(_uc,@"
+SELECT COUNT(*) FROM dbo.UsrFinancialTransaction WITH(UPDLOCK,HOLDLOCK)
+WHERE UsrRequestId=@RequestId AND UsrRequestItemId=@ItemId
+ AND UsrName=@Name AND UsrAmount=@Amount
+ AND UsrCurrencyId=@CurrencyId AND UsrConfigVersionId=@VersionId
+ AND UsrVirtualMachineId=@VmId AND UsrContractId=@ContractId
+ AND UsrResourceRateId IS NULL")
+                                    .WithParameter("RequestId",requestId)
+                                    .WithParameter("ItemId",itemId)
+                                    .WithParameter("Name","MCIT-COMMIT-ADDON-"+addon.Id)
+                                    .WithParameter("Amount",addon.Amount)
+                                    .WithParameter("CurrencyId",currencyId)
+                                    .WithParameter("VersionId",versionId)
+                                    .WithParameter("VmId",vmId)
+                                    .WithParameter("ContractId",contractId)
+                                    .ExecuteScalar<int>(db);
+                                if(verified!=1)
+                                    throw new InvalidOperationException("Prior configured add-on charge is inconsistent.");
+                            }
+                        }
+                    }
                     if((financialCount==1 && priorPointCount==0) ||
                         (approvedMonetaryDelta>0 && financialCount==0 && priorPointCount>0))
                         throw new InvalidOperationException("Resize point and financial histories disagree.");
                     if(statusId==Completed && priorPointCount==0)
                         throw new InvalidOperationException("Completed resize has no prior point commitment.");
                     if(newPoints==oldPoints) {
+                        if(includeConfiguredAddOns && statusId!=Completed)
+                            throw new InvalidOperationException("Lifecycle upgrade VM changed without completed request.");
                         if(priorPointCount==0)
                             throw new InvalidOperationException("VM already resized without a linked consumption.");
                         if(cpu!=currentCpu || ram!=currentRam || storage!=currentStorage)
@@ -766,6 +930,24 @@ WHERE UsrRequestId=@RequestId AND UsrRequestItemId=@ItemId
                         "SELECT UsrResizeAdditionalPointsPreview FROM dbo.UsrVMRequest WHERE Id=@RequestId")
                         .WithParameter("RequestId",requestId).ExecuteScalar<decimal>(db))
                         throw new InvalidOperationException("Resize points differ from approved delta.");
+                    // The approved manual execution has already been confirmed.
+                    // Points Consumption requires Provisioned; make that state
+                    // visible on this same connection and transaction before
+                    // posting. Rollback restores the prior item state if any
+                    // subsequent ledger, inventory or request update fails.
+                    if(includeConfiguredAddOns) {
+                        var itemUpdated=new CustomQuery(_uc,@"
+UPDATE dbo.UsrVMRequestItem SET UsrProvisioningStatusId=@Provisioned,
+ ModifiedOn=GETDATE(),ModifiedById=@Actor
+WHERE Id=@ItemId AND UsrRequestId=@RequestId
+ AND (UsrProvisioningStatusId IS NULL OR UsrProvisioningStatusId<>@Provisioned)")
+                            .WithParameter("Provisioned",Provisioned)
+                            .WithParameter("Actor",initiatingContactId)
+                            .WithParameter("ItemId",itemId)
+                            .WithParameter("RequestId",requestId).Execute(db);
+                        if(itemUpdated!=1)
+                            throw new InvalidOperationException("Upgrade item was already completed.");
+                    }
                     var required=newPoints-oldPoints;
                     var result=points.PostConsumptionWithinTransaction(db,contractId,requestId,
                         itemId,vmId,itemId,required,true);
@@ -789,6 +971,33 @@ VALUES(NEWID(),GETDATE(),@Actor,GETDATE(),@Actor,@Name,@Amount,GETDATE(),
                             .WithParameter("RateId",rateId).Execute(db);
                         if(inserted!=1)throw new InvalidOperationException("Resize financial insert failed.");
                     }
+                    if(includeConfiguredAddOns) {
+                        foreach(var addon in addOns.Where(a=>a.Amount>0)) {
+                            var added=new CustomQuery(_uc,@"
+INSERT dbo.UsrFinancialTransaction
+(Id,CreatedOn,CreatedById,ModifiedOn,ModifiedById,UsrName,UsrAmount,
+ UsrTransactionDate,UsrTransactionTypeId,UsrContractId,UsrRequestId,
+ UsrRequestItemId,UsrConfigVersionId,UsrCurrencyId,UsrVirtualMachineId,
+ UsrActorId,UsrReason)
+VALUES(NEWID(),GETDATE(),@Actor,GETDATE(),@Actor,@Name,@Amount,GETDATE(),
+ @Type,@ContractId,@RequestId,@ItemId,@VersionId,@CurrencyId,@VmId,
+ @Actor,@Reason)")
+                                .WithParameter("Actor",initiatingContactId)
+                                .WithParameter("Name","MCIT-COMMIT-ADDON-"+addon.Id)
+                                .WithParameter("Amount",addon.Amount)
+                                .WithParameter("Type",new Guid("4e5e00af-f080-40e7-aa98-b6bbcaa474ba"))
+                                .WithParameter("ContractId",contractId)
+                                .WithParameter("RequestId",requestId)
+                                .WithParameter("ItemId",itemId)
+                                .WithParameter("VersionId",versionId)
+                                .WithParameter("CurrencyId",currencyId)
+                                .WithParameter("VmId",vmId)
+                                .WithParameter("Reason","Approved configured add-on rate "+addon.RateId)
+                                .Execute(db);
+                            if(added!=1)
+                                throw new InvalidOperationException("Configured add-on charge insert failed.");
+                        }
+                    }
                     var updated=new CustomQuery(_uc,@"
 UPDATE dbo.UsrVirtualMachine
 SET UsrCPU=@Cpu,UsrRAMGB=@Ram,UsrStorageGB=@Storage,
@@ -802,6 +1011,19 @@ WHERE Id=@VmId AND UsrContractId=@ContractId AND UsrAllocatedPoints=@OldPoints
                         .WithParameter("ActiveStatus",new Guid("41bb88e4-90bf-4a7e-8544-0af669ab6cbe"))
                         .Execute(db);
                     if(updated!=1) throw new InvalidOperationException("Existing VM was not updated.");
+                    if(includeConfiguredAddOns) {
+                        var request=_uc.EntitySchemaManager.GetInstanceByName("UsrVMRequest")
+                            .CreateEntity(_uc);
+                        request.UseAdminRights=false;
+                        if(!request.FetchFromDB(requestId,false) ||
+                           request.GetTypedColumnValue<Guid>("UsrStatusId")!=PendingProvisioning)
+                            throw new InvalidOperationException("Upgrade request status changed.");
+                        request.SetColumnValue("UsrStatusId",Completed);
+                        using(UsrVMLifecycleV5DraftGuard.AuthorizeWorkflowTransition(
+                            requestId,PendingProvisioning,Completed))
+                            if(!request.Save())
+                                throw new InvalidOperationException("Upgrade completion was not saved.");
+                    }
                     db.CommitTransaction();
                 } catch {
                     db.RollbackTransaction();

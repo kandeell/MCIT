@@ -2,43 +2,6 @@
 <Resources Culture="id-ID">
 	<Group Type="String">
 		<Items>
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Account.Caption" Value="Akun" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityCategory.Caption" Value="Kategori" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityPriority.Caption" Value="Prioritas" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityResult.Caption" Value="Hasil aktivitas" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Application.Caption" Value="Permohonan" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Case.Caption" Value="Case" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Change.Caption" Value="Ubah" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Contact.Caption" Value="Kontak" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Contract.Caption" Value="Kontrak" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.CurrentActivityId.Caption" Value="Id Task" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Document.Caption" Value="Dokumen" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Duration.Caption" Value="Durasi" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.DurationPeriod.Caption" Value="Durasi (periode)" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ExecutionContext.Caption" Value="Konteks eksekusi" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.FinApplication.Caption" Value="Permohonan" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Incident.Caption" Value="Insiden" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.InformationOnStep.Caption" Value="Informasi dalam langkah" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Invoice.Caption" Value="Faktur" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.IsActivityCompleted.Caption" Value="Activity selesai" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Lead.Caption" Value="Lead" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Listing.Caption" Value="Mendaftarkan" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Opportunity.Caption" Value="Peluang" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Order.Caption" Value="Permintaan" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.OwnerId.Caption" Value="Pemilik" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Problem.Caption" Value="Masalah" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Project.Caption" Value="Proyek" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Property.Caption" Value="Properti" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.QueueItem.Caption" Value="Antrian item" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Recommendation.Caption" Value="Rekomendasi" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Release.Caption" Value="Rilis" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBefore.Caption" Value="Ingatkan pemilik sebelumnya" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBeforePeriod.Caption" Value="Ingatkan pemilik sebelumnya (periode)" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Requests.Caption" Value="Permintaan" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowExecutionPage.Caption" Value="Tampilkan halaman eksekusi secara otomatis" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowInScheduler.Caption" Value="Tampilkan pada kalender" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartIn.Caption" Value="Mulai kerjakan pada" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartInPeriod.Caption" Value="Mulai mengeksekusi dalam (periode)" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.ConsiderTimeInFilter.Caption" Value="Pertimbangkan waktu dalam filter" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.DataSourceFilters.Caption" Value="Filter sumber data" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.EntitySchemaId.Caption" Value="Objek" />

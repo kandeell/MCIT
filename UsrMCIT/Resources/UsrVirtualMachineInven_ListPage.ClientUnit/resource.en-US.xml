@@ -6,6 +6,52 @@
 			<Item Name="LocalizableStrings.InventoryAuthorityFilterControl_config_caption.Value" Value="All authorities" />
 			<Item Name="LocalizableStrings.InventoryContractFilterControl_config_caption.Value" Value="All contracts" />
 			<Item Name="LocalizableStrings.InventoryOSFilterControl_config_caption.Value" Value="All OS" />
+			<Item Name="LocalizableStrings.Inventory_InventoryAuthorityFilterControlCaption_caption.Value" Value="Authority" />
+			<Item Name="LocalizableStrings.Inventory_InventoryAuthorityFilterControl_config_caption.Value" Value="All authorities" />
+			<Item Name="LocalizableStrings.Inventory_InventoryContractFilterControlCaption_caption.Value" Value="Contract" />
+			<Item Name="LocalizableStrings.Inventory_InventoryContractFilterControl_config_caption.Value" Value="All contracts" />
+			<Item Name="LocalizableStrings.Inventory_InventoryDateFromControl_label.Value" Value="Provisioned From" />
+			<Item Name="LocalizableStrings.Inventory_InventoryDateFromControl_placeholder.Value" Value="mm/dd/yyyy" />
+			<Item Name="LocalizableStrings.Inventory_InventoryDateToControl_label.Value" Value="Provisioned To" />
+			<Item Name="LocalizableStrings.Inventory_InventoryDateToControl_placeholder.Value" Value="mm/dd/yyyy" />
+			<Item Name="LocalizableStrings.Inventory_InventoryDateWarningLabel_caption.Value" Value="$InventoryDateWarning" />
+			<Item Name="LocalizableStrings.Inventory_InventoryEnvironmentControl_label.Value" Value="Environment" />
+			<Item Name="LocalizableStrings.Inventory_InventoryEnvironmentControl_placeholder.Value" Value="All environments" />
+			<Item Name="LocalizableStrings.Inventory_InventoryGrid_columns_0_caption.Value" Value="VM ID" />
+			<Item Name="LocalizableStrings.Inventory_InventoryGrid_columns_10_caption.Value" Value="Status" />
+			<Item Name="LocalizableStrings.Inventory_InventoryGrid_columns_11_caption.Value" Value="Pts" />
+			<Item Name="LocalizableStrings.Inventory_InventoryGrid_columns_12_caption.Value" Value="Provisioned" />
+			<Item Name="LocalizableStrings.Inventory_InventoryGrid_columns_1_caption.Value" Value="VM Name" />
+			<Item Name="LocalizableStrings.Inventory_InventoryGrid_columns_2_caption.Value" Value="Request ID" />
+			<Item Name="LocalizableStrings.Inventory_InventoryGrid_columns_3_caption.Value" Value="Contract" />
+			<Item Name="LocalizableStrings.Inventory_InventoryGrid_columns_4_caption.Value" Value="Authority" />
+			<Item Name="LocalizableStrings.Inventory_InventoryGrid_columns_5_caption.Value" Value="Project ID" />
+			<Item Name="LocalizableStrings.Inventory_InventoryGrid_columns_6_caption.Value" Value="Env" />
+			<Item Name="LocalizableStrings.Inventory_InventoryGrid_columns_7_caption.Value" Value="CPU" />
+			<Item Name="LocalizableStrings.Inventory_InventoryGrid_columns_8_caption.Value" Value="RAM (GB)" />
+			<Item Name="LocalizableStrings.Inventory_InventoryGrid_columns_9_caption.Value" Value="Storage (GB)" />
+			<Item Name="LocalizableStrings.Inventory_InventoryGrid_rowToolbarItems_0_caption.Value" Value="View" />
+			<Item Name="LocalizableStrings.Inventory_InventoryInfo_caption.Value" Value="?   VM lifecycle status is tracked independently from request status. A request may be completed while a VM is still provisioning or suspended." />
+			<Item Name="LocalizableStrings.Inventory_InventoryMetricActiveCaption_caption.Value" Value="Active" />
+			<Item Name="LocalizableStrings.Inventory_InventoryMetricContractsCaption_caption.Value" Value="Contracts w/ VMs" />
+			<Item Name="LocalizableStrings.Inventory_InventoryMetricProvisioningCaption_caption.Value" Value="Provisioning" />
+			<Item Name="LocalizableStrings.Inventory_InventoryMetricSuspendedCaption_caption.Value" Value="Suspended" />
+			<Item Name="LocalizableStrings.Inventory_InventoryMetricTerminatedCaption_caption.Value" Value="Terminated" />
+			<Item Name="LocalizableStrings.Inventory_InventoryMetricTerminatingCaption_caption.Value" Value="Term in Progress" />
+			<Item Name="LocalizableStrings.Inventory_InventoryNewRequest_caption.Value" Value="New Provisioning Request" />
+			<Item Name="LocalizableStrings.Inventory_InventoryOSFilterControlCaption_caption.Value" Value="OS" />
+			<Item Name="LocalizableStrings.Inventory_InventoryOSFilterControl_config_caption.Value" Value="All OS" />
+			<Item Name="LocalizableStrings.Inventory_InventorySearchControl_label.Value" Value="Search VM" />
+			<Item Name="LocalizableStrings.Inventory_InventorySearchControl_placeholder.Value" Value="VM ID or name." />
+			<Item Name="LocalizableStrings.Inventory_InventorySelectActive_caption.Value" Value="Active" />
+			<Item Name="LocalizableStrings.Inventory_InventorySelectAll_caption.Value" Value="All" />
+			<Item Name="LocalizableStrings.Inventory_InventorySelectProvisioning_caption.Value" Value="Provisioning" />
+			<Item Name="LocalizableStrings.Inventory_InventorySelectSuspended_caption.Value" Value="Suspended" />
+			<Item Name="LocalizableStrings.Inventory_InventorySelectTerminated_caption.Value" Value="Terminated" />
+			<Item Name="LocalizableStrings.Inventory_InventorySelectTerminating_caption.Value" Value="Term in Progress" />
+			<Item Name="LocalizableStrings.Inventory_InventoryStatusLabel_caption.Value" Value="Status:" />
+			<Item Name="LocalizableStrings.Inventory_InventorySubtitle_caption.Value" Value="All provisioned virtual machines across contracts" />
+			<Item Name="LocalizableStrings.Inventory_InventoryTitle_caption.Value" Value="VM Inventory" />
 		</Items>
 	</Group>
 </Resources>

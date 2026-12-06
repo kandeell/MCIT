@@ -873,6 +873,7 @@
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITBusinessAuditEvent/UsrMCITBusinessAuditEvent.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITBusinessAuditEvent/UsrMCITBusinessAuditEvent.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITContract/UsrMCITContract.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITContract/UsrMCITContract.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITContractStatus/UsrMCITContractStatus.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITContractStatus/UsrMCITContractStatus.cs')" />
+		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITLifecycleApprovalOutbox/UsrMCITLifecycleApprovalOutbox.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITLifecycleApprovalOutbox/UsrMCITLifecycleApprovalOutbox.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITLookupGroup/UsrMCITLookupGroup.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITLookupGroup/UsrMCITLookupGroup.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITOperatingSystem/UsrMCITOperatingSystem.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITOperatingSystem/UsrMCITOperatingSystem.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITPermissionQueue/UsrMCITPermissionQueue.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITPermissionQueue/UsrMCITPermissionQueue.cs')" />
@@ -904,9 +905,11 @@
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITScopeEditRequest/UsrMCITScopeEditRequest.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITScopeEditRequest/UsrMCITScopeEditRequest.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITScopeManagedGrant/UsrMCITScopeManagedGrant.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITScopeManagedGrant/UsrMCITScopeManagedGrant.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITSLAStatus/UsrMCITSLAStatus.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITSLAStatus/UsrMCITSLAStatus.cs')" />
+		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITTerminationConfirmation/UsrMCITTerminationConfirmation.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITTerminationConfirmation/UsrMCITTerminationConfirmation.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITUserAuthorityAccess/UsrMCITUserAuthorityAccess.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITUserAuthorityAccess/UsrMCITUserAuthorityAccess.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITUserContractAccess/UsrMCITUserContractAccess.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITUserContractAccess/UsrMCITUserContractAccess.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITUserStatus/UsrMCITUserStatus.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITUserStatus/UsrMCITUserStatus.cs')" />
+		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITVMGrantOutbox/UsrMCITVMGrantOutbox.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITVMGrantOutbox/UsrMCITVMGrantOutbox.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITVMItemProvisioningStatus/UsrMCITVMItemProvisioningStatus.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITVMItemProvisioningStatus/UsrMCITVMItemProvisioningStatus.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITVMStatus/UsrMCITVMStatus.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrMCITVMStatus/UsrMCITVMStatus.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrPointAllocation/UsrPointAllocation.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrPointAllocation/UsrPointAllocation.cs')" />
@@ -926,6 +929,7 @@
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrVirtualMachine/UsrVirtualMachine.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrVirtualMachine/UsrVirtualMachine.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrVirtualMachineInven/UsrVirtualMachineInven.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrVirtualMachineInven/UsrVirtualMachineInven.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrVMEnvironment/UsrVMEnvironment.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrVMEnvironment/UsrVMEnvironment.cs')" />
+		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrVMLifecycle/UsrVMLifecycle.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrVMLifecycle/UsrVMLifecycle.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrVMNetworkZone/UsrVMNetworkZone.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrVMNetworkZone/UsrVMNetworkZone.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrVMRequest/UsrVMRequest.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrVMRequest/UsrVMRequest.cs')" />
 		<Compile Remove="$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrVMRequestItem/UsrVMRequestItem.cs" Condition="Exists('$(RelativePkgFolderPath)/UsrMCIT/Schemas/UsrVMRequestItem/UsrVMRequestItem.cs')" />

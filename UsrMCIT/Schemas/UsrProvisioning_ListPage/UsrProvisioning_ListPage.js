@@ -175,6 +175,14 @@ define("UsrProvisioning_ListPage", /**SCHEMA_DEPS*/[]/**SCHEMA_DEPS*/, function/
                             "leftExpression": {"expressionType": 0, "columnPath": "UsrStatus.Name"},
                             "rightExpression": {"expressionType": 2, "parameter": {"dataValueType": 1, "value": "Completed"}},
                             "dataValueType": 1
+                          },
+                          "State2": {
+                            "filterType": 1,
+                            "comparisonType": 3,
+                            "isEnabled": true,
+                            "leftExpression": {"expressionType": 0, "columnPath": "UsrStatus.Name"},
+                            "rightExpression": {"expressionType": 2, "parameter": {"dataValueType": 1, "value": "Pending Provisioning"}},
+                            "dataValueType": 1
                           }
                         },
                         "logicalOperation": 1,
@@ -602,6 +610,14 @@ define("UsrProvisioning_ListPage", /**SCHEMA_DEPS*/[]/**SCHEMA_DEPS*/, function/
                       "isEnabled": true,
                       "leftExpression": {"expressionType": 0, "columnPath": "UsrStatus.Name"},
                       "rightExpression": {"expressionType": 2, "parameter": {"dataValueType": 1, "value": "Completed"}},
+                      "dataValueType": 1
+                    },
+                    "State2": {
+                      "filterType": 1,
+                      "comparisonType": 3,
+                      "isEnabled": true,
+                      "leftExpression": {"expressionType": 0, "columnPath": "UsrStatus.Name"},
+                      "rightExpression": {"expressionType": 2, "parameter": {"dataValueType": 1, "value": "Pending Provisioning"}},
                       "dataValueType": 1
                     }
                   },

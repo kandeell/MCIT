@@ -1,5 +1,6 @@
  using System;
 using Terrasoft.Core;
+using Terrasoft.Core.DB;
 using Terrasoft.Core.Entities;
 using Terrasoft.Core.Entities.Events;
 
@@ -93,6 +94,8 @@ namespace Terrasoft.Configuration
                 throw new InvalidOperationException(
                     "Confirm decommissioning only when VM status is Terminating.");
             }
+            if (!wasConfirmed && isConfirmed)
+                throw new UnauthorizedAccessException("Confirm decommissioning through the verified BPMN task only.");
             if (wasConfirmed && !isConfirmed && newStatus == TerminatedStatus)
             {
                 throw new InvalidOperationException(

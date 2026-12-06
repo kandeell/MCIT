@@ -3,6 +3,7 @@
 	<Group Type="String">
 		<Items>
 			<Item Name="Caption" Value="Technical Review Form Page" />
+			<Item Name="LocalizableStrings.TW_Approve_caption.Value" Value="Approve" />
 		</Items>
 	</Group>
 </Resources>

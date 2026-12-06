@@ -1,0 +1,10 @@
+﻿{
+  "Descriptor": {
+    "UId": "dfbaf4d6-c0a1-45b4-aa2b-52d70cecd328",
+    "Name": "UsrMCITVMContractPermissionExtension",
+    "ModifiedOnUtc": "\/Date(1796081562000)\/",
+    "ManagerName": "SourceCodeSchemaManager",
+    "Caption": "MCIT VM Contract Permission Extension",
+    "DependsOn": []
+  }
+}

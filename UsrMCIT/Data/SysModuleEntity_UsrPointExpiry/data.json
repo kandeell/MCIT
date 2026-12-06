@@ -1,0 +1,20 @@
+﻿{
+  "PackageData": [
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "a555c9e9-ac53-4c5e-a6ed-605b575e4bd4"
+        },
+        {
+          "SchemaColumnUId": "0c59594b-490a-4b55-a564-5841cfae3c19",
+          "Value": "44d2cb04-f5b9-428b-9c23-c7cbb3cbb6ee"
+        },
+        {
+          "SchemaColumnUId": "3fabd836-6a53-4d8d-9069-6df88d9dae1e",
+          "Value": 0
+        }
+      ]
+    }
+  ]
+}

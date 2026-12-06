@@ -8,6 +8,13 @@
   "A4": "43012090-6973-49a3-9822-37aec4c38b2e",
   "A5": "89cc3f9d-12c8-4385-8dbf-208a2fe56da5"
 }
++ MetaData.Schema.B2 {
+  "UId": "8a11f8d0-4d5a-4eb3-a6ec-30b029ccd6f5",
+  "A2": "CloseProvisionedRequestCaption",
+  "A3": "43012090-6973-49a3-9822-37aec4c38b2e",
+  "A4": "43012090-6973-49a3-9822-37aec4c38b2e",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e"
+}
 = MetaData.Schema.B2.["dad6907c-fd30-c781-3680-4546c3fd73f9"].A4 "43012090-6973-49a3-9822-37aec4c38b2e"
 = MetaData.Schema.B2.["e7ae710e-6562-fbc2-ba24-ac93d8e2c076"].A4 "43012090-6973-49a3-9822-37aec4c38b2e"
 = MetaData.Schema.B2.["31e1cae9-bf6b-bb43-e922-ac61fdc10520"].A4 "43012090-6973-49a3-9822-37aec4c38b2e"
@@ -28,6 +35,7 @@
 = MetaData.Schema.B2.["e4787142-5b79-ba75-8318-a0b4cefc3a6a"].A4 "43012090-6973-49a3-9822-37aec4c38b2e"
 ~ MetaData.Schema.B2 [
   "752181b1-27ab-2c74-18ec-3b84c20ed0ce",
+  "8a11f8d0-4d5a-4eb3-a6ec-30b029ccd6f5",
   "dad6907c-fd30-c781-3680-4546c3fd73f9",
   "e7ae710e-6562-fbc2-ba24-ac93d8e2c076",
   "31e1cae9-bf6b-bb43-e922-ac61fdc10520",

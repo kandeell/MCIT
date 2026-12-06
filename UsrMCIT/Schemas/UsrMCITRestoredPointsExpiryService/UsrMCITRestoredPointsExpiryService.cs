@@ -478,6 +478,19 @@ SELECT
       COALESCE((SELECT MAX(c.UsrQuantity) FROM dbo.UsrPointTransaction c
                 WHERE c.Id = r.UsrOriginTransactionId),0)) x) AS ExcessTerminationRestorations,
  (SELECT COUNT(*) FROM (
+    SELECT r.UsrOriginTransactionId
+    FROM dbo.UsrPointTransaction r
+    WHERE (r.UsrTransactionTypeId =
+      '65A9C955-4B2A-4E70-9BAC-4AF75F1E0AED'
+      OR (r.UsrTransactionTypeId =
+      'A73D30E6-E5E0-4DDB-A62C-CA1A29EB2BF9'
+      AND r.UsrReason = N'VM downgrade restoration; traced original consumption'))
+      AND r.UsrOriginTransactionId IS NOT NULL
+    GROUP BY r.UsrOriginTransactionId
+    HAVING SUM(r.UsrQuantity) >
+      COALESCE((SELECT MAX(c.UsrQuantity) FROM dbo.UsrPointTransaction c
+                WHERE c.Id = r.UsrOriginTransactionId),0)) x) AS ExcessLifecycleRestorations,
+ (SELECT COUNT(*) FROM (
     SELECT v.UsrContractId FROM dbo.UsrContractConfigVersion v
     WHERE v.UsrConfigVersionStatusId =
       'E7D05248-9D33-41C3-B688-C0B172B039CC'
@@ -493,6 +506,7 @@ SELECT
                         {"DuplicateConsumptionGroups",0}, {"MissingAllocationTransactions",0},
                         {"OverallocatedSources",0}, {"InvalidRestorations",0},
                         {"ExcessTerminationRestorations",0},
+                        {"ExcessLifecycleRestorations",0},
                         {"ContractsWithMultipleActiveVersions",0},
                         {"IncompleteFinancialTransactions",0}
                     };
@@ -523,6 +537,7 @@ SELECT
                     "DuplicateConsumptionGroups", "MissingAllocationTransactions",
                     "OverallocatedSources", "InvalidRestorations",
                     "ExcessTerminationRestorations",
+                    "ExcessLifecycleRestorations",
                     "ContractsWithMultipleActiveVersions",
                     "IncompleteFinancialTransactions"
                 };
@@ -596,6 +611,18 @@ SELECT
         MIN(r.UsrContractId),'UsrPointTransaction'
  FROM P r
  WHERE r.UsrTransactionTypeId='65A9C955-4B2A-4E70-9BAC-4AF75F1E0AED'
+ AND r.UsrOriginTransactionId IS NOT NULL
+ GROUP BY r.UsrOriginTransactionId
+ HAVING SUM(r.UsrQuantity)>
+ COALESCE((SELECT MAX(c.UsrQuantity) FROM P c
+           WHERE c.Id=r.UsrOriginTransactionId),0)
+ UNION ALL
+ SELECT 'ExcessLifecycleRestorations',MIN(r.Id),
+        MIN(r.UsrContractId),'UsrPointTransaction'
+ FROM P r
+ WHERE (r.UsrTransactionTypeId='65A9C955-4B2A-4E70-9BAC-4AF75F1E0AED'
+ OR (r.UsrTransactionTypeId='A73D30E6-E5E0-4DDB-A62C-CA1A29EB2BF9'
+ AND r.UsrReason=N'VM downgrade restoration; traced original consumption'))
  AND r.UsrOriginTransactionId IS NOT NULL
  GROUP BY r.UsrOriginTransactionId
  HAVING SUM(r.UsrQuantity)>

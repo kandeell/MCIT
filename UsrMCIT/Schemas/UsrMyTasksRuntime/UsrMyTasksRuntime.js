@@ -3,7 +3,7 @@
  * Native Freedom UI Page: UsrMyTasks_ListPage
  * Object: UsrRequestApproval (existing, never cloned)
  * Reuses role-limited approach of FinancialReviewRuntime v18 / TechnicalReviewRuntime v6.
- * Provisioning intentionally NOT routed until its actual object/form is merged.
+ * Native operator activities are read through the scoped operational service.
  * Assignment updates UsrAssignedTo + UsrAssignedOn ONLY, not native SysApproval.
  * No BPMN/decision/status/approval changes are performed by this module.
  */
@@ -82,6 +82,73 @@ define("UsrMyTasksRuntime", ["@creatio-devkit/common"], function(sdk) {
     // Creatio SDK FilterGroup items are a collection. Flatten before Model.load.
     const flatFilter = f => ({...f, items: f.items});
     const paramsFor = f => [{type: sdk.ModelParameterType.Filter, value: flatFilter(f)}];
+
+    async function operatorTasks() {
+        const root = location.pathname.split(/\/0(?:\/|$)/)[0].replace(/\/$/, "") + "/0";
+        const csrf = document.cookie.match(/(?:^|;\s*)BPMCSRF=([^;]*)/);
+        if (!csrf) throw Error("Session token unavailable for operator tasks.");
+        const response = await fetch(root + "/rest/UsrMCITOperationalReadService/OperatorTasks", {
+            method: "POST", credentials: "same-origin", cache: "no-store",
+            headers: {"Content-Type":"application/json", "BPMCSRF":decodeURIComponent(csrf[1]),
+                "ForceUseSession":"true"}, body: "{}"
+        });
+        if (!response.ok) throw Error("Operator tasks HTTP " + response.status);
+        const data = await response.json();
+        if (data?.ErrorInfo || data?.errorInfo || !Array.isArray(data?.OperatorTasksResult))
+            throw Error("Operator task response was unavailable.");
+        return data.OperatorTasksResult;
+    }
+
+    function renderOperatorTasks(rt) {
+        const root = document.querySelector(".usr-mt-root");
+        if (!root || rt.disposed) return;
+        if (!rt.operatorPanel) {
+            rt.operatorPanel = document.createElement("section");
+            rt.operatorPanel.className = "usr-mt-operator-activities";
+            root.appendChild(rt.operatorPanel);
+        }
+        const panel = rt.operatorPanel;
+        panel.replaceChildren();
+        if (rt.type !== "all" && rt.type !== "provisioning") { panel.hidden = true; return; }
+        panel.hidden = false;
+        const heading = document.createElement("h2");
+        heading.textContent = "Native provisioning and lifecycle tasks";
+        panel.appendChild(heading);
+        const visibleTasks = (rt.operatorRows || []).filter(task => {
+            if (Boolean(task.IsCompleted) !== (rt.filter === 'completed')) return false;
+            const search = (rt.search || '').trim().toLowerCase();
+            return !search || [task.RequestNumber, task.VirtualMachine, task.Action, task.Title,
+                task.Assignment, task.Status].some(value => String(value || '').toLowerCase().includes(search));
+        });
+        if (!visibleTasks.length) {
+            const empty = document.createElement('p');
+            empty.className = 'usr-mt-operator-empty';
+            empty.textContent = rt.filter === 'completed' ? 'No completed native operator tasks.' :
+                'No pending native operator tasks.';
+            panel.appendChild(empty);
+        }
+        for (const task of visibleTasks) {
+            if (!valid(task.ActivityId) || !valid(task.RequestId)) continue;
+            const card = document.createElement("div");
+            card.className = "usr-mt-operator-row";
+            const details = document.createElement("span");
+            details.textContent = [task.RequestNumber, task.VirtualMachine,
+                task.Action || "Provisioning", task.Title, task.Assignment,
+                task.Status, task.DueOn ? formatDate(task.DueOn) : ""].filter(Boolean).join(" | ");
+            const open = document.createElement("button");
+            open.type = "button"; open.textContent = "Open task";
+            open.addEventListener("click", () => {
+                window.location.hash = "Card/ActivityPageV2/edit/" + encodeURIComponent(id(task.ActivityId));
+            });
+            const request = document.createElement("button");
+            request.type = "button"; request.textContent = "Open request";
+            request.addEventListener("click", () => {
+                window.location.hash = "Page/UsrMCITRequestDetail_Page/edit/" +
+                    encodeURIComponent(id(task.RequestId));
+            });
+            card.append(details, open, request); panel.appendChild(card);
+        }
+    }
 
     async function queryRows(schema, columns, predicates = [], limit = TASK_LIMIT) {
         const model = await sdk.Model.create(schema);
@@ -439,7 +506,7 @@ define("UsrMyTasksRuntime", ["@creatio-devkit/common"], function(sdk) {
             " · " + base.length + " available in selected task type";
         const notices = [];
         if (rt.truncated) notices.push("Only the first " + TASK_LIMIT + " approval records were loaded. Counts may be incomplete.");
-        if (rt.type === "provisioning") notices.push("Provisioning source is pending the separate Provisioning module merge; no fabricated records are shown.");
+        if (rt.operatorError) notices.push("Native operator tasks unavailable: " + rt.operatorError);
         if (!rt.contactId) notices.push("Cannot resolve signed-in Contact; Assigned to Me will be empty.");
         if (base.length === 0 && rt.type !== "provisioning") notices.push("No persisted Financial/Technical approval tasks are available to this user.");
         rt.ctx.MT_Notice = notices.join("  ");
@@ -1406,6 +1473,7 @@ define("UsrMyTasksRuntime", ["@creatio-devkit/common"], function(sdk) {
                     clearTimeout(this.searchClock);
                     clearInterval(this.minuteClock);
                     this.style?.remove();
+                    this.operatorPanel?.remove();
                     document.querySelectorAll(".usr-mt-datagrid [data-mt-field],.usr-mt-datagrid [data-mt-heading],.usr-mt-datagrid col[data-mt-col]")
                         .forEach(node => node.remove());
                     document.querySelectorAll(".usr-mt-datagrid .usr-mt-native-requestid-shadow")
@@ -1437,11 +1505,14 @@ define("UsrMyTasksRuntime", ["@creatio-devkit/common"], function(sdk) {
                     catch (error) { console.warn("My Tasks optional item counts unavailable", error); this.items = new Map(); }
                     try { this.contactId = await userContact(); }
                     catch (error) { console.warn("My Tasks user Contact unavailable", error); this.contactId = ""; }
+                    try { this.operatorRows = await operatorTasks(); this.operatorError = ""; }
+                    catch (error) { this.operatorRows = []; this.operatorError = error.message || String(error); }
                     if (this.disposed) return;
                     this.ready = true;
                     updateLabels(this);
                     await reloadPDS(this.ctx);
                     this.refreshInline?.();
+                    renderOperatorTasks(this);
                 }
             };
             rt.perform = (action, taskId) => performSafely(rt, action, taskId);
@@ -1485,7 +1556,7 @@ define("UsrMyTasksRuntime", ["@creatio-devkit/common"], function(sdk) {
                 if (rt.disposed) return;
                 try {
                     rt.search = String(await rt.ctx.MT_SearchText || "");
-                    updateLabels(rt); await reloadPDS(rt.ctx);
+                    updateLabels(rt); await reloadPDS(rt.ctx); renderOperatorTasks(rt);
                 } catch (error) { console.warn("My Tasks search", error); }
             }, 220);
             return result;
@@ -1493,7 +1564,7 @@ define("UsrMyTasksRuntime", ["@creatio-devkit/common"], function(sdk) {
         ["usr.MTSelectFilter", async req => {
             const rt = saved(); if (!rt?.ready) return;
             rt.filter = FILTERS.includes(req.filter) ? req.filter : "mine";
-            updateLabels(rt); await reloadPDS(rt.ctx);
+            updateLabels(rt); await reloadPDS(rt.ctx); renderOperatorTasks(rt);
         }],
         ["usr.MTToggleTypeMenu", async () => {
             const rt = saved(); if (!rt) return;
@@ -1503,7 +1574,7 @@ define("UsrMyTasksRuntime", ["@creatio-devkit/common"], function(sdk) {
             const rt = saved(); if (!rt?.ready) return;
             rt.type = Object.hasOwn(TYPE_CAPTIONS, req.taskType) ? req.taskType : "all";
             rt.ctx.MT_TypeMenuVisible = false;
-            updateLabels(rt); await reloadPDS(rt.ctx);
+            updateLabels(rt); await reloadPDS(rt.ctx); renderOperatorTasks(rt);
         }],
         ["usr.MTOpen", async req => {
             const rt = saved(); if (rt?.ready) await rt.perform("open", req.taskId);

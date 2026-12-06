@@ -24,6 +24,12 @@
         "PackageVersion": "7.8.0",
         "Name": "CrtUIPlatform",
         "Type": 1
+      },
+      {
+        "UId": "c5cfb048-331c-0182-7e3a-e1c6e4b5ef87",
+        "PackageVersion": "7.8.0",
+        "Name": "CrtRecordPermissionExtension",
+        "Type": 1
       }
     ]
   }

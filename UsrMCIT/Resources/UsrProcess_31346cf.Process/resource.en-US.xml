@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Resources Culture="en-US">
+	<Group Type="String">
+		<Items>
+			<Item Name="BaseElements.SubProcess1.Caption" Value="MCIT Points Consumption &amp; Allocation 1" />
+			<Item Name="BaseElements.SubProcess1.Parameters.AllocationQuantity.Caption" Value="AllocationQuantity" />
+			<Item Name="BaseElements.SubProcess1.Parameters.AvailableAllocatedTotal.Caption" Value="AvailableAllocatedTotal" />
+			<Item Name="BaseElements.SubProcess1.Parameters.AvailableBalance.Caption" Value="AvailableBalance" />
+			<Item Name="BaseElements.SubProcess1.Parameters.AvailableFundingTotal.Caption" Value="AvailableFundingTotal" />
+			<Item Name="BaseElements.SubProcess1.Parameters.AvailablePointsUsed.Caption" Value="AvailablePointsUsed" />
+			<Item Name="BaseElements.SubProcess1.Parameters.AvailableToConsume.Caption" Value="AvailableToConsume" />
+			<Item Name="BaseElements.SubProcess1.Parameters.ConsumptionSucceeded.Caption" Value="ConsumptionSucceeded" />
+			<Item Name="BaseElements.SubProcess1.Parameters.ContractId.Caption" Value="ContractId" />
+			<Item Name="BaseElements.SubProcess1.Parameters.ContractId.DisplayValue" Value="[#Lookup.MCIT Contract.Education Cloud Contract.c62989e5-909b-4614-b5d1-bcb504c14d9a#]" />
+			<Item Name="BaseElements.SubProcess1.Parameters.ErrorMessage.Caption" Value="Parameter 1" />
+			<Item Name="BaseElements.SubProcess1.Parameters.InputsValid.Caption" Value="InputsValid" />
+			<Item Name="BaseElements.SubProcess1.Parameters.OperationId.Caption" Value="OperationId" />
+			<Item Name="BaseElements.SubProcess1.Parameters.OperationId.DisplayValue" Value="Guid.Parse(&quot;92685670-8BF5-4215-96E8-93C3A6C8304E&quot;)  " />
+			<Item Name="BaseElements.SubProcess1.Parameters.PointsRequired.Caption" Value="PointsRequired" />
+			<Item Name="BaseElements.SubProcess1.Parameters.PointsRequired.DisplayValue" Value="260" />
+			<Item Name="BaseElements.SubProcess1.Parameters.PostingEnabled.Caption" Value="PostingEnabled" />
+			<Item Name="BaseElements.SubProcess1.Parameters.PreviewAvailablePoints.Caption" Value="PreviewAvailablePoints" />
+			<Item Name="BaseElements.SubProcess1.Parameters.PreviewReady.Caption" Value="PreviewReady" />
+			<Item Name="BaseElements.SubProcess1.Parameters.PreviewRestoredPoints.Caption" Value="PreviewRestoredPoints" />
+			<Item Name="BaseElements.SubProcess1.Parameters.RemainingPoints.Caption" Value="RemainingPoints" />
+			<Item Name="BaseElements.SubProcess1.Parameters.RequestId.Caption" Value="RequestId" />
+			<Item Name="BaseElements.SubProcess1.Parameters.RequestId.DisplayValue" Value="[#Lookup.VM Request.[DEMO] Provision production VM.5df45f55-8755-42e3-8ab6-ea088c0f5156#]" />
+			<Item Name="BaseElements.SubProcess1.Parameters.RequestItemId.Caption" Value="RequestItemId" />
+			<Item Name="BaseElements.SubProcess1.Parameters.RestoredAllocatedTotal.Caption" Value="RestoredAllocatedTotal" />
+			<Item Name="BaseElements.SubProcess1.Parameters.RestoredBalance.Caption" Value="RestoredBalance" />
+			<Item Name="BaseElements.SubProcess1.Parameters.RestoredFundingTotal.Caption" Value="RestoredFundingTotal" />
+			<Item Name="BaseElements.SubProcess1.Parameters.RestoredPointsUsed.Caption" Value="RestoredPointsUsed" />
+			<Item Name="BaseElements.SubProcess1.Parameters.RestoredToConsume.Caption" Value="RestoredToConsume" />
+			<Item Name="BaseElements.SubProcess1.Parameters.SourceAllocatedTotal.Caption" Value="SourceAllocatedTotal" />
+			<Item Name="BaseElements.SubProcess1.Parameters.SourceCursorDate.Caption" Value="SourceCursorDate" />
+			<Item Name="BaseElements.SubProcess1.Parameters.SourceCursorId.Caption" Value="SourceCursorId" />
+			<Item Name="BaseElements.SubProcess1.Parameters.SourceQuantity.Caption" Value="SourceQuantity" />
+			<Item Name="BaseElements.SubProcess1.Parameters.SourceRemaining.Caption" Value="SourceRemaining" />
+			<Item Name="BaseElements.SubProcess1.Parameters.SourceTransactionId.Caption" Value="SourceTransactionId" />
+			<Item Name="BaseElements.SubProcess1.Parameters.TotalBalance.Caption" Value="TotalBalance" />
+			<Item Name="BaseElements.SubProcess1.Parameters.UsageTransactionId.Caption" Value="UsageTransactionId" />
+			<Item Name="BaseElements.SubProcess1.Parameters.VirtualMachineId.Caption" Value="VirtualMachineId" />
+			<Item Name="Caption" Value="Business process 1" />
+			<Item Name="LaneSets.LaneSet1.Caption" Value="LaneSet 1" />
+			<Item Name="LaneSets.LaneSet1.Lanes.Lane1.Caption" Value="Lane 1" />
+			<Item Name="NotificationCaption.Caption" Value="Process instance caption" />
+			<Item Name="NotificationCaption.DisplayValue" Value="[#Process name#]" />
+		</Items>
+	</Group>
+</Resources>

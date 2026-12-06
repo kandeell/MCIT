@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Resources Culture="en-US">
+	<Group Type="String">
+		<Items>
+			<Item Name="LocalizableStrings.LifecycleHistoryCaption.Value" Value="Request History" />
+			<Item Name="LocalizableStrings.LifecycleNoticeCaption.Value" Value="Lifecycle requests require TE Operations review and approval." />
+			<Item Name="LocalizableStrings.LifecycleSubtitleCaption.Value" Value="Request upgrades, downgrades, or termination for provisioned VMs" />
+			<Item Name="LocalizableStrings.LifecycleTitleCaption.Value" Value="VM Lifecycle Management" />
+		</Items>
+	</Group>
+</Resources>

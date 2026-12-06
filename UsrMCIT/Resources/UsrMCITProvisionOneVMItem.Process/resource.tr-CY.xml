@@ -2,8 +2,6 @@
 <Resources Culture="tr-CY">
 	<Group Type="String">
 		<Items>
-			<Item Name="BaseElements.LinkEntityToProcessUserTask1.Parameters.EntityId.Caption" Value="Nesne" />
-			<Item Name="BaseElements.LinkEntityToProcessUserTask1.Parameters.EntitySchemaId.Caption" Value="Nesne şeması" />
 			<Item Name="Caption" Value="MCIT Provision One VM Item" />
 		</Items>
 	</Group>

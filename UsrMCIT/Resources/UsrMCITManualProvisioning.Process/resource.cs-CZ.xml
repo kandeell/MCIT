@@ -2,43 +2,6 @@
 <Resources Culture="cs-CZ">
 	<Group Type="String">
 		<Items>
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Account.Caption" Value="Firma" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityCategory.Caption" Value="Kategorie" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityPriority.Caption" Value="Priorita" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityResult.Caption" Value="Výsledek činnosti" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Application.Caption" Value="Aplikace" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Case.Caption" Value="Požadavek" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Change.Caption" Value="Změna" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Contact.Caption" Value="Kontakt" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Contract.Caption" Value="Smlouva" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.CurrentActivityId.Caption" Value="Id úkolu" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Document.Caption" Value="Dokument" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Duration.Caption" Value="Doba trvání" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.DurationPeriod.Caption" Value="Doba trvání (období)" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ExecutionContext.Caption" Value="Kontext výkonu" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.FinApplication.Caption" Value="Aplikace" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Incident.Caption" Value="Incident" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.InformationOnStep.Caption" Value="Informace o kroku" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Invoice.Caption" Value="Faktura" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.IsActivityCompleted.Caption" Value="Aktivita dokončena" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Lead.Caption" Value="Potenciální zákazník" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Listing.Caption" Value="Listingy" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Opportunity.Caption" Value="Příležitost" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Order.Caption" Value="Objednávka" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.OwnerId.Caption" Value="Vlastník" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Problem.Caption" Value="Problém" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Project.Caption" Value="Projekt" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Property.Caption" Value="Vlastnosti" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.QueueItem.Caption" Value="Položka ve frontě" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Recommendation.Caption" Value="Doporučení" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Release.Caption" Value="Uvolnění" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBefore.Caption" Value="Upozorněte majitele předem" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBeforePeriod.Caption" Value="Upozornit majitele předem (období)" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Requests.Caption" Value="Žádost" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowExecutionPage.Caption" Value="Automaticky zobrazit stránku provádění" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowInScheduler.Caption" Value="Zobrazit v kalendáři" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartIn.Caption" Value="Zahájení provádění v" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartInPeriod.Caption" Value="Zahájení provádění v (období)" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.ConsiderTimeInFilter.Caption" Value="Zohledněte čas ve filtru" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.DataSourceFilters.Caption" Value="Filtry zdrojů dat" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.EntitySchemaId.Caption" Value="Objekt" />

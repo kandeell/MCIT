@@ -2434,7 +2434,7 @@ textarea.input { height: auto; resize: none; }
                 throw Error('VM Portal service returned an unexpected response format. Check Network > Execute > Response.');
             }
             async function command(action, data = {}) {
-                if (!['load','quote','createDraft'].includes(action)) throw Error('Only loading and draft creation are available.');
+                if (!['load','quote','createDraft','submitDraft'].includes(action)) throw Error('Unsupported lifecycle action.');
                 const path = location.pathname;
                 const marker = path.indexOf('/0/');
                 const root = marker >= 0 ? path.slice(0, marker) : path.replace(/\/0\/?$/, '');
@@ -2511,10 +2511,11 @@ textarea.input { height: auto; resize: none; }
                 return command('network', { vmId: vm.recordId, expectedModifiedOn: vm.modifiedOn, ip, vip });
             }
             async function submitLifecycle(vm, draft, requestId) {
-                return command('submit', { requestId, vmId: vm.recordId, expectedModifiedOn: vm.modifiedOn, draft });
+                if (!requestId) throw Error('Save the lifecycle draft before submitting.');
+                return command('submitDraft', { requestId });
             }
             async function submitBulk(vms, draft, requestId) {
-                return command('bulk', { requestId, vms: vms.map(v => ({ vmId: v.recordId, expectedModifiedOn: v.modifiedOn })), draft });
+                throw Error('Submit each saved termination draft using its original request ID.');
             }
             function exportCSV(rows) {
                 const columns = ['id', 'name', 'sourceRequestId', 'authority', 'project', 'environment', 'ip', 'vip', 'cpu', 'ram', 'storage', 'status', 'provisionedDate', 'zone'];
@@ -3683,6 +3684,17 @@ textarea.input { height: auto; resize: none; }
                     if(!r||!Array.isArray(r.saved)||r.saved.length!==targets.length)throw Error('Unexpected save response. Check history before retrying.');
                     this.setState({saved:r.saved});
                 }
+                async onSubmitSaved(e,el){
+                    const id=el?.dataset?.id;
+                    const row=(this.state.saved||[]).find(r=>r.id===id);
+                    if(!row||this.state.submitting)throw Error('Select one saved draft to submit.');
+                    this.setState({submitting:id});
+                    try{
+                        await submitLifecycle(null,null,id);
+                        await refreshData();
+                        this.setState({submittedIds:[...(this.state.submittedIds||[]),id]});
+                    } finally {this.setState({submitting:null});}
+                }
                 fieldSelect(label,field,options,placeholder){return select({label,id:'lc-'+field,value:this.state[field],action:'onField',options,placeholder,attrs:{'data-field':field}});}
                 fieldInput(label,field,extra={}){return input({label,id:'lc-'+field,value:this.state[field],action:'onField',...extra,attrs:{'data-field':field,...(extra.attrs||{})}});}
                 configBox(){const c=this.config;return c?html`<div class="rounded-lg border p-3" style="background:var(--we-tint-80);border-color:var(--we-tint-300)"><p class="font-medium text-xs" style="color:var(--color-we-600)">Contract Point Config · ${c.version}</p><p class="text-xs">${c.cpu} vCPU / pt · ${c.ram} GB RAM / pt · ${c.storage} GB Storage / pt</p><p class="text-xs">Available balance: <strong>${c.available===null?'Unavailable for this user':c.available+' pts'}</strong></p></div>`:'';}
@@ -3693,7 +3705,7 @@ textarea.input { height: auto; resize: none; }
                 backup(){return html`<div class="flex flex-col gap-5">${this.fieldSelect('Data Disposal Method','disposal',DISPOSAL_METHODS)}<label class="rounded-xl border p-4 flex items-start gap-3" style="border-color:var(--red-300);background:var(--red-25);color:var(--red-600)"><input id="lc-backup" type="checkbox" data-on-change="onBackup" ${this.state.backupConfirmed?'checked':''}/> I confirm that all critical data has been backed up or will be handled per the selected disposal method, and I understand actual termination cannot be undone.</label></div>`;}
                 reviewResize(){const n=this.preview(),v=this.vm,d=this.state;return html`<div class="rounded-xl border p-4"><p class="text-sm font-medium">Requested configuration (base)</p>${[['Points',v.points,n.points],['CPU',v.cpu,n.cpu],['RAM',v.ram,n.ram],['Storage',v.storage,n.storage]].map(x=>specRow(x[0],x[1],x[2],d.action==='upgrade'))}${(this.config.rates||[]).filter(r=>Number(d.addOns[r.id])>0).map(r=>html`<p class="text-sm">${r.name}: ${d.addOns[r.id]} ${r.unit}</p>`)}<p class="text-sm mt-2">Estimated charges: ${n.charges} ${n.currency}</p>${d.action==='downgrade'?alert({severity:'warning',message:'Restoration outcome pending TE Finance review.'}):''}</div>`;}
                 review(){const d=this.state;return html`<div class="flex flex-col gap-4">${this.details()}${d.action==='terminate'?html`<p>Planned date: ${d.requestedDate} · ${TERMINATION_REASONS.find(r=>r.value===d.reason)?.label} · ${DISPOSAL_METHODS.find(r=>r.value===d.disposal)?.label} · Backup confirmed</p>`:this.reviewResize()}<p class="text-sm">Reason: ${d.reason} · Urgency: ${d.urgency}</p><p class="text-sm">${d.justification}</p>${alert({severity:'info',message:'Save a real draft for approval integration. No VM or point changes are executed and no approval is sent yet.'})}</div>`;}
-                template(){const d=this.state;if(d.saved)return html`<div class="section-card p-6 text-center"><div class="flex justify-center" style="color:var(--green-600)">${icon('checkCircle',{size:32})}</div><h2 class="text-xl font-semibold mt-3">Request Draft Saved</h2><p class="text-sm text-gray-500">Not submitted for approval.</p><div class="my-4">${d.saved.map(r=>html`<p class="font-mono" style="color:var(--color-we-600)">${r.number}</p>`)}</div><div class="flex justify-center gap-3">${button({label:'View Request History',action:'onHistory'})}${button({label:'Back to VM Inventory',variant:'primary',action:'onBackToList'})}</div></div>`;
+                template(){const d=this.state;if(d.saved)return html`<div class="section-card p-6 text-center"><div class="flex justify-center" style="color:var(--green-600)">${icon('checkCircle',{size:32})}</div><h2 class="text-xl font-semibold mt-3">Request Draft Saved</h2><p class="text-sm text-gray-500">Each request enters approval only after server validation.</p><div class="my-4">${d.saved.map(r=>html`<div class="flex items-center justify-center gap-3 py-2"><span class="font-mono" style="color:var(--color-we-600)">${r.number}</span>${(d.submittedIds||[]).includes(r.id)?'<span>Submitted</span>':button({label:'Submit Request',variant:'primary',action:'onSubmitSaved',disabled:!!d.submitting,attrs:{'data-id':r.id}})}</div>`)}</div><div class="flex justify-center gap-3">${button({label:'View Request History',action:'onHistory'})}${button({label:'Back to VM Inventory',variant:'primary',action:'onBackToList'})}</div></div>`;
                     if(d.step===0)return html`<div class="section-card p-5"><h3 class="font-semibold mb-3">Select Lifecycle Action</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-4">${ACTIONS.map(a=>html`<button class="rounded-xl border p-5 text-left" data-on-click="onSelectAction" data-action="${a.key}"><div style="color:${a.color}">${icon(a.icon,{size:20})}</div><p class="font-semibold mt-3">${a.title}</p><p class="text-xs text-gray-500">${a.key==='downgrade'?'Reduce resources; restoration subject to finance review.':a.desc}</p></button>`)}</div></div>`;
                     const steps=['VM Details',d.action==='terminate'?'Termination Details':d.action==='upgrade'?'Additional Points':'Points to Remove',d.action==='terminate'?'Data & Backup':'Justification','Review & Save'];
                     return html`<div class="flex flex-col gap-4"><div class="flex items-center gap-3">${button({label:'VM Lifecycle',variant:'ghost',action:'onBackToList'})}<span>›</span><span class="font-medium text-sm">${this.targets.length===1?this.vm.name:this.targets.length+' VMs'}</span>${actionBadge(d.action)}</div>${sectionCard({body:html`${stepBar(steps,d.step-1)}${d.step===1?this.details():d.step===2?(d.action==='terminate'?this.termination():this.resize()):d.step===3?(d.action==='terminate'?this.backup():this.justification()):this.review()}<div class="flex items-center justify-between mt-6 pt-5 border-t">${button({label:d.step===1?'Change Action':'Back',action:'onPrev'})}<span class="text-xs text-gray-400">Step ${d.step} of 4</span>${button({label:d.step===4?'Save Request Draft':'Continue',variant:d.step===4&&d.action==='terminate'?'danger':'primary',action:'onNext',disabled:!this.canProceed()})}</div>`})}</div>`;
@@ -3706,8 +3718,8 @@ textarea.input { height: auto; resize: none; }
             // Source: prototype/src/mcit/VMLifecycle.tsx → VMLifecycleHistory (page key: 'vm-lifecycle-history')
             const { PortalElement, css } = require("core/portal-element.js");
             const { html } = require("core/html.js");
-            const { button, select, sectionCard, emptyState } = require("ui/index.js");
-            const { LC_REQUESTS, refreshData } = require("data/api.js");
+            const { button, select, sectionCard, emptyState, alert } = require("ui/index.js");
+            const { LC_REQUESTS, SESSION, refreshData, submitLifecycle } = require("data/api.js");
             const { actionBadge, lcStatusBadge, th, td } = require("mcit/vm-lifecycle-parts.js");
             const styles = css `
   .history-row:hover {
@@ -3723,7 +3735,7 @@ textarea.input { height: auto; resize: none; }
                 static get portal() { return 'mcit'; }
                 static get styles() { return styles; }
                 initialState() {
-                    return { filterAction: 'all' };
+                    return { filterAction: 'all', submitting: null, refreshing: false, error: '' };
                 }
                 async load() {
                     await refreshData();
@@ -3735,6 +3747,34 @@ textarea.input { height: auto; resize: none; }
                 onBack() {
                     this.navigate('vm-lifecycle');
                 }
+                async onRefresh() {
+                    if (this.state.refreshing || this.state.submitting) return;
+                    this.setState({ refreshing: true, error: '' });
+                    try { await refreshData(); this.requests = LC_REQUESTS; }
+                    catch (error) { this.setState({ error: error.message || 'Request history could not be refreshed.' }); }
+                    finally { this.setState({ refreshing: false }); }
+                }
+                async onSubmitDraft(event, element) {
+                    const requestId = element?.dataset?.id;
+                    const row = this.requests.find(r => r.recordId === requestId);
+                    if (!SESSION.canCreate || !row || row.status !== 'Draft' ||
+                        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestId || '') ||
+                        this.state.submitting) throw Error('The saved draft is no longer eligible for submission. Refresh history.');
+                    this.setState({ submitting: requestId, error: '' });
+                    try {
+                        await submitLifecycle(null, null, requestId);
+                        await refreshData();
+                        this.requests = LC_REQUESTS;
+                    } catch (error) {
+                        this.setState({ error: error.message || 'Submission failed. Refresh history before retrying.' });
+                    } finally { this.setState({ submitting: null }); }
+                }
+                onOpenRequest(event, element) {
+                    const requestId = element?.dataset?.id;
+                    if (!this.requests.some(r => r.recordId === requestId)) return;
+                    this.dispatchEvent(new CustomEvent('usr-open-request', { bubbles: true, composed: true,
+                        detail: { id: requestId } }));
+                }
                 template() {
                     const { filterAction } = this.state;
                     const filtered = this.requests.filter((r) => filterAction === 'all' || r.action === filterAction);
@@ -3745,8 +3785,12 @@ textarea.input { height: auto; resize: none; }
             <h1 class="text-xl font-semibold text-gray-900">Lifecycle Request History</h1>
             <p class="text-sm text-gray-500 mt-0.5">Draft and submitted lifecycle requests for VMs visible to your account. Saved draft snapshots are shown where available. Point deltas are previews, not actual ledger movements.</p>
           </div>
-          ${button({ variant: 'secondary', icon: 'chevLeft', label: 'Back to VM Lifecycle', action: 'onBack' })}
+          <div class="flex gap-2">
+            ${button({ variant: 'secondary', label: 'Refresh status', action: 'onRefresh', disabled: this.state.refreshing || !!this.state.submitting })}
+            ${button({ variant: 'secondary', icon: 'chevLeft', label: 'Back to VM Lifecycle', action: 'onBack' })}
+          </div>
         </div>
+        ${this.state.error ? alert({ severity: 'error', message: this.state.error }) : ''}
 
         ${sectionCard({
                         body: html `<div class="flex items-center gap-3">
@@ -3774,7 +3818,7 @@ textarea.input { height: auto; resize: none; }
                   <table class="w-full text-sm">
                     <thead>
                       <tr class="table-head border-b">
-                        ${['Request ID', 'VM', 'Action', 'From', 'To', 'Point Δ (preview)', 'Status', 'Submitted'].map((h) => th(h))}
+                        ${['Request ID', 'VM', 'Action', 'From', 'To', 'Point Δ (preview)', 'Status', 'Submitted', 'Actions'].map((h) => th(h))}
                       </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-50">
@@ -3790,6 +3834,7 @@ textarea.input { height: auto; resize: none; }
                           ${td(d.points>0 ? (d.action==='upgrade'?'+':'−')+d.points+' (preview)' : '—')}
                           ${td(lcStatusBadge(r.status))}
                           ${td(String(r.submittedAt || '—').slice(0, 10), true)}
+                          ${td(html `<div class="flex gap-2">${r.recordId ? button({ label: 'Open request', action: 'onOpenRequest', size: 'sm', attrs: { 'data-id': r.recordId } }) : ''}${r.recordId && r.status === 'Draft' && SESSION.canCreate ? button({ label: this.state.submitting === r.recordId ? 'Submitting...' : 'Submit Request', action: 'onSubmitDraft', variant: 'primary', size: 'sm', disabled: !!this.state.submitting, attrs: { 'data-id': r.recordId } }) : ''}</div>`)}
                         </tr>`;})}
                     </tbody>
                   </table>
@@ -3844,3 +3889,4 @@ textarea.input { height: auto; resize: none; }
     }
     return { installStyle, openHistory };
 });
+

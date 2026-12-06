@@ -1,0 +1,10 @@
+﻿{
+  "Descriptor": {
+    "UId": "8f42867c-3096-4635-9db4-b851cb494824",
+    "Name": "UsrMCITVMGrantOutboxDispatcher",
+    "ModifiedOnUtc": "\/Date(1796153079000)\/",
+    "ManagerName": "SourceCodeSchemaManager",
+    "Caption": "MCIT VM grant outbox dispatcher",
+    "DependsOn": []
+  }
+}

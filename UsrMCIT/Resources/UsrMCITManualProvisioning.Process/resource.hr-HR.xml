@@ -2,43 +2,6 @@
 <Resources Culture="hr-HR">
 	<Group Type="String">
 		<Items>
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Account.Caption" Value="Račun" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityCategory.Caption" Value="Kategorija" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityPriority.Caption" Value="Prioritet" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityResult.Caption" Value="Rezultat aktivnosti" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Application.Caption" Value="Aplikacija" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Case.Caption" Value="Zahtjev" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Change.Caption" Value="Promjena" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Contact.Caption" Value="Kontakt" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Contract.Caption" Value="Ugovor" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.CurrentActivityId.Caption" Value="Id zadatka" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Document.Caption" Value="Dokument" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Duration.Caption" Value="Trajanje" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.DurationPeriod.Caption" Value="Trajanje (period)" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ExecutionContext.Caption" Value="Kontekst izvršenja" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.FinApplication.Caption" Value="Aplikacija" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Incident.Caption" Value="Incident" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.InformationOnStep.Caption" Value="Informacije o koraku" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Invoice.Caption" Value="Račun" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.IsActivityCompleted.Caption" Value="Aktivnost završena" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Lead.Caption" Value="Potencijal" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Listing.Caption" Value="Oglasi" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Opportunity.Caption" Value="Prilike" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Order.Caption" Value="Narudžba" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.OwnerId.Caption" Value="Vlasnik" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Problem.Caption" Value="Problem" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Project.Caption" Value="Projekt" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Property.Caption" Value="Svojstva" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.QueueItem.Caption" Value="Stavka čekanja" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Recommendation.Caption" Value="Preporuka" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Release.Caption" Value="Release" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBefore.Caption" Value="Podsjetite vlasnika unaprijed" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBeforePeriod.Caption" Value="Podsjeti vlasnika unaprijed (razdoblje)" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Requests.Caption" Value="Zahtjev" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowExecutionPage.Caption" Value="Automatski prikaži stranicu izvršenja" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowInScheduler.Caption" Value="Pokaži u kalendaru" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartIn.Caption" Value="Počnite izvršavati u" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartInPeriod.Caption" Value="Počnite izvršavati za (period)" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.ConsiderTimeInFilter.Caption" Value="Uzmite u obzir vrijeme u filtru" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.DataSourceFilters.Caption" Value="Filtri izvora podataka" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.EntitySchemaId.Caption" Value="Objekt" />

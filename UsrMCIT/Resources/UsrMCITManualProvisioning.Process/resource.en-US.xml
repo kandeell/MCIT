@@ -2,7 +2,7 @@
 <Resources Culture="en-US">
 	<Group Type="String">
 		<Items>
-			<Item Name="BaseElements.ActivityUserTask1.Caption" Value="Manual VM Provisioning" />
+			<Item Name="BaseElements.ActivityUserTask1.Caption" Value="Confirm VM decommissioning" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.Account.Caption" Value="Account" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityCategory.Caption" Value="Category" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityCategory.DisplayValue" Value="To do" />
@@ -17,13 +17,15 @@
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.CurrentActivityId.Caption" Value="Task Id" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.Document.Caption" Value="Document" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.Duration.Caption" Value="Duration" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Duration.DisplayValue" Value="1" />
+			<Item Name="BaseElements.ActivityUserTask1.Parameters.Duration.DisplayValue" Value="20" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.DurationPeriod.Caption" Value="Duration (period)" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.DurationPeriod.DisplayValue" Value="days" />
+			<Item Name="BaseElements.ActivityUserTask1.Parameters.DurationPeriod.DisplayValue" Value="0" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.ExecutionContext.Caption" Value="Execution context" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.FinApplication.Caption" Value="Application" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.Incident.Caption" Value="Incident" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.InformationOnStep.Caption" Value="Information on step" />
+			<Item Name="BaseElements.ActivityUserTask1.Parameters.InformationOnStep.DisplayValue" Value="Confirm that the selected VM has been decommissioned and all required backup and data disposal actions have been completed. Only confirm after successful execution." />
+			<Item Name="BaseElements.ActivityUserTask1.Parameters.InformationOnStep.Value" Value="Confirm that the selected VM has been decommissioned and all required backup and data disposal actions have been completed. Only confirm after successful execution." />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.Invoice.Caption" Value="Invoice" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.IsActivityCompleted.Caption" Value="Activity completed" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.IsActivityCompleted.DisplayValue" Value="false" />
@@ -38,8 +40,8 @@
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.Property.Caption" Value="Properties" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.QueueItem.Caption" Value="Queue item" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.Recommendation.Caption" Value="Recommendation" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Recommendation.DisplayValue" Value="Provision VM Request" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Recommendation.Value" Value="Provision VM Request" />
+			<Item Name="BaseElements.ActivityUserTask1.Parameters.Recommendation.DisplayValue" Value="Confirm VM decommissioning" />
+			<Item Name="BaseElements.ActivityUserTask1.Parameters.Recommendation.Value" Value="Confirm VM decommissioning" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.Release.Caption" Value="Release" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBefore.Caption" Value="Remind owner in advance" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBefore.DisplayValue" Value="0" />
@@ -47,7 +49,7 @@
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBeforePeriod.DisplayValue" Value="0" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.Requests.Caption" Value="Request" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.RoleId.Caption" Value="Role" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.RoleId.DisplayValue" Value="[#Lookup.Roles (view).TE VM Lifecycle Operator.a2c5bbb3-76cc-45ad-9bb5-9d11668f4b18#]" />
+			<Item Name="BaseElements.ActivityUserTask1.Parameters.RoleId.DisplayValue" Value="[#Lookup.System administration object.TE VM Lifecycle Operator.a2c5bbb3-76cc-45ad-9bb5-9d11668f4b18#]" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowExecutionPage.Caption" Value="Show execution page automatically" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowExecutionPage.DisplayValue" Value="false" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowInScheduler.Caption" Value="Show in calendar" />
@@ -56,6 +58,8 @@
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartIn.DisplayValue" Value="0" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartInPeriod.Caption" Value="Start executing in (period)" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartInPeriod.DisplayValue" Value="0" />
+			<Item Name="BaseElements.ActivityUserTask1.Parameters.UsrMCITVMRequest.Caption" Value="MCIT VM Request" />
+			<Item Name="BaseElements.ActivityUserTask1.Parameters.UsrMCITVMRequest.DisplayValue" Value="[#Provisioning request ID#]" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.UsrUsrContractConfigVersion.Caption" Value="Contract Configuration Version" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.UsrUsrVirtualMachine.Caption" Value="Virtual Machine" />
 			<Item Name="BaseElements.AddDataUserTask1.Caption" Value="Record Provisioning Success" />
@@ -67,6 +71,7 @@
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.RecordAddMode.Caption" Value="Record adding mode" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.RecordDefValues.Caption" Value="Set column values" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.RecordId.Caption" Value="Created record Id" />
+			<Item Name="BaseElements.ApplyApprovedDowngradeRestoration.Caption" Value="Restore approved downgrade points" />
 			<Item Name="BaseElements.AutoGeneratedPageUserTask1.Caption" Value="Record Provisioning Outcome" />
 			<Item Name="BaseElements.AutoGeneratedPageUserTask1.Parameters.Account.Caption" Value="Account" />
 			<Item Name="BaseElements.AutoGeneratedPageUserTask1.Parameters.ActivityPriority.Caption" Value="Priority" />
@@ -124,6 +129,7 @@
 			<Item Name="BaseElements.AutoGeneratedPageUserTask1.Parameters.VMHostname.Caption" Value="Hostname" />
 			<Item Name="BaseElements.AutoGeneratedPageUserTask1.Parameters.VMIPAddress.Caption" Value="IP Address" />
 			<Item Name="BaseElements.AutoGeneratedPageUserTask1.Parameters.VMIdentifier.Caption" Value="VM Identifier" />
+			<Item Name="BaseElements.CaptureRecoveryInitiator.Caption" Value="Capture recovery initiator" />
 			<Item Name="BaseElements.ChangeDataUserTask1.Caption" Value="Record Provisioning Failure" />
 			<Item Name="BaseElements.ChangeDataUserTask1.Parameters.ConsiderTimeInFilter.Caption" Value="Consider time in the filter" />
 			<Item Name="BaseElements.ChangeDataUserTask1.Parameters.ConsiderTimeInFilter.DisplayValue" Value="true" />
@@ -159,26 +165,118 @@
 			<Item Name="BaseElements.CheckRetryCommitmentOutcome.Caption" Value="Retry commitment succeeded?" />
 			<Item Name="BaseElements.CheckRetryCommitmentPolicy.Caption" Value="Commitment policy enabled for retry?" />
 			<Item Name="BaseElements.CommitApprovedExistingVMResize.Caption" Value="Apply approved existing VM resize" />
+			<Item Name="BaseElements.CommitApprovedLifecycleUpgrade.Caption" Value="Commit approved VM upgrade" />
 			<Item Name="BaseElements.CommitApprovedProvisioning.Caption" Value="Commit approved provisioning atomically" />
+			<Item Name="BaseElements.ConditionalFlow_ActivityUserTask1_ScriptTask2.Caption" Value="Confirmation completed" />
 			<Item Name="BaseElements.ConditionalFlow_CheckCommitmentOutcome_ChangeDataUserTask2.Caption" Value="Committed" />
 			<Item Name="BaseElements.ConditionalFlow_CheckCommitmentPolicy_CommitApprovedProvisioning.Caption" Value="Posting enabled" />
 			<Item Name="BaseElements.ConditionalFlow_CheckRetryCommitmentOutcome_MarkRetryRequestCompleted.Caption" Value="Committed" />
 			<Item Name="BaseElements.ConditionalFlow_CheckRetryCommitmentPolicy_CommitApprovedExistingVMResize.Caption" Value="Isolated resize enabled" />
 			<Item Name="BaseElements.ConditionalFlow_CheckRetryCommitmentPolicy_RetryApprovedCommitment.Caption" Value="Posting enabled" />
+			<Item Name="BaseElements.ConditionalFlow_ConfirmLifecycleExecution_RouteConfirmedLifecycleAction.Caption" Value="Completed" />
 			<Item Name="BaseElements.ConditionalFlow_ExclusiveGateway1_CheckCommitmentPolicy.Caption" Value="All Provisioned" />
+			<Item Name="BaseElements.ConditionalFlow_ExclusiveGateway2_ReadRecoveryRequest.Caption" Value="Recovery enabled" />
+			<Item Name="BaseElements.ConditionalFlow_ExclusiveGateway2_RecoverApprovedLifecycleUpgrade.Caption" Value="Confirmed upgrade recovery" />
+			<Item Name="BaseElements.ConditionalFlow_ExclusiveGateway2_ValidateProvisioningRecovery.Caption" Value="Recovery enabled" />
+			<Item Name="BaseElements.ConditionalFlow_ExclusiveGateway2_ValidateTerminationRecovery.Caption" Value="Termination recovery enabled" />
+			<Item Name="BaseElements.ConditionalFlow_RouteConfirmedLifecycleAction_ApplyApprovedDowngradeRestoration.Caption" Value="Downgrade" />
+			<Item Name="BaseElements.ConditionalFlow_RouteConfirmedLifecycleAction_CommitApprovedLifecycleUpgrade.Caption" Value="Upgrade" />
+			<Item Name="BaseElements.ConditionalFlow_RouteConfirmedLifecycleAction_FinalizeApprovedTermination.Caption" Value="Termination" />
+			<Item Name="BaseElements.ConditionalFlow_RouteExistingLifecycle_ConfirmLifecycleExecution.Caption" Value="Submitted lifecycle action" />
 			<Item Name="BaseElements.ConditionalFlow_RouteExistingVMRequest_ChangeDataUserTask3.Caption" Value="Existing VM: await manual provisioning" />
-			<Item Name="BaseElements.ConditionalSequenceFlow1.Caption" Value="Provisioned" />
-			<Item Name="BaseElements.ConditionalSequenceFlow2.Caption" Value="Provisioning Failed" />
-			<Item Name="BaseElements.ConditionalSequenceFlow3.Caption" Value="All Provisioned" />
+			<Item Name="BaseElements.ConditionalFlow_RouteExistingVMRequest_RouteExistingLifecycle.Caption" Value="Existing VM: await manual provisioning" />
+			<Item Name="BaseElements.ConditionalFlow_ValidateProvisioningRecovery_SetRecoveryRequestId.Caption" Value="Validated" />
+			<Item Name="BaseElements.ConditionalFlow_ValidateTerminationRecovery_ScriptTask3.Caption" Value="Validated approved termination" />
+			<Item Name="BaseElements.ConditionalSequenceFlow1.Caption" Value="done" />
+			<Item Name="BaseElements.ConditionalSequenceFlow2.Caption" Value="Completed" />
+			<Item Name="BaseElements.ConditionalSequenceFlow3.Caption" Value="Termination" />
+			<Item Name="BaseElements.ConditionalSequenceFlow5.Caption" Value="Conditional flow 5" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Caption" Value="Confirm existing VM lifecycle execution" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Account.Caption" Value="Account" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ActivityCategory.Caption" Value="Category" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ActivityCategory.DisplayValue" Value="To do" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ActivityPriority.Caption" Value="Priority" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ActivityPriority.DisplayValue" Value="ab96fa02-7fe6-df11-971b-001d60e938c6" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ActivityResult.Caption" Value="Result of activity" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Application.Caption" Value="Application" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Case.Caption" Value="Case" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Change.Caption" Value="Change" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Contact.Caption" Value="Contact" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Contract.Caption" Value="Contract" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.CurrentActivityId.Caption" Value="Task Id" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Document.Caption" Value="Document" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Duration.Caption" Value="Duration" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Duration.DisplayValue" Value="20" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.DurationPeriod.Caption" Value="Duration (period)" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.DurationPeriod.DisplayValue" Value="0" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ExecutionContext.Caption" Value="Execution context" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.FinApplication.Caption" Value="Application" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Incident.Caption" Value="Incident" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.InformationOnStep.Caption" Value="Information on step" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Invoice.Caption" Value="Invoice" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.IsActivityCompleted.Caption" Value="Activity completed" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.IsActivityCompleted.DisplayValue" Value="false" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Lead.Caption" Value="Lead" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Listing.Caption" Value="Listings" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.OmniChat.Caption" Value="Chat" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Opportunity.Caption" Value="Opportunity" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Order.Caption" Value="Order" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.OwnerId.Caption" Value="Owner" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Problem.Caption" Value="Problem" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Project.Caption" Value="Project" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Property.Caption" Value="Properties" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.QueueItem.Caption" Value="Queue item" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Recommendation.Caption" Value="Recommendation" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Recommendation.DisplayValue" Value="Confirm approved VM lifecycle execution for the linked request. Do not change VM status or points directly." />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Recommendation.Value" Value="Confirm approved VM lifecycle execution for the linked request. Do not change VM status or points directly." />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Release.Caption" Value="Release" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.RemindBefore.Caption" Value="Remind owner in advance" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.RemindBefore.DisplayValue" Value="0" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.RemindBeforePeriod.Caption" Value="Remind owner in advance (period)" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.RemindBeforePeriod.DisplayValue" Value="0" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Requests.Caption" Value="Request" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.RoleId.Caption" Value="Role" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.RoleId.DisplayValue" Value="[#Lookup.System administration object.TE VM Lifecycle Operator.a2c5bbb3-76cc-45ad-9bb5-9d11668f4b18#]" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ShowExecutionPage.Caption" Value="Show execution page automatically" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ShowExecutionPage.DisplayValue" Value="false" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ShowInScheduler.Caption" Value="Show in calendar" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ShowInScheduler.DisplayValue" Value="false" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.StartIn.Caption" Value="Start executing in" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.StartIn.DisplayValue" Value="0" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.StartInPeriod.Caption" Value="Start executing in (period)" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.StartInPeriod.DisplayValue" Value="0" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.UsrMCITVMRequest.Caption" Value="MCIT VM Request" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.UsrMCITVMRequest.DisplayValue" Value="[#Provisioning request ID#]" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.UsrUsrContractConfigVersion.Caption" Value="Contract Configuration Version" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.UsrUsrVirtualMachine.Caption" Value="Virtual Machine" />
+			<Item Name="BaseElements.DefaultFlow_ActivityUserTask1_EndTerminationNotConfirmed.Caption" Value="Not confirmed" />
 			<Item Name="BaseElements.DefaultFlow_CheckCommitmentOutcome_ChangeDataUserTask3.Caption" Value="Commitment failed" />
 			<Item Name="BaseElements.DefaultFlow_CheckCommitmentPolicy_ChangeDataUserTask2.Caption" Value="Posting disabled" />
 			<Item Name="BaseElements.DefaultFlow_CheckRetryCommitmentOutcome_EndRetryCommitment.Caption" Value="Commitment failed" />
 			<Item Name="BaseElements.DefaultFlow_CheckRetryCommitmentPolicy_EndRetryDisabled.Caption" Value="Posting disabled" />
+			<Item Name="BaseElements.DefaultFlow_ConfirmLifecycleExecution_ChangeDataUserTask3.Caption" Value="Execution not confirmed" />
+			<Item Name="BaseElements.DefaultFlow_RouteConfirmedLifecycleAction_ChangeDataUserTask3.Caption" Value="Other action remains pending" />
+			<Item Name="BaseElements.DefaultFlow_RouteExistingLifecycle_ChangeDataUserTask3.Caption" Value="Existing resize retry remains manual" />
 			<Item Name="BaseElements.DefaultFlow_RouteExistingVMRequest_ReadDataUserTask2.Caption" Value="New VM: existing provisioning" />
+			<Item Name="BaseElements.DefaultFlow_ValidateTerminationRecovery_EndTerminationRecoveryRejected.Caption" Value="Recovery rejected" />
 			<Item Name="BaseElements.DefaultSequenceFlow1.Caption" Value="Not All Provisioned" />
+			<Item Name="BaseElements.DefaultSequenceFlow2.Caption" Value="Posting disabled" />
+			<Item Name="BaseElements.EndApprovedDowngrade.Caption" Value="Approved downgrade completed" />
+			<Item Name="BaseElements.EndApprovedTermination.Caption" Value="Approved termination completed" />
+			<Item Name="BaseElements.EndApprovedUpgrade.Caption" Value="Approved upgrade completed" />
+			<Item Name="BaseElements.EndApprovedUpgradeRecovery.Caption" Value="Upgrade commitment recovery completed" />
+			<Item Name="BaseElements.EndRecoveryRejected.Caption" Value="Provisioning recovery rejected" />
 			<Item Name="BaseElements.EndRetryCommitment.Caption" Value="Commitment retry finished" />
 			<Item Name="BaseElements.EndRetryDisabled.Caption" Value="Commitment retry disabled" />
+			<Item Name="BaseElements.EndTerminationNotConfirmed.Caption" Value="Termination remains pending confirmation" />
+			<Item Name="BaseElements.EndTerminationRecoveryRejected.Caption" Value="Termination recovery rejected" />
 			<Item Name="BaseElements.ExclusiveGateway1.Caption" Value="All VMs Provisioned?" />
+			<Item Name="BaseElements.ExclusiveGateway2.Caption" Value="Provisioning recovery requested?." />
+			<Item Name="BaseElements.ExclusiveGateway3.Caption" Value="Confirmed termination recovery enabled?" />
+			<Item Name="BaseElements.FinalizeApprovedTermination.Caption" Value="Complete confirmed VM termination" />
+			<Item Name="BaseElements.FormulaTask1.Caption" Value="Set Automatic Provisioning Request ID" />
+			<Item Name="BaseElements.FormulaTask2.Caption" Value="Capture termination confirmation activity" />
+			<Item Name="BaseElements.FormulaTask3.Caption" Value="Capture automatic commitment initiator" />
 			<Item Name="BaseElements.LinkEntityToProcessUserTask1.Caption" Value="Link VM Manual Provisioning to Request" />
 			<Item Name="BaseElements.LinkEntityToProcessUserTask1.Parameters.EntityId.Caption" Value="Object" />
 			<Item Name="BaseElements.LinkEntityToProcessUserTask1.Parameters.EntityId.DisplayValue" Value="[#Read VM Request.First item of resulting collection.Id#]" />
@@ -288,21 +386,53 @@
 			<Item Name="BaseElements.ReadDataUserTask4.Parameters.ResultIntegerFunction.Caption" Value="Function result (Integer)" />
 			<Item Name="BaseElements.ReadDataUserTask4.Parameters.ResultRowsCount.Caption" Value="Number of records read" />
 			<Item Name="BaseElements.ReadDataUserTask4.Parameters.ResultType.Caption" Value="Type of result" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Caption" Value="Read recovery request" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.AggregationColumnName.Caption" Value="Name of aggregate function column" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.CanReadUncommitedData.Caption" Value="Read uncommitted data" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ConsiderTimeInFilter.Caption" Value="Consider time in the filter" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ConsiderTimeInFilter.DisplayValue" Value="false" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.DataSourceFilters.Caption" Value="Data source of filters" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.EntityColumnMetaPathes.Caption" Value="Columns to read" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.FunctionType.Caption" Value="Aggregate function type" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.IgnoreDisplayValues.Caption" Value="Do not read displayed values of lookup columns" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.NumberOfRecords.Caption" Value="Number of records to read" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.OrderInfo.Caption" Value="Columns order" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ReadSomeTopRecords.Caption" Value="Read first" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultCompositeObjectList.Caption" Value="Collection of records" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultCount.Caption" Value="Number of records" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultDateTimeFunction.Caption" Value="Function result (Date/Time)" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultEntity.Caption" Value="First item of resulting collection" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultEntityCollection.Caption" Value="Resulting collection" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultFloatFunction.Caption" Value="Function result (Decimal)" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultIntegerFunction.Caption" Value="Function result (Integer)" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultRowsCount.Caption" Value="Number of records read" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultType.Caption" Value="Type of result" />
+			<Item Name="BaseElements.RecoverApprovedLifecycleUpgrade.Caption" Value="Recover confirmed approved VM upgrade" />
 			<Item Name="BaseElements.RetryApprovedCommitment.Caption" Value="Retry atomic commitment without provisioning" />
+			<Item Name="BaseElements.RouteConfirmedLifecycleAction.Caption" Value="Route confirmed lifecycle action" />
+			<Item Name="BaseElements.RouteExistingLifecycle.Caption" Value="Route existing VM lifecycle" />
 			<Item Name="BaseElements.RouteExistingVMRequest.Caption" Value="Route existing VM request" />
+			<Item Name="BaseElements.ScriptTask1.Caption" Value="Recover approved downgrade" />
+			<Item Name="BaseElements.ScriptTask2.Caption" Value="Execute confirmed termination" />
+			<Item Name="BaseElements.ScriptTask3.Caption" Value="Prepare approved termination" />
+			<Item Name="BaseElements.ScriptTask4.Caption" Value="Validate and resume confirmed termination" />
+			<Item Name="BaseElements.SequenceFlow_ValidateProvisioningRecovery_EndRecoveryRejected.Caption" Value="Rejected" />
+			<Item Name="BaseElements.SetRecoveryRequestId.Caption" Value="Set recovery request ID" />
 			<Item Name="BaseElements.StartSignal1.Parameters.RecordId.Caption" Value="Unique identifier of record" />
 			<Item Name="BaseElements.SubProcess1.Caption" Value="MCIT Provision One VM Item 1" />
 			<Item Name="BaseElements.SubProcess1.Parameters.CompletedIterationsCount.Caption" Value="Number of completed instances" />
 			<Item Name="BaseElements.SubProcess1.Parameters.InputRecordCollection.Caption" Value="Input record collection" />
 			<Item Name="BaseElements.SubProcess1.Parameters.InputRecordCollection.DisplayValue" Value="[#Read VM Request Items.Collection of records#]" />
 			<Item Name="BaseElements.SubProcess1.Parameters.InputRecordCollection.VMRequestId.Caption" Value="VMRequestId" />
-			<Item Name="BaseElements.SubProcess1.Parameters.InputRecordCollection.VMRequestId.DisplayValue" Value="[#StartSignal1.Unique identifier of record#]" />
+			<Item Name="BaseElements.SubProcess1.Parameters.InputRecordCollection.VMRequestId.DisplayValue" Value="Provisioning request ID" />
 			<Item Name="BaseElements.SubProcess1.Parameters.InputRecordCollection.VMRequestItemId.Caption" Value="VMRequestItemId" />
 			<Item Name="BaseElements.SubProcess1.Parameters.InputRecordCollection.VMRequestItemId.DisplayValue" Value="[#Read VM Request Items.Collection of records:Id#]" />
 			<Item Name="BaseElements.SubProcess1.Parameters.OutputRecordCollection.Caption" Value="Output record collection" />
 			<Item Name="BaseElements.SubProcess1.Parameters.OutputRecordCollection.ProvisioningSucceeded.Caption" Value="ProvisioningSucceeded" />
 			<Item Name="BaseElements.SubProcess1.Parameters.TerminatedIterationsCount.Caption" Value="Number of terminated instances" />
 			<Item Name="BaseElements.SubProcess1.Parameters.TotalIterationsCount.Caption" Value="Total number of instances" />
+			<Item Name="BaseElements.ValidateProvisioningRecovery.Caption" Value="Validate provisioning recovery" />
+			<Item Name="BaseElements.ValidateTerminationRecovery.Caption" Value="Validate approved termination recovery" />
 			<Item Name="Caption" Value="MCIT VM Manual Provisioning" />
 			<Item Name="LaneSets.LaneSet1.Caption" Value="LaneSet 1" />
 			<Item Name="LaneSets.LaneSet1.Lanes.Lane1.Caption" Value="Lane 1" />
@@ -310,14 +440,41 @@
 			<Item Name="NotificationCaption.DisplayValue" Value="[#Process name#]" />
 			<Item Name="Parameters.AllowedResizeTestContractId.Caption" Value="Isolated resize test contract" />
 			<Item Name="Parameters.CommitmentError.Caption" Value="Commitment failure" />
+			<Item Name="Parameters.CommitmentInitiatorContact.Caption" Value="Commitment initiator contact" />
 			<Item Name="Parameters.CommitmentPolicyEnabled.Caption" Value="Commit after provisioning (disabled until approval)" />
 			<Item Name="Parameters.CommitmentPolicyEnabled.DisplayValue" Value="false" />
 			<Item Name="Parameters.CommitmentRequestId.Caption" Value="Provisioned request ID" />
-			<Item Name="Parameters.CommitmentRequestId.DisplayValue" Value="Record Id" />
+			<Item Name="Parameters.CommitmentRequestId.DisplayValue" Value="[#Provisioning request ID#]" />
 			<Item Name="Parameters.CommitmentSucceeded.Caption" Value="Atomic commitment succeeded" />
 			<Item Name="Parameters.CommitmentSucceeded.DisplayValue" Value="false" />
+			<Item Name="Parameters.ConfirmedTerminationRecoveryError.Caption" Value="ConfirmedTerminationRecoveryError" />
+			<Item Name="Parameters.ConfirmedTerminationRecoveryRequestId.Caption" Value="ConfirmedTerminationRecoveryRequestId" />
+			<Item Name="Parameters.ConfirmedTerminationRecoveryValidated.Caption" Value="ConfirmedTerminationRecoveryValidated" />
+			<Item Name="Parameters.ConfirmedTerminationRecoveryValidated.DisplayValue" Value="false" />
 			<Item Name="Parameters.DowngradeRestorationEnabled.Caption" Value="Enable downgrade restoration after approval" />
 			<Item Name="Parameters.DowngradeRestorationEnabled.DisplayValue" Value="false" />
+			<Item Name="Parameters.EnableConfirmedTerminationRecovery.Caption" Value="EnableConfirmedTerminationRecovery" />
+			<Item Name="Parameters.EnableConfirmedTerminationRecovery.DisplayValue" Value="false" />
+			<Item Name="Parameters.EnableIsolatedProvisioningCommitment.Caption" Value="Enable isolated provisioning commitment" />
+			<Item Name="Parameters.EnableIsolatedProvisioningCommitment.DisplayValue" Value="false" />
+			<Item Name="Parameters.EnableLifecycleDowngradeRecovery.Caption" Value="EnableLifecycleDowngradeRecovery" />
+			<Item Name="Parameters.EnableLifecycleDowngradeRecovery.DisplayValue" Value="[#Boolean value.False#]" />
+			<Item Name="Parameters.EnableLifecycleTerminationRecovery.Caption" Value="Enable isolated termination recovery" />
+			<Item Name="Parameters.EnableLifecycleTerminationRecovery.DisplayValue" Value="false" />
+			<Item Name="Parameters.EnableLifecycleUpgradeCommitRecovery.Caption" Value="Enable confirmed upgrade commitment recovery" />
+			<Item Name="Parameters.EnableLifecycleUpgradeCommitRecovery.DisplayValue" Value="false" />
+			<Item Name="Parameters.EnableProvisioningRecovery.Caption" Value="Enable provisioning recovery" />
+			<Item Name="Parameters.EnableProvisioningRecovery.DisplayValue" Value="[#Boolean value.False#]" />
+			<Item Name="Parameters.InitiatorContact.Caption" Value="Recovery initiator contact" />
+			<Item Name="Parameters.IsolatedProvisioningRequestId.Caption" Value="Isolated provisioning request ID" />
+			<Item Name="Parameters.LifecycleDowngradeRecoveryRequestId.Caption" Value="LifecycleDowngradeRecoveryRequestId" />
+			<Item Name="Parameters.LifecycleTerminationRecoveryRequestId.Caption" Value="Approved termination request for recovery" />
+			<Item Name="Parameters.LifecycleUpgradeRecoveryRequestId.Caption" Value="Existing approved upgrade request ID" />
+			<Item Name="Parameters.ProvisioningRequestId.Caption" Value="Provisioning request ID" />
+			<Item Name="Parameters.RecoveryError.Caption" Value="Recovery validation error" />
+			<Item Name="Parameters.RecoveryRequestId.Caption" Value="Recovery request ID" />
+			<Item Name="Parameters.RecoveryValidated.Caption" Value="Recovery validated" />
+			<Item Name="Parameters.RecoveryValidated.DisplayValue" Value="false" />
 			<Item Name="Parameters.ResizeMonetaryPostingEnabled.Caption" Value="Enable isolated resize monetary charge" />
 			<Item Name="Parameters.ResizeMonetaryPostingEnabled.DisplayValue" Value="false" />
 			<Item Name="Parameters.ResizePostingEnabled.Caption" Value="Enable isolated resize posting" />
@@ -325,6 +482,12 @@
 			<Item Name="Parameters.RetryCommitmentSucceeded.Caption" Value="Retry commitment succeeded" />
 			<Item Name="Parameters.RetryCommitmentSucceeded.DisplayValue" Value="false" />
 			<Item Name="Parameters.RetryRequestId.Caption" Value="Provisioned request to retry" />
+			<Item Name="Parameters.TerminationConfirmationActivityId.Caption" Value="Termination Confirmation Activity ID" />
+			<Item Name="Parameters.TerminationConfirmationActivityId.DisplayValue" Value="[#Confirm VM decommissioning.Task Id#]" />
+			<Item Name="Parameters.TerminationProcessInstanceId.Caption" Value="Correlated termination execution ID" />
+			<Item Name="Parameters.TerminationRecoveryError.Caption" Value="Termination recovery rejection" />
+			<Item Name="Parameters.TerminationRecoveryValidated.Caption" Value="Termination recovery validated" />
+			<Item Name="Parameters.TerminationRecoveryValidated.DisplayValue" Value="false" />
 		</Items>
 	</Group>
 </Resources>

@@ -1,9 +1,10 @@
 ﻿{
   "Descriptor": {
-    "UId": "eec94e8b-bed0-48b3-b1b9-bb4df504559a",
+    "UId": "6e3a2670-0c2f-4e4d-9dad-ba84d818172f",
     "Name": "UsrVMLifecycleNativeRuntime",
-    "ModifiedOnUtc": "\/Date(1795955979000)\/",
+    "ModifiedOnUtc": "\/Date(1796286664000)\/",
     "ManagerName": "ClientUnitSchemaManager",
-    "Caption": "VM Lifecycle Native Runtime"
+    "Caption": "VM Lifecycle Native Runtime",
+    "DependsOn": []
   }
 }

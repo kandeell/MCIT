@@ -90,6 +90,20 @@ namespace Terrasoft.Configuration {
         [DataMember] public List<UsrMCITExpiryReadRow> Rows { get; set; }
     }
 
+    [DataContract]
+    public sealed class UsrMCITNativeOperatorTask {
+        [DataMember] public Guid ActivityId { get; set; }
+        [DataMember] public Guid RequestId { get; set; }
+        [DataMember] public string RequestNumber { get; set; }
+        [DataMember] public string Title { get; set; }
+        [DataMember] public string Action { get; set; }
+        [DataMember] public string VirtualMachine { get; set; }
+        [DataMember] public string DueOn { get; set; }
+        [DataMember] public string Status { get; set; }
+        [DataMember] public string Assignment { get; set; }
+        [DataMember] public bool IsCompleted { get; set; }
+    }
+
     [ServiceContract]
     [AspNetCompatibilityRequirements(RequirementsMode = AspNetCompatibilityRequirementsMode.Required)]
     public class UsrMCITOperationalReadService : BaseService {
@@ -148,6 +162,145 @@ namespace Terrasoft.Configuration {
             if (rows.Count > 10000) throw new InvalidOperationException("Operational read exceeds limit.");
             return rows;
         }
+
+		[OperationContract]
+[WebInvoke(
+    Method = "POST",
+    RequestFormat = WebMessageFormat.Json,
+    ResponseFormat = WebMessageFormat.Json,
+    BodyStyle = WebMessageBodyStyle.Wrapped)]
+public decimal ContractAvailableBalance(Guid contractId)
+{
+    UsrMCITScreenAccess.Demand(
+        UserConnection, "CONTRACTS", "View");
+
+    if (contractId == Guid.Empty)
+        throw new ArgumentException("Contract ID is required.");
+
+    var allowed =
+        UsrMCITDataScopeRuntime
+            .ReadAuthorizedContractIds(UserConnection);
+
+    if (!allowed.Contains(contractId))
+        throw new UnauthorizedAccessException(
+            "Contract access denied.");
+
+    if (!NativeRows("UsrMCITContract")
+        .Any(e => e.PrimaryColumnValue == contractId))
+        throw new UnauthorizedAccessException(
+            "Contract visibility is incomplete.");
+
+    var authorizedIds =
+        UsrMCITDataScopeRuntime
+            .ReadAuthorizedOperationalRecordIds(
+                UserConnection, "UsrPointTransaction");
+
+    var transactions = NativeRows("UsrPointTransaction")
+        .Where(t =>
+            authorizedIds.Contains(t.PrimaryColumnValue) &&
+            Id(t, "UsrContract") == contractId)
+        .ToDictionary(t => t.PrimaryColumnValue);
+
+    // Verify complete contract ledger visibility.
+    using (var db = UserConnection.EnsureDBConnection())
+    {
+        var actual = new CustomQuery(UserConnection,
+            @"SELECT COUNT(1)
+              FROM dbo.UsrPointTransaction
+              WHERE UsrContractId = @ContractId")
+            .WithParameter("ContractId", contractId)
+            .ExecuteScalar<int>(db);
+
+        if (actual != transactions.Count)
+            throw new UnauthorizedAccessException(
+                "Point ledger visibility is incomplete.");
+    }
+
+    var sources = transactions.Values
+        .Where(t => Id(t, "UsrTransactionType")
+            == InitialAllocation)
+        .ToDictionary(t => t.PrimaryColumnValue);
+
+    var allocationQuery = new EntitySchemaQuery(
+        UserConnection.EntitySchemaManager,
+        "UsrPointAllocation")
+    {
+        UseAdminRights = false
+    };
+
+    allocationQuery.PrimaryQueryColumn.IsAlwaysSelect = true;
+    allocationQuery.AddAllSchemaColumns();
+
+    var allocations = allocationQuery
+        .GetEntityCollection(UserConnection)
+        .ToList();
+
+    if (allocations.Count > 30000)
+        throw new InvalidOperationException(
+            "Allocation read exceeds limit.");
+
+    var relevantAllocations = allocations
+        .Where(a => sources.ContainsKey(
+            Id(a, "UsrSourceTransaction")))
+        .ToList();
+
+    // Verify complete initial allocation visibility.
+    using (var db = UserConnection.EnsureDBConnection())
+    {
+        var actual = new CustomQuery(UserConnection,
+            @"SELECT COUNT(1)
+              FROM dbo.UsrPointAllocation a
+              JOIN dbo.UsrPointTransaction t
+                ON t.Id = a.UsrSourceTransactionId
+              WHERE t.UsrContractId = @ContractId
+                AND t.UsrTransactionTypeId = @TypeId")
+            .WithParameter("ContractId", contractId)
+            .WithParameter("TypeId", InitialAllocation)
+            .ExecuteScalar<int>(db);
+
+        if (actual != relevantAllocations.Count)
+            throw new UnauthorizedAccessException(
+                "Allocation visibility is incomplete.");
+    }
+
+    foreach (var allocation in relevantAllocations)
+    {
+        if (!transactions.ContainsKey(
+            Id(allocation, "UsrUsageTransaction")))
+            throw new UnauthorizedAccessException(
+                "Allocation usage visibility is incomplete.");
+
+        if (Amount(allocation, "UsrQuantity") < 0m)
+            throw new InvalidOperationException(
+                "Invalid allocation quantity.");
+    }
+
+    var usedBySource = relevantAllocations
+        .GroupBy(a => Id(a, "UsrSourceTransaction"))
+        .ToDictionary(
+            g => g.Key,
+            g => g.Sum(a => Amount(a, "UsrQuantity")));
+
+    decimal available = 0m;
+
+    foreach (var source in sources.Values)
+    {
+        decimal used;
+        usedBySource.TryGetValue(
+            source.PrimaryColumnValue, out used);
+
+        decimal remaining =
+            Amount(source, "UsrQuantity") - used;
+
+        if (remaining < 0m)
+            throw new InvalidOperationException(
+                "Inconsistent available points balance.");
+
+        available += remaining;
+    }
+
+    return available;
+}
 
 
         [OperationContract]
@@ -623,6 +776,82 @@ namespace Terrasoft.Configuration {
                     .Sum(x => x.RemainingQuantity),
                 Rows = sorted.Skip(checked(page * pageSize)).Take(pageSize).ToList()
             };
+			
+        }
+        [OperationContract]
+        [WebInvoke(Method = "POST", RequestFormat = WebMessageFormat.Json,
+            ResponseFormat = WebMessageFormat.Json, BodyStyle = WebMessageBodyStyle.Wrapped)]
+        public List<UsrMCITNativeOperatorTask> OperatorTasks() {
+            UsrMCITScreenAccess.Demand(UserConnection, "REQUEST_QUEUE", "View");
+            if (UserConnection.CurrentUser == null ||
+                UserConnection.CurrentUser.ContactId == Guid.Empty)
+                throw new UnauthorizedAccessException("Authenticated operator required.");
+            var allowedRequests = UsrMCITDataScopeRuntime
+                .ReadAuthorizedOperationalRecordIds(UserConnection,"UsrVMRequest");
+            var allowedVms = UsrMCITDataScopeRuntime
+                .ReadAuthorizedOperationalRecordIds(UserConnection,"UsrVirtualMachine");
+            var allowedContracts = UsrMCITDataScopeRuntime
+                .ReadAuthorizedContractIds(UserConnection);
+            var rights = UserConnection.DBSecurityEngine;
+            var userId = UserConnection.CurrentUser.Id;
+            if ((rights.GetEntitySchemaOperationsRightLevel(userId,"Activity") &
+                SchemaOperationRightLevels.CanRead)==0) return new List<UsrMCITNativeOperatorTask>();
+            var output = new List<UsrMCITNativeOperatorTask>();
+            using (var db = UserConnection.EnsureDBConnection())
+            using (var reader = new CustomQuery(UserConnection, @"
+SELECT TOP (500) a.Id,a.UsrMCITVMRequestId,r.UsrNumber,a.Title,
+ r.UsrLifecycleAction,COALESCE(v.UsrName,N''),a.DueDate,
+ COALESCE(st.Name,N''),COALESCE(owner.Name,role.Name,N''),
+ r.UsrContractId,ISNULL(r.UsrTargetVirtualMachineId,
+  '00000000-0000-0000-0000-000000000000'),a.StatusId
+FROM dbo.Activity a
+JOIN dbo.UsrVMRequest r ON r.Id=a.UsrMCITVMRequestId
+LEFT JOIN dbo.UsrVirtualMachine v ON v.Id=r.UsrTargetVirtualMachineId
+LEFT JOIN dbo.ActivityStatus st ON st.Id=a.StatusId
+LEFT JOIN dbo.Contact owner ON owner.Id=a.OwnerId
+LEFT JOIN dbo.SysAdminUnit role ON role.Id=a.OwnerRoleId
+WHERE (a.OwnerId=@Contact OR EXISTS(SELECT 1 FROM dbo.SysUserInRole m
+ WHERE m.SysUserId=@User AND m.SysRoleId=a.OwnerRoleId))
+				AND a.StatusId IN (
+    '384D4B84-58E6-DF11-971B-001D60E938C6',
+    '394D4B84-58E6-DF11-971B-001D60E938C6',
+    '4BDBB88F-58E6-DF11-971B-001D60E938C6'
+)
+ AND (ISNULL(r.UsrLifecycleAction,N'')<>N'terminate' OR EXISTS(
+  SELECT 1 FROM dbo.UsrMCITTerminationConfirmation c
+  WHERE c.UsrRequestId=r.Id AND c.UsrActivityId=a.Id
+    AND c.UsrVirtualMachineId=r.UsrTargetVirtualMachineId
+    AND c.UsrState IN(N'Pending',N'Confirmed',N'Processed')))
+ORDER BY a.CreatedOn DESC,a.Id DESC")
+                .WithParameter("Contact",UserConnection.CurrentUser.ContactId)
+                .WithParameter("User",userId).ExecuteReader(db)) {
+                while (reader.Read()) {
+                    var activity = reader.GetGuid(0);
+                    var request = reader.GetGuid(1);
+                    var contract = reader.GetGuid(9);
+                    var vm = reader.GetGuid(10);
+                    if (!allowedRequests.Contains(request) ||
+                        !allowedContracts.Contains(contract) ||
+                        (vm != Guid.Empty && !allowedVms.Contains(vm)) ||
+                        (rights.GetEntitySchemaRecordRightLevel(userId,"Activity",activity) &
+                            SchemaRecordRightLevels.CanRead)==0 ||
+                        (rights.GetEntitySchemaOperationsRightLevel(userId,"UsrVMRequest") &
+                            SchemaOperationRightLevels.CanRead)==0 ||
+                        (rights.GetEntitySchemaRecordRightLevel(userId,"UsrVMRequest",request) &
+                            SchemaRecordRightLevels.CanRead)==0) continue;
+                    output.Add(new UsrMCITNativeOperatorTask {
+                        ActivityId=activity, RequestId=request,
+                        RequestNumber=reader.IsDBNull(2)?string.Empty:reader.GetString(2),
+                        Title=reader.IsDBNull(3)?string.Empty:reader.GetString(3),
+                        Action=reader.IsDBNull(4)?string.Empty:reader.GetString(4),
+                        VirtualMachine=reader.GetString(5),
+                        DueOn=reader.IsDBNull(6)?string.Empty:reader.GetDateTime(6).ToString("o"),
+                         Status=reader.GetString(7), Assignment=reader.GetString(8),
+                         IsCompleted=reader.GetGuid(11)==new Guid("4BDBB88F-58E6-DF11-971B-001D60E938C6")
+                    });
+                }
+            }
+            return output;
         }
     }
 }

@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Resources Culture="en-US">
+	<Group Type="String">
+		<Items>
+			<Item Name="Caption" Value="MCIT lifecycle approval outbox" />
+			<Item Name="Columns.UsrAttempts.Caption" Value="Dispatch attempts" />
+			<Item Name="Columns.UsrClaimToken.Caption" Value="Claim token" />
+			<Item Name="Columns.UsrDispatchedOn.Caption" Value="Dispatched on" />
+			<Item Name="Columns.UsrError.Caption" Value="Dispatch error" />
+			<Item Name="Columns.UsrLeaseUntil.Caption" Value="Lease until" />
+			<Item Name="Columns.UsrNextAttempt.Caption" Value="Next attempt" />
+			<Item Name="Columns.UsrRequest.Caption" Value="Request" />
+			<Item Name="Columns.UsrRequesterContact.Caption" Value="Requester contact" />
+			<Item Name="Columns.UsrState.Caption" Value="Dispatch state" />
+			<Item Name="EventsProcessSchema.Caption" Value="Business process" />
+		</Items>
+	</Group>
+</Resources>

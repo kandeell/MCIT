@@ -1,6 +1,16 @@
 = MetaData.Schema.UId "11306447-d382-4a25-af55-2433278c7e50"
 = MetaData.Schema.A2 "UsrTechnicalReview_FormPage"
 = MetaData.Schema.A5 "65028ea3-626f-4465-8b2e-544849e5d8c6"
++ MetaData.Schema.B2 {
+  "UId": "a1369eef-c074-4d35-8aba-a535a7d60590",
+  "A2": "TW_Approve_caption",
+  "A3": "11306447-d382-4a25-af55-2433278c7e50",
+  "A4": "11306447-d382-4a25-af55-2433278c7e50",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e"
+}
+~ MetaData.Schema.B2 [
+  "a1369eef-c074-4d35-8aba-a535a7d60590"
+]
 = MetaData.Schema.B6 "5dcca910-bc4c-42b7-bfe0-2ad5c8cc3965"
 = MetaData.Schema.B8 "10.1.796.0"
 = MetaData.Schema.HD1 "f691e828-0b36-42a7-898f-c337e9af67d0"

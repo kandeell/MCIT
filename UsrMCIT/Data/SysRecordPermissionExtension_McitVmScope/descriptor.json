@@ -1,0 +1,77 @@
+﻿{
+  "Descriptor": {
+    "UId": "2de80f9d-4159-be9f-c1e2-3920fd3b92f3",
+    "Name": "SysRecordPermissionExtension_McitVmScope",
+    "ModifiedOnUtc": "\/Date(1796121802000)\/",
+    "InstallType": 0,
+    "Schema": {
+      "UId": "bd64fae3-a3da-4527-9e3e-2f8db7cd7c7b",
+      "Name": "SysRecordPermissionExtension"
+    },
+    "Columns": [
+      {
+        "ColumnUId": "39e7291d-0cf3-de4b-00c7-2ca265b0949e",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "SchemaNames",
+        "DataTypeValueUId": "c0f04627-4620-4bc0-84e5-9419dc8516b1"
+      },
+      {
+        "ColumnUId": "479a1eae-52be-3d68-4c33-9d158564c309",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "IsActive",
+        "DataTypeValueUId": "90b65bf8-0ffc-4141-8779-2420877af907"
+      },
+      {
+        "ColumnUId": "5449e430-7ac3-ebf2-28f7-ea356ba53233",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "ExtensionName",
+        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
+      },
+      {
+        "ColumnUId": "5f3b5e07-e0e8-761a-1808-8fcc2c6645a5",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "RecordPermissionOperationType",
+        "DataTypeValueUId": "b295071f-7ea9-4e62-8d1a-919bf3732ff2"
+      },
+      {
+        "ColumnUId": "736c30a7-c0ec-4fa9-b034-2552b319b633",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "Name",
+        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
+      },
+      {
+        "ColumnUId": "9e53fd7c-dde4-4502-a64c-b9e34148108b",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "Description",
+        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
+      },
+      {
+        "ColumnUId": "ab9bfc1a-bf58-abf0-27b0-2d7f3c1fcbec",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "Position",
+        "DataTypeValueUId": "6b6b74e2-820d-490e-a017-2b73d4ccf2b0"
+      },
+      {
+        "ColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+        "IsForceUpdate": false,
+        "IsKey": true,
+        "ColumnName": "Id",
+        "DataTypeValueUId": "23018567-a13c-4320-8687-fd6f9e3699bd"
+      },
+      {
+        "ColumnUId": "fb9645b9-7035-1142-ec36-be5438904d20",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "ExtensionCombinationMode",
+        "DataTypeValueUId": "b295071f-7ea9-4e62-8d1a-919bf3732ff2"
+      }
+    ]
+  }
+}

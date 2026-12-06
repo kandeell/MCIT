@@ -23,6 +23,7 @@
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITBusinessAuditEvent/UsrMCITBusinessAuditEvent.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITBusinessAuditEvent/UsrMCITBusinessAuditEvent.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITContract/UsrMCITContract.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITContract/UsrMCITContract.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITContractStatus/UsrMCITContractStatus.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITContractStatus/UsrMCITContractStatus.cs')" />
+		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITLifecycleApprovalOutbox/UsrMCITLifecycleApprovalOutbox.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITLifecycleApprovalOutbox/UsrMCITLifecycleApprovalOutbox.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITLookupGroup/UsrMCITLookupGroup.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITLookupGroup/UsrMCITLookupGroup.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITOperatingSystem/UsrMCITOperatingSystem.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITOperatingSystem/UsrMCITOperatingSystem.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITPermissionQueue/UsrMCITPermissionQueue.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITPermissionQueue/UsrMCITPermissionQueue.cs')" />
@@ -54,9 +55,11 @@
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITScopeEditRequest/UsrMCITScopeEditRequest.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITScopeEditRequest/UsrMCITScopeEditRequest.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITScopeManagedGrant/UsrMCITScopeManagedGrant.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITScopeManagedGrant/UsrMCITScopeManagedGrant.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITSLAStatus/UsrMCITSLAStatus.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITSLAStatus/UsrMCITSLAStatus.cs')" />
+		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITTerminationConfirmation/UsrMCITTerminationConfirmation.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITTerminationConfirmation/UsrMCITTerminationConfirmation.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITUserAuthorityAccess/UsrMCITUserAuthorityAccess.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITUserAuthorityAccess/UsrMCITUserAuthorityAccess.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITUserContractAccess/UsrMCITUserContractAccess.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITUserContractAccess/UsrMCITUserContractAccess.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITUserStatus/UsrMCITUserStatus.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITUserStatus/UsrMCITUserStatus.cs')" />
+		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITVMGrantOutbox/UsrMCITVMGrantOutbox.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITVMGrantOutbox/UsrMCITVMGrantOutbox.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITVMItemProvisioningStatus/UsrMCITVMItemProvisioningStatus.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITVMItemProvisioningStatus/UsrMCITVMItemProvisioningStatus.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrMCITVMStatus/UsrMCITVMStatus.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrMCITVMStatus/UsrMCITVMStatus.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrPointAllocation/UsrPointAllocation.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrPointAllocation/UsrPointAllocation.cs')" />
@@ -76,6 +79,7 @@
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrVirtualMachine/UsrVirtualMachine.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrVirtualMachine/UsrVirtualMachine.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrVirtualMachineInven/UsrVirtualMachineInven.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrVirtualMachineInven/UsrVirtualMachineInven.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrVMEnvironment/UsrVMEnvironment.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrVMEnvironment/UsrVMEnvironment.cs')" />
+		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrVMLifecycle/UsrVMLifecycle.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrVMLifecycle/UsrVMLifecycle.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrVMNetworkZone/UsrVMNetworkZone.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrVMNetworkZone/UsrVMNetworkZone.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrVMRequest/UsrVMRequest.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrVMRequest/UsrVMRequest.cs')" />
 		<Compile Include="$(PkgPath)/UsrMCIT/Schemas/UsrVMRequestItem/UsrVMRequestItem.cs" Condition="Exists('$(PkgPath)/UsrMCIT/Schemas/UsrVMRequestItem/UsrVMRequestItem.cs')" />

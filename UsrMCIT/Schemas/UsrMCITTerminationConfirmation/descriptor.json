@@ -1,0 +1,14 @@
+﻿{
+  "Descriptor": {
+    "UId": "c95d82aa-74d0-43f4-9acd-c6bae37d7330",
+    "Name": "UsrMCITTerminationConfirmation",
+    "ModifiedOnUtc": "\/Date(1796249670000)\/",
+    "Parent": {
+      "UId": "1bab9dcf-17d5-49f8-9536-8e0064f1dce0",
+      "Name": "BaseEntity"
+    },
+    "ManagerName": "EntitySchemaManager",
+    "Caption": "MCIT Termination Confirmation",
+    "DependsOn": []
+  }
+}

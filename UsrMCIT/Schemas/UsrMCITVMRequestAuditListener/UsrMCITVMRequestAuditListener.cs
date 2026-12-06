@@ -38,11 +38,231 @@ namespace Terrasoft.Configuration
             if (newStatus == SubmittedStatus && oldStatus != SubmittedStatus)
             {
                 var targetVmId = request.GetTypedColumnValue<Guid>("UsrTargetVirtualMachineId");
-                var validated = ValidateSubmission(request.UserConnection, request.PrimaryColumnValue, targetVmId);
+                var details = request.GetTypedColumnValue<string>("UsrLifecycleDetails") ?? "";
+                var lifecycleDraft = details.Contains("\"origin\":\"VM_LIFECYCLE_V5_DRAFT\"");
+                var validated = lifecycleDraft
+                    ? ValidateLifecycleSubmission(request.UserConnection, request.PrimaryColumnValue,
+                        targetVmId, request.GetTypedColumnValue<string>("UsrLifecycleAction"))
+                    : ValidateSubmission(request.UserConnection, request.PrimaryColumnValue, targetVmId);
                 request.SetColumnValue("UsrEstimatedPoints", validated.Item1);
-                request.SetColumnValue("UsrConfigVersionId", validated.Item2);
-                request.SetColumnValue("UsrResizeAdditionalPointsPreview", validated.Item3);
-                request.SetColumnValue("UsrResizeReductionPointsPreview", validated.Item4);
+
+// Termination does not require a new pricing configuration.
+if (lifecycleDraft &&
+    request.GetTypedColumnValue<string>("UsrLifecycleAction") == "terminate" &&
+    validated.Item2 == Guid.Empty)
+{
+    request.SetColumnValue("UsrConfigVersionId", null);
+}
+else
+{
+    request.SetColumnValue("UsrConfigVersionId", validated.Item2);
+}
+
+request.SetColumnValue("UsrResizeAdditionalPointsPreview", validated.Item3);
+request.SetColumnValue("UsrResizeReductionPointsPreview", validated.Item4);
+            }
+        }
+
+        // Lifecycle targets are existing VMs. The provisioning validator below must
+        // remain unchanged: it prices an entirely new VM and rejects zero-point items.
+        private static Tuple<decimal, Guid, decimal, decimal> ValidateLifecycleSubmission(
+            UserConnection uc, Guid requestId, Guid targetVmId, string action)
+        {
+            if (requestId == Guid.Empty || targetVmId == Guid.Empty ||
+                Array.IndexOf(new[] { "upgrade", "downgrade", "terminate" }, action) < 0)
+                throw new InvalidOperationException("Invalid lifecycle request or action.");
+            UsrMCITScreenAccess.Demand(uc, "REQUEST_QUEUE", "Create");
+            var contact = uc.CurrentUser == null ? Guid.Empty : uc.CurrentUser.ContactId;
+            if (contact == Guid.Empty ||
+                !UsrMCITDataScopeRuntime.ReadAuthorizedOperationalRecordIds(uc, "UsrVMRequest").Contains(requestId) ||
+                !UsrMCITDataScopeRuntime.ReadAuthorizedOperationalRecordIds(uc, "UsrVirtualMachine").Contains(targetVmId))
+                throw new UnauthorizedAccessException("Lifecycle request or VM is outside the user's scope.");
+            const string sql = @"
+SET NOCOUNT ON;
+SELECT r.UsrContractId,r.UsrConfigVersionId,r.UsrRequesterId,
+       r.UsrResizeAdditionalPointsPreview,r.UsrResizeReductionPointsPreview,
+       v.UsrAllocatedPoints,v.UsrCPU,v.UsrRAMGB,v.UsrStorageGB,
+       c.UsrCurrencyId,v.UsrStatusId,
+       (SELECT COUNT(*) FROM dbo.UsrVMRequestItem WHERE UsrRequestId=r.Id)
+FROM dbo.UsrVMRequest r WITH (UPDLOCK,HOLDLOCK)
+JOIN dbo.UsrVirtualMachine v WITH (UPDLOCK,HOLDLOCK)
+  ON v.Id=r.UsrTargetVirtualMachineId AND v.UsrContractId=r.UsrContractId
+JOIN dbo.UsrMCITContract c ON c.Id=r.UsrContractId
+WHERE r.Id=@RequestId AND v.Id=@VmId
+  AND c.UsrStatusId='5f9739e9-4f5c-42ba-8157-d1e2468a27e4'
+  AND c.UsrStartDate <= CONVERT(date,GETDATE())
+  AND (c.UsrEndDate IS NULL OR c.UsrEndDate >= CONVERT(date,GETDATE()))";
+            using (var db = uc.EnsureDBConnection())
+            using (var reader = new CustomQuery(uc, sql)
+                .WithParameter("RequestId", requestId).WithParameter("VmId", targetVmId)
+                .ExecuteReader(db))
+            {
+                if (!reader.Read() || reader.GetGuid(2) != contact)
+                    throw new UnauthorizedAccessException("Lifecycle requester cannot be verified.");
+                var contractId = reader.GetGuid(0);
+                var versionId = reader.IsDBNull(1) ? Guid.Empty : reader.GetGuid(1);
+                var additional = reader.IsDBNull(3) ? 0m : reader.GetDecimal(3);
+                var reduction = reader.IsDBNull(4) ? 0m : reader.GetDecimal(4);
+                var currentPoints = reader.GetDecimal(5);
+                var oldCpu = Convert.ToDecimal(reader.GetValue(6));
+                var oldRam = Convert.ToDecimal(reader.GetValue(7));
+                var oldStorage = Convert.ToDecimal(reader.GetValue(8));
+                var currencyId = reader.IsDBNull(9) ? Guid.Empty : reader.GetGuid(9);
+                var vmStatus = reader.GetGuid(10);
+                var itemCount = reader.GetInt32(11);
+                reader.Close();
+                if (!UsrMCITDataScopeRuntime.ReadAuthorizedContractIds(uc).Contains(contractId))
+                    throw new UnauthorizedAccessException("Lifecycle contract access denied.");
+                if (currencyId == Guid.Empty ||
+                    vmStatus != new Guid("41bb88e4-90bf-4a7e-8544-0af669ab6cbe") ||
+                    currentPoints <= 0)
+                    throw new InvalidOperationException("The contract currency or active VM state changed.");
+                if (action == "terminate") {
+                    if (additional != 0 || reduction != 0 || itemCount != 0)
+                        throw new InvalidOperationException("Termination cannot consume resize points or contain a VM item.");
+                    return Tuple.Create(0m, versionId, 0m, 0m);
+                }
+                if (versionId == Guid.Empty || itemCount != 1 ||
+                    UsrMCITEffectiveConfigurationSelector.ResolveForNewRequest(uc, contractId, DateTime.Now) != versionId)
+                    throw new InvalidOperationException("The resize item or active configuration changed.");
+                var target = new CustomQuery(uc, @"
+SELECT i.UsrCPU,i.UsrRAMGB,i.UsrStorageGB,i.UsrTotalPointsSnapshot,
+       i.UsrTotalAmountSnapshot,i.UsrCurrencyId,i.UsrEstimatedPoints,
+       i.UsrBillableUnits,i.UsrPointsPerUnitSnapshot,
+       i.UsrResourceRateId,i.UsrAmountPerUnitSnapshot,
+       i.UsrAdditionalRAMGB,i.UsrAdditionalStorageGB,i.UsrVPNMbps,i.UsrInternetMbps
+FROM dbo.UsrVMRequestItem i WHERE i.UsrRequestId=@RequestId AND i.UsrConfigVersionId=@VersionId")
+                    .WithParameter("RequestId", requestId).WithParameter("VersionId", versionId);
+                using (var item = target.ExecuteReader(db)) {
+                    if (!item.Read()) throw new InvalidOperationException("Lifecycle item version does not match.");
+                    var cpu = Convert.ToDecimal(item.GetValue(0));
+                    var ram = Convert.ToDecimal(item.GetValue(1));
+                    var storage = Convert.ToDecimal(item.GetValue(2));
+                    var points = Convert.ToDecimal(item.GetValue(3));
+                    var amount = item.IsDBNull(4) ? -1m : Convert.ToDecimal(item.GetValue(4));
+                    var units = item.IsDBNull(7) ? -1m : Convert.ToDecimal(item.GetValue(7));
+                    var pointsPerUnit = item.IsDBNull(8) ? -1m : Convert.ToDecimal(item.GetValue(8));
+                    var rateId = item.IsDBNull(9) ? Guid.Empty : item.GetGuid(9);
+                    var amountPerUnit = item.IsDBNull(10) ? -1m : Convert.ToDecimal(item.GetValue(10));
+                    if (item.IsDBNull(4) || Convert.ToDecimal(item.GetValue(4)) < 0 ||
+                        item.IsDBNull(5) || item.GetGuid(5) != currencyId ||
+                        item.IsDBNull(6) || Convert.ToDecimal(item.GetValue(6)) != points ||
+                        item.IsDBNull(7) || item.IsDBNull(8) ||
+                        units <= 0 || pointsPerUnit <= 0 || amountPerUnit < 0 ||
+                        points != units * pointsPerUnit || amount != units * amountPerUnit ||
+                        !item.IsDBNull(11) && Convert.ToDecimal(item.GetValue(11)) != 0 ||
+                        !item.IsDBNull(12) && Convert.ToDecimal(item.GetValue(12)) != 0 ||
+                        !item.IsDBNull(13) && Convert.ToDecimal(item.GetValue(13)) != 0 ||
+                        !item.IsDBNull(14) && Convert.ToDecimal(item.GetValue(14)) != 0)
+                        throw new InvalidOperationException("Lifecycle item pricing snapshot is invalid.");
+                    item.Close();
+                    if (rateId == Guid.Empty)
+                    {
+                        // The base resource bundle is included in the contract points.
+                        if (pointsPerUnit != 1m || units != points ||
+                            amountPerUnit != 0m || amount != 0m)
+                            throw new InvalidOperationException(
+                                "The point-only VM base snapshot is invalid.");
+
+                        var configuredBaseRates = new CustomQuery(uc, @"
+SELECT COUNT(*)
+FROM dbo.UsrConfigResourceRate rr
+JOIN dbo.UsrMCITResourceType t ON t.Id=rr.UsrResourceTypeId
+WHERE rr.UsrConfigVersionId=@VersionId
+  AND t.UsrCode=N'VM' AND t.UsrActive=1")
+                            .WithParameter("VersionId",versionId)
+                            .ExecuteScalar<int>(db);
+                        if (configuredBaseRates != 0)
+                            throw new InvalidOperationException(
+                                "A configured VM base rate must be used.");
+                    }
+                    else
+                    {
+                        var matchingRate = new CustomQuery(uc, @"
+SELECT COUNT(*)
+FROM dbo.UsrConfigResourceRate rr
+JOIN dbo.UsrMCITResourceType t ON t.Id=rr.UsrResourceTypeId
+WHERE rr.Id=@RateId AND rr.UsrConfigVersionId=@VersionId
+  AND rr.UsrCurrencyId=@CurrencyId
+  AND rr.UsrPointsPerUnit=@PointsPerUnit
+  AND rr.UsrAmountPerUnit=@AmountPerUnit
+  AND t.UsrCode=N'VM' AND t.UsrActive=1
+  AND (SELECT COUNT(*) FROM dbo.UsrConfigResourceRate otherRate
+       JOIN dbo.UsrMCITResourceType otherType ON otherType.Id=otherRate.UsrResourceTypeId
+       WHERE otherRate.UsrConfigVersionId=@VersionId
+         AND otherType.UsrCode=N'VM' AND otherType.UsrActive=1)=1")
+                            .WithParameter("RateId",rateId)
+                            .WithParameter("VersionId",versionId)
+                            .WithParameter("CurrencyId",currencyId)
+                            .WithParameter("PointsPerUnit",pointsPerUnit)
+                            .WithParameter("AmountPerUnit",amountPerUnit)
+                            .ExecuteScalar<int>(db);
+                        if (matchingRate != 1)
+                            throw new InvalidOperationException(
+                                "The VM base-resource rate has changed or is ambiguous.");
+                    }
+                    var invalidAddOns = new CustomQuery(uc, @"
+SELECT COUNT(*) FROM dbo.UsrVMRequestItemAddOn a
+JOIN dbo.UsrVMRequestItem i ON i.Id=a.UsrRequestItemId
+LEFT JOIN dbo.UsrConfigAddOnRate ar ON ar.Id=a.UsrConfigAddOnRateId
+LEFT JOIN dbo.UsrMCITAddOn feature ON feature.Id=ar.UsrAddOnId
+WHERE i.UsrRequestId=@RequestId AND
+ (ar.Id IS NULL OR feature.Id IS NULL OR ISNULL(feature.UsrActive,0)<>1
+  OR ISNULL(ar.UsrActive,0)<>1 OR a.UsrAddOnId<>ar.UsrAddOnId
+  OR a.UsrConfigVersionId<>@VersionId OR ar.UsrConfigVersionId<>@VersionId
+  OR a.UsrCurrencyId<>@CurrencyId OR ar.UsrCurrencyId<>@CurrencyId
+  OR a.UsrQuantity<=0 OR a.UsrQuantity IS NULL
+  OR (ar.UsrMinQuantity>0 AND a.UsrQuantity<ar.UsrMinQuantity)
+  OR (ar.UsrMaxQuantity>0 AND a.UsrQuantity>ar.UsrMaxQuantity)
+  OR (ar.UsrIncrement>0 AND
+     (a.UsrQuantity-COALESCE(ar.UsrMinQuantity,0))/ar.UsrIncrement<>
+      FLOOR((a.UsrQuantity-COALESCE(ar.UsrMinQuantity,0))/ar.UsrIncrement))
+  OR a.UsrUnitSnapshot IS NULL OR a.UsrUnitSnapshot<>ar.UsrUnit
+  OR a.UsrUnitPriceSnapshot IS NULL OR a.UsrUnitPriceSnapshot<>ar.UsrUnitPrice
+  OR a.UsrTotalAmountSnapshot IS NULL OR
+     a.UsrTotalAmountSnapshot<>a.UsrQuantity*ar.UsrUnitPrice)")
+                        .WithParameter("RequestId",requestId)
+                        .WithParameter("VersionId",versionId)
+                        .WithParameter("CurrencyId",currencyId).ExecuteScalar<int>(db);
+                    var addOnCount = new CustomQuery(uc, @"
+SELECT COUNT(*) FROM dbo.UsrVMRequestItemAddOn a
+JOIN dbo.UsrVMRequestItem i ON i.Id=a.UsrRequestItemId
+WHERE i.UsrRequestId=@RequestId")
+                        .WithParameter("RequestId",requestId).ExecuteScalar<int>(db);
+                    if (invalidAddOns!=0 || (action=="downgrade" && addOnCount!=0))
+                        throw new InvalidOperationException("A lifecycle add-on snapshot is invalid for this action or configuration.");
+                    using (var cfg = new CustomQuery(uc, @"
+SELECT UsrCPUPerPoint,UsrRAMGBPerPoint,UsrStorageGBPerPoint,
+       UsrMinPointsPerVM,UsrMaxPointsPerVM,UsrPointIncrement
+FROM dbo.UsrContractConfigVersion
+WHERE Id=@VersionId AND UsrContractId=@ContractId
+  AND UsrConfigVersionStatusId='e7d05248-9d33-41c3-b688-c0b172b039cc'")
+                        .WithParameter("VersionId",versionId).WithParameter("ContractId",contractId)
+                        .ExecuteReader(db)) {
+                        if (!cfg.Read())
+                            throw new InvalidOperationException("Lifecycle configuration is unavailable.");
+                        var delta = points - currentPoints;
+                        var step = Convert.ToDecimal(cfg.GetValue(5));
+                        if (step <= 0 || points < Convert.ToDecimal(cfg.GetValue(3)) ||
+                            points > Convert.ToDecimal(cfg.GetValue(4)) ||
+                            delta % step != 0 ||
+                            cpu - oldCpu != delta * Convert.ToDecimal(cfg.GetValue(0)) ||
+                            ram - oldRam != delta * Convert.ToDecimal(cfg.GetValue(1)) ||
+                            storage - oldStorage != delta * Convert.ToDecimal(cfg.GetValue(2)))
+                            throw new InvalidOperationException("Lifecycle dimensions differ from the effective configuration.");
+                    }
+                    if (action == "upgrade" &&
+                        (additional <= 0 || reduction != 0 || points != currentPoints + additional ||
+                         cpu < oldCpu || ram < oldRam || storage < oldStorage ||
+                         (cpu == oldCpu && ram == oldRam && storage == oldStorage)))
+                        throw new InvalidOperationException("Upgrade points or target resources are invalid.");
+                    if (action == "downgrade" &&
+                        (additional != 0 || reduction <= 0 || points != currentPoints - reduction ||
+                         cpu > oldCpu || ram > oldRam || storage > oldStorage ||
+                         (cpu == oldCpu && ram == oldRam && storage == oldStorage)))
+                        throw new InvalidOperationException("Downgrade points or target resources are invalid.");
+                    return Tuple.Create(points, versionId, additional, reduction);
+                }
             }
         }
 
@@ -149,13 +369,17 @@ IF EXISTS (
             AND rr.UsrConfigVersionId = @VersionId
        WHERE x.Qty > 0
     ) calc
-    WHERE i.UsrRequestId = @RequestId AND
-      (ABS(COALESCE(i.UsrTotalPointsSnapshot,0)
-           - i.UsrEstimatedPoints - COALESCE(calc.ExtraPoints,0)) > 0.000001
-       OR ABS(COALESCE(i.UsrTotalAmountSnapshot,0)
-           - COALESCE(calc.ExtraAmount,0)) > 0.000001
-       OR (COALESCE(calc.ExtraAmount,0) > 0 AND i.UsrCurrencyId <> @CurrencyId))
-) THROW 51307, 'VM item pricing snapshots do not match version resource rates.', 1;
+  WHERE i.UsrRequestId = @RequestId AND
+  (i.UsrTotalPointsSnapshot IS NULL
+   OR i.UsrTotalAmountSnapshot IS NULL
+   OR i.UsrCurrencyId IS NULL
+   OR i.UsrCurrencyId = '00000000-0000-0000-0000-000000000000'
+   OR i.UsrCurrencyId <> @CurrencyId
+   OR ABS(i.UsrTotalPointsSnapshot
+       - i.UsrEstimatedPoints - COALESCE(calc.ExtraPoints,0)) > 0.000001
+   OR ABS(i.UsrTotalAmountSnapshot
+       - COALESCE(calc.ExtraAmount,0)) > 0.000001)
+) THROW 51307, 'VM item pricing snapshots are incomplete or do not match version resource rates and contract currency.', 1;
 IF EXISTS (
     SELECT 1 FROM dbo.UsrVMRequestItemAddOn a
     JOIN dbo.UsrVMRequestItem i ON i.Id = a.UsrRequestItemId

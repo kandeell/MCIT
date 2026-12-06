@@ -1,0 +1,10 @@
+﻿{
+  "Descriptor": {
+    "UId": "2a6e0328-02ac-414e-833b-9bc3167fac8b",
+    "Name": "UsrMCITLifecycleActivityEvidence",
+    "ModifiedOnUtc": "\/Date(1796294544000)\/",
+    "ManagerName": "SourceCodeSchemaManager",
+    "Caption": "MCIT lifecycle task evidence",
+    "DependsOn": []
+  }
+}

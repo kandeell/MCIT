@@ -204,3 +204,4 @@ define("UsrVMInventoryNativeRuntime", [], function() {
   }
   return {filterAttributes, criteria, nativeCriteria, refreshCriteria, scheduleCriteria, selectStatus};
 });
+

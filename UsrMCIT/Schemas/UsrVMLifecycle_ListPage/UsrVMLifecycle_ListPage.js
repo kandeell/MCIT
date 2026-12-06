@@ -72,7 +72,7 @@ define("UsrVMLifecycle_ListPage", /**SCHEMA_DEPS*/["UsrVMLifecycleNativeRuntime"
     "name": "LifecycleTitle",
     "values": {
       "type": "crt.Label",
-      "caption": "VM Lifecycle Management",
+      "caption": "$Resources.Strings.LifecycleTitleCaption",
       "labelType": "headline-2",
       "labelTextAlign": "start",
       "headingLevel": "label"
@@ -86,7 +86,7 @@ define("UsrVMLifecycle_ListPage", /**SCHEMA_DEPS*/["UsrVMLifecycleNativeRuntime"
     "name": "LifecycleSubtitle",
     "values": {
       "type": "crt.Label",
-      "caption": "Request upgrades, downgrades, or termination for provisioned VMs",
+      "caption": "$Resources.Strings.LifecycleSubtitleCaption",
       "labelType": "body-large",
       "labelTextAlign": "start",
       "headingLevel": "label"
@@ -117,7 +117,7 @@ define("UsrVMLifecycle_ListPage", /**SCHEMA_DEPS*/["UsrVMLifecycleNativeRuntime"
     "name": "LifecycleHistory",
     "values": {
       "type": "crt.Button",
-      "caption": "Request History",
+      "caption": "$Resources.Strings.LifecycleHistoryCaption",
       "color": "outline",
       "size": "medium",
       "iconPosition": "only-text",
@@ -152,7 +152,7 @@ define("UsrVMLifecycle_ListPage", /**SCHEMA_DEPS*/["UsrVMLifecycleNativeRuntime"
     "name": "LifecycleNotice",
     "values": {
       "type": "crt.Label",
-      "caption": "ⓘ  Lifecycle requests require TE Operations review and approval. Draft saving is enabled; submission and execution are not connected.",
+      "caption": "$Resources.Strings.LifecycleNoticeCaption",
       "labelType": "body-large",
       "labelTextAlign": "start",
       "headingLevel": "label"
@@ -173,23 +173,7 @@ define("UsrVMLifecycle_ListPage", /**SCHEMA_DEPS*/["UsrVMLifecycleNativeRuntime"
   }
 ]/**SCHEMA_VIEW_CONFIG_DIFF*/,
     viewModelConfigDiff: /**SCHEMA_VIEW_MODEL_CONFIG_DIFF*/[]/**SCHEMA_VIEW_MODEL_CONFIG_DIFF*/,
-    modelConfigDiff: /**SCHEMA_MODEL_CONFIG_DIFF*/[
-  {
-    "operation": "merge",
-    "path": [
-      "dataSources"
-    ],
-    "values": {
-      "PDS": {
-        "type": "crt.EntityDataSource",
-        "scope": "page",
-        "config": {
-          "entitySchemaName": "UsrVirtualMachine"
-        }
-      }
-    }
-  }
-]/**SCHEMA_MODEL_CONFIG_DIFF*/,
+    modelConfigDiff: /**SCHEMA_MODEL_CONFIG_DIFF*/[]/**SCHEMA_MODEL_CONFIG_DIFF*/,
     handlers: /**SCHEMA_HANDLERS*/[
       {request:"crt.HandleViewModelInitRequest",handler:async(request,next)=>{const result=await next?.handle(request);runtime.installStyle();return result;}},
       {request:"usr.OpenVMLifecycleHistory",handler:async(request,next)=>{runtime.openHistory();return next?.handle(request);}}
@@ -198,3 +182,4 @@ define("UsrVMLifecycle_ListPage", /**SCHEMA_DEPS*/["UsrVMLifecycleNativeRuntime"
     validators: /**SCHEMA_VALIDATORS*/{}/**SCHEMA_VALIDATORS*/
   };
 });
+

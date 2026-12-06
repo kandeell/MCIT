@@ -1,0 +1,10 @@
+﻿{
+  "Descriptor": {
+    "UId": "e1f56cd0-9ce4-4c93-b1a9-ea1b4074c26e",
+    "Name": "UsrMCITVMGrantSynchronization",
+    "ModifiedOnUtc": "\/Date(1796117219000)\/",
+    "ManagerName": "ProcessSchemaManager",
+    "Caption": "MCIT VM Grant Synchronization",
+    "DependsOn": []
+  }
+}

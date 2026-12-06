@@ -107,6 +107,48 @@
 			<Item Name="BaseElements.ChangeDataUserTask3.Parameters.IsMatchConditions.Caption" Value="Если объект соответствует условиям" />
 			<Item Name="BaseElements.ChangeDataUserTask3.Parameters.IsMatchConditions.DisplayValue" Value="true" />
 			<Item Name="BaseElements.ChangeDataUserTask3.Parameters.RecordColumnValues.Caption" Value="Значения полей" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Account.Caption" Value="Контрагент" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ActivityCategory.Caption" Value="Категория" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ActivityPriority.Caption" Value="Приоритет" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ActivityResult.Caption" Value="Результат активности" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Application.Caption" Value="Заявка" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Case.Caption" Value="Обращение" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Change.Caption" Value="Изменение" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Contact.Caption" Value="Контакт" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Contract.Caption" Value="Договор" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.CurrentActivityId.Caption" Value="Id задачи" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Document.Caption" Value="Документ" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Duration.Caption" Value="Длительность" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.DurationPeriod.Caption" Value="Длительность (период)" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ExecutionContext.Caption" Value="Контекст выполнения" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.FinApplication.Caption" Value="Заявка" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Incident.Caption" Value="Инцидент" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.InformationOnStep.Caption" Value="Информация по шагу" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Invoice.Caption" Value="Счет" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.IsActivityCompleted.Caption" Value="Активность завершена" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.IsActivityCompleted.DisplayValue" Value="false" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Lead.Caption" Value="Лид" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Listing.Caption" Value="Листинги" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.OmniChat.Caption" Value="Чат" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Opportunity.Caption" Value="Продажа" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Order.Caption" Value="Заказ" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.OwnerId.Caption" Value="Ответственный" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Problem.Caption" Value="Проблема" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Project.Caption" Value="Проект" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Property.Caption" Value="Объекты недвижимости" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.QueueItem.Caption" Value="Элемент очереди" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Recommendation.Caption" Value="Рекомендация" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Release.Caption" Value="Релиз" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.RemindBefore.Caption" Value="За сколько напоминать ответственному" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.RemindBeforePeriod.Caption" Value="За сколько напоминать ответственному (период)" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.Requests.Caption" Value="Заявка" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ShowExecutionPage.Caption" Value="Показывать страницу выполнения автоматически" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ShowInScheduler.Caption" Value="Отображать в расписании" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.ShowInScheduler.DisplayValue" Value="false" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.StartIn.Caption" Value="Через сколько начать выполнение" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.StartInPeriod.Caption" Value="Через сколько начать выполнение (период)" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.UsrUsrContractConfigVersion.Caption" Value="Базовый объект" />
+			<Item Name="BaseElements.ConfirmLifecycleExecution.Parameters.UsrUsrVirtualMachine.Caption" Value="Объект" />
 			<Item Name="BaseElements.LinkEntityToProcessUserTask1.Parameters.EntityId.Caption" Value="Объект" />
 			<Item Name="BaseElements.LinkEntityToProcessUserTask1.Parameters.EntitySchemaId.Caption" Value="Схема объекта" />
 			<Item Name="BaseElements.MarkRetryRequestCompleted.Parameters.ConsiderTimeInFilter.Caption" Value="Учитывать время в фильтре" />
@@ -192,6 +234,25 @@
 			<Item Name="BaseElements.ReadDataUserTask4.Parameters.ResultIntegerFunction.Caption" Value="Результат функции (Целое)" />
 			<Item Name="BaseElements.ReadDataUserTask4.Parameters.ResultRowsCount.Caption" Value="Количество прочитанных записей" />
 			<Item Name="BaseElements.ReadDataUserTask4.Parameters.ResultType.Caption" Value="Тип результата" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.AggregationColumnName.Caption" Value="Имя колонки для агрегирующей функции" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.CanReadUncommitedData.Caption" Value="Выполнять &quot;грязное чтение&quot;" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ConsiderTimeInFilter.Caption" Value="Учитывать время в фильтре" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.DataSourceFilters.Caption" Value="Источник данных фильтров" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.EntityColumnMetaPathes.Caption" Value="Перечень колонок для чтения" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.FunctionType.Caption" Value="Тип агрегирующей функции" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.IgnoreDisplayValues.Caption" Value="Не читать отображаемые значения колонок Справочников" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.NumberOfRecords.Caption" Value="Количество записей для чтения" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.OrderInfo.Caption" Value="Порядок сортировки колонок" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ReadSomeTopRecords.Caption" Value="Читать первые" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultCompositeObjectList.Caption" Value="Коллекция записей" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultCount.Caption" Value="Количество записей" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultDateTimeFunction.Caption" Value="Результат функции (Дата/Время)" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultEntity.Caption" Value="Первый элемент результирующей коллекции" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultEntityCollection.Caption" Value="Результирующая коллекция" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultFloatFunction.Caption" Value="Результат функции (Дробное число)" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultIntegerFunction.Caption" Value="Результат функции (Целое)" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultRowsCount.Caption" Value="Количество прочитанных записей" />
+			<Item Name="BaseElements.ReadRecoveryRequest.Parameters.ResultType.Caption" Value="Тип результата" />
 			<Item Name="Caption" Value="MCIT VM Manual Provisioning" />
 		</Items>
 	</Group>

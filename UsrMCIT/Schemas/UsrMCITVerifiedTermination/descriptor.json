@@ -1,0 +1,10 @@
+﻿{
+  "Descriptor": {
+    "UId": "79872912-7867-4fcd-9d3d-db369c29f69a",
+    "Name": "UsrMCITVerifiedTermination",
+    "ModifiedOnUtc": "\/Date(1796258741000)\/",
+    "ManagerName": "SourceCodeSchemaManager",
+    "Caption": "MCIT verified termination execution",
+    "DependsOn": []
+  }
+}

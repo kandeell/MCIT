@@ -12,11 +12,23 @@ namespace Terrasoft.Configuration
     using Terrasoft.Core.DB;
     using Terrasoft.Core.Entities;
 
+
     public static class UsrMCITDataScopeRuntime
     {
         // Start with the existing working contract pilot. Enable further targets only after
         // creating their native record-rights tables and mapping screen rights (README).
-        private static readonly string[] EnabledTargets = { "UsrMCITContract" };
+        private static readonly string[] ContractTargets = { "UsrMCITContract" };
+        // Keep the existing contract-only behavior until the VM rights table exists.
+        // The VM cutover must populate scoped grants before switching record rights ON.
+        private static string[] EnabledTargets(UserConnection uc)
+        {
+            var initialized = new CustomQuery(uc,
+                "SELECT CASE WHEN OBJECT_ID(N'dbo.SysUsrVirtualMachineRight', N'U') " +
+                "IS NULL THEN 0 ELSE 1 END").ExecuteScalar<int>();
+            return initialized == 1
+                ? new[] { "UsrMCITContract", "UsrVirtualMachine" }
+                : ContractTargets;
+        }
         private const string LedgerSchema = "UsrMCITScopeManagedGrant";
         private const int MaxRowsPerObject = 10000;
         private const int MaxUsers = 3000;
@@ -29,9 +41,18 @@ namespace Terrasoft.Configuration
             internal Guid RightId;
         }
 
+        // Equivalent to predicate-based LINQ Any, without requiring extension-method resolution.
+        private static bool HasMatch<T>(IEnumerable<T> source, Func<T, bool> predicate)
+        {
+            foreach (T item in source) {
+                if (predicate(item)) return true;
+            }
+            return false;
+        }
+
         private static bool HasColumn(UsrMCITRoleFormEngine x, string schema, string column)
         {
-            return x.Schema(schema).Columns.Any(c => c.Name == column);
+            return HasMatch(x.Schema(schema).Columns, c => c.Name == column);
         }
         private static string Text(UsrMCITRoleFormEngine x, Entity e, string column)
         {
@@ -57,7 +78,7 @@ namespace Terrasoft.Configuration
             x.Column("UsrMCITRole", "UsrCreatioFunctionalRole");
             x.Column("UsrMCITRole", "UsrRole");
             x.Column("UsrMCITRoleDataScopeRule", "UsrAllowedValues");
-            foreach (string schema in EnabledTargets) {
+            foreach (string schema in EnabledTargets(uc)) {
                 x.Schema(schema);
                 string rights = RightsTable(schema);
                 // Diagnostic reads only. All table identifiers originate in EnabledTargets.
@@ -89,8 +110,19 @@ namespace Terrasoft.Configuration
                 if (!Yes(x, a, "UsrIsCurrent")) continue;
                 Guid roleId = x.Id(a, "UsrRole");
                 if (roleId == Guid.Empty) continue;
-                Entity role = x.Read("UsrMCITRole", roleId);
-                if (!x.IsStatus(role, "Active")) continue;
+              var role = x.Rows("UsrMCITRole", "Id", roleId)
+    .SingleOrDefault();
+
+if (role == null)
+{
+    global::Common.Logging.LogManager
+        .GetLogger("MCITVMGrantDispatcher")
+        .Warn("Ignoring missing or inaccessible MCIT role: " + roleId);
+
+    continue;
+}
+
+if (!x.IsStatus(role, "Active")) continue;
                 Guid native = x.Id(role, "UsrRole");
                 if (native == Guid.Empty || native != x.Id(role, "UsrCreatioFunctionalRole") ||
                     !memberships.Contains(native)) continue;
@@ -132,7 +164,7 @@ namespace Terrasoft.Configuration
             Guid userId, string targetColumn, Guid targetId)
         {
             if (targetId == Guid.Empty) return false;
-            return x.Rows(schema, "UsrUser", userId).Any(a =>
+            return HasMatch(x.Rows(schema, "UsrUser", userId), a =>
                 Yes(x, a, "UsrIsActive") && x.Id(a, targetColumn) == targetId);
         }
 
@@ -264,7 +296,7 @@ namespace Terrasoft.Configuration
             };
             query.PrimaryQueryColumn.IsAlwaysSelect = true;
             foreach (Entity contract in query.GetEntityCollection(uc)) {
-                if (isSupervisor || roles.Any(role => RoleAllows(x, role, uc.CurrentUser.Id,
+                if (isSupervisor || HasMatch(roles, role => RoleAllows(x, role, uc.CurrentUser.Id,
                     "UsrMCITContract", contract))) {
                     authorized.Add(contract.PrimaryColumnValue);
                     if (authorized.Count > MaxRowsPerObject)
@@ -306,7 +338,7 @@ namespace Terrasoft.Configuration
                 Guid contractId = x.Id(record, "UsrContract");
                 if (contractId == Guid.Empty || !contracts.Contains(contractId)) continue;
                 bool allowed = schema == "UsrVirtualMachine" || schema == "UsrVMRequest"
-                    ? (isSupervisor || roles.Any(role => RoleAllows(x, role, uc.CurrentUser.Id, schema, record)))
+                    ? (isSupervisor || HasMatch(roles, role => RoleAllows(x, role, uc.CurrentUser.Id, schema, record)))
                     : true;
                 if (!allowed) continue;
                 if (visibleVMs != null) {
@@ -323,14 +355,147 @@ namespace Terrasoft.Configuration
             return result;
         }
 
+
+
+        internal static Select BuildAuthorizedVmQuery(UserConnection uc)
+        {
+            if (uc == null || uc.CurrentUser == null)
+                return null;
+
+            var x = new UsrMCITRoleFormEngine(uc);
+            var contracts = ReadAuthorizedContractIds(uc);
+
+            if (contracts.Count == 0)
+                return null;
+
+            int parameterCount = 0;
+            Select result = null;
+
+            if (IsOperationalSupervisor(uc))
+            {
+                if (contracts.Count > 1600)
+                    return null;
+
+                result = (Select)new Select(uc)
+                    .Column("Id")
+                    .From("UsrVirtualMachine");
+
+                result.Where("UsrContractId")
+                    .In(contracts.Select(id =>
+                        Column.Parameter(id)).ToArray());
+
+                return result;
+            }
+
+            Guid userId = uc.CurrentUser.Id;
+            var roles = EligibleRoles(x, userId);
+
+            foreach (var role in roles)
+            {
+                Guid roleId = role.PrimaryColumnValue;
+
+                if (!ViewEnabled(x, roleId, "VM_INVENTORY"))
+                    continue;
+
+                var allowedContracts = contracts
+                    .Where(id => AllowedContract(
+                        x, roleId, userId, id))
+                    .ToArray();
+
+                if (allowedContracts.Length == 0)
+                    continue;
+
+                string projectMode = Scope(
+                    x, roleId, "Project Scope");
+
+                Guid[] allowedProjects = null;
+
+                if (!IsMode(projectMode, "All"))
+                {
+                    if (!IsMode(projectMode,
+                        "Assigned authority projects only"))
+                        continue;
+
+                    allowedProjects = x.Rows("UsrProject")
+                        .Select(p => p.PrimaryColumnValue)
+                        .Where(id => AllowedProject(
+                            x, roleId, userId, id))
+                        .ToArray();
+
+                    if (allowedProjects.Length == 0)
+                        continue;
+                }
+
+                parameterCount += allowedContracts.Length
+                    + (allowedProjects == null
+                        ? 0 : allowedProjects.Length);
+
+                if (parameterCount > 1600)
+                    return null;
+
+                var part = (Select)new Select(uc)
+                    .Column("Id")
+                    .From("UsrVirtualMachine");
+
+                part.Where("UsrContractId")
+                    .In(allowedContracts.Select(id =>
+                        Column.Parameter(id)).ToArray());
+
+                if (allowedProjects != null)
+                {
+                    part.And("UsrProjectId")
+                        .In(allowedProjects.Select(id =>
+                            Column.Parameter(id)).ToArray());
+                }
+
+                if (result == null)
+                    result = part;
+                else
+                    result.UnionAll(part);
+            }
+
+            return result;
+        }
+
         // Idempotent, per-user grant synchronization. Changes ONLY rights whose IDs
         // were recorded in the custom ledger. Unrelated manual and inherited rights remain.
         public static void ReconcileUser(UserConnection uc, Guid userId)
+        {
+            ReconcileUserCore(uc, userId, false);
+        }
+
+        internal static void ReconcileVmUser(UserConnection uc, Guid userId)
+        {
+            ReconcileUserCore(uc, userId, true);
+        }
+
+        private static void ReconcileUserCore(
+            UserConnection uc,
+            Guid userId,
+            bool vmOnly)
         {
             if (uc == null) throw new ArgumentNullException("uc");
             if (userId == Guid.Empty) return;
             var x = new UsrMCITRoleFormEngine(uc);
             Preflight(uc, x);
+            var enabledTargets = EnabledTargets(uc);
+
+            if (vmOnly)
+            {
+                if (!enabledTargets.Contains("UsrVirtualMachine"))
+                    throw new InvalidOperationException(
+                        "VM record-level permissions are not initialized.");
+
+                enabledTargets = new[] { "UsrVirtualMachine" };
+            }
+            else
+            {
+                // VM rights are applied only by the trusted outbox job. A scope
+                // listener may run under the initiating user's identity.
+                enabledTargets = enabledTargets
+                    .Where(schema => schema != "UsrVirtualMachine").ToArray();
+            }
+
             var roles = EligibleRoles(x, userId);
             var ledger = x.Rows(LedgerSchema, "UsrUser", userId)
                 .Select(row => new ManagedGrant {
@@ -338,22 +503,27 @@ namespace Terrasoft.Configuration
                     RecordId = x.Id(row, "UsrRecordId"),
                     RightId = x.Id(row, "UsrRightRecordId")
                 }).ToList();
-            if (ledger.Any(row => row.RightId == Guid.Empty))
+
+            ledger = ledger.Where(row => vmOnly
+                ? row.Schema == "UsrVirtualMachine"
+                : row.Schema != "UsrVirtualMachine").ToList();
+
+            if (HasMatch(ledger, row => row.RightId == Guid.Empty))
                 throw new InvalidOperationException("Managed grant ledger contains empty right identifiers.");
-            if (ledger.GroupBy(row => row.Schema + ":" + row.RecordId)
-                .Any(g => g.Count() > 1))
+            if (HasMatch(ledger.GroupBy(row => row.Schema + ":" + row.RecordId),
+                g => g.Count() > 1))
                 throw new InvalidOperationException("Duplicate managed grant ledger rows.");
             foreach (var row in ledger)
-                if (!EnabledTargets.Contains(row.Schema) || row.RecordId == Guid.Empty)
+                if (!enabledTargets.Contains(row.Schema) || row.RecordId == Guid.Empty)
                     throw new InvalidOperationException("Unknown managed record in grant ledger.");
             var existing = ledger.ToDictionary(row => row.Schema + ":" + row.RecordId);
-            foreach (string schema in EnabledTargets) {
+            foreach (string schema in enabledTargets) {
                 foreach (Entity record in Records(x, schema)) {
                     string key = schema + ":" + record.PrimaryColumnValue;
                     ManagedGrant managed;
                     bool wasManaged = existing.TryGetValue(key, out managed);
                     if (wasManaged) existing.Remove(key);
-                    bool shouldRead = roles.Any(role => RoleAllows(x, role, userId, schema, record));
+                    bool shouldRead = HasMatch(roles, role => RoleAllows(x, role, userId, schema, record));
                     if (shouldRead) {
                         if (wasManaged) {
                             if (CountRight(uc, schema, userId, record.PrimaryColumnValue,
@@ -404,7 +574,38 @@ namespace Terrasoft.Configuration
                     RightsTable(managed.Schema), managed.RightId);
             x.Delete(managed.Ledger);
         }
+internal static void ReconcileAllVmUsers(UserConnection uc)
+{
+    if (uc == null)
+        throw new ArgumentNullException("uc");
 
+    var x = new UsrMCITRoleFormEngine(uc);
+
+    Preflight(uc, x);
+
+    if (!EnabledTargets(uc).Contains("UsrVirtualMachine"))
+        throw new InvalidOperationException(
+            "VM record-level permissions are not initialized.");
+
+    var users = new HashSet<Guid>(
+        x.Rows("UsrMCITRoleAssignment")
+            .Select(e => x.Id(e, "UsrUser")));
+
+    foreach (var row in x.Rows(LedgerSchema))
+    {
+        if (Text(x, row, "UsrSchemaName") == "UsrVirtualMachine")
+            users.Add(x.Id(row, "UsrUser"));
+    }
+
+    users.Remove(Guid.Empty);
+
+    if (users.Count > MaxUsers)
+        throw new InvalidOperationException(
+            "VM scope reconciliation exceeds user limit.");
+
+    foreach (Guid userId in users)
+        ReconcileVmUser(uc, userId);
+}
         public static void ReconcileAllUsers(UserConnection uc)
         {
             var x = new UsrMCITRoleFormEngine(uc);
@@ -419,3 +620,4 @@ namespace Terrasoft.Configuration
         }
     }
 }
+

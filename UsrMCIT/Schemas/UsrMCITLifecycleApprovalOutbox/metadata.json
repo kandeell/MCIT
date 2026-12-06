@@ -1,0 +1,151 @@
+= MetaData.Schema.UId "b9b92b73-4e1f-4bcf-8371-251a4f4594c6"
+= MetaData.Schema.A2 "UsrMCITLifecycleApprovalOutbox"
+= MetaData.Schema.EG1.UId "c07d38e6-fd64-4f57-b0a1-d171ade20730"
+= MetaData.Schema.EG1.A2 "UsrEntity_dc78d3dEventsProcess"
+= MetaData.Schema.EG1.BK8 "95d2e1b6-4b99-4fc5-b279-7eb92b365362"
+= MetaData.Schema.EG1.JC1 []
++ MetaData.Schema.D4 "1c2a6ea9-b504-4e15-95ac-df0f79102bc5"
+- MetaData.Schema.D2.["ae0e45ca-c495-4fe7-a39d-3ab7278e1617"].E16
+- MetaData.Schema.D2.["e80190a5-03b2-4095-90f7-a193a960adee"].E16
+- MetaData.Schema.D2.["ebf6bb93-8aa6-4a01-900d-c6ea67affe21"].E16
+- MetaData.Schema.D2.["9928edec-4272-425a-93bb-48743fee4b04"].E16
+- MetaData.Schema.D2.["3015559e-cbc6-406a-88af-07f7930be832"].E16
+- MetaData.Schema.D2.["3fabd836-6a53-4d8d-9069-6df88d9dae1e"].E16
++ MetaData.Schema.D2 {
+  "UId": "c91bbefc-93c3-4481-aa6c-6b7a3eb1aafb",
+  "A2": "UsrRequest",
+  "A3": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A4": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e",
+  "S2": "b295071f-7ea9-4e62-8d1a-919bf3732ff2",
+  "S4": "1a5174ac-e00c-4185-b9af-9fdedc2caa82",
+  "E2": 1,
+  "E5": false,
+  "E17": "UsrRequestId",
+  "E18": "UsrRequestUsrName"
+}
++ MetaData.Schema.D2 {
+  "UId": "840697a1-c111-4628-8885-24b1e2e7af06",
+  "A2": "UsrRequesterContact",
+  "A3": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A4": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e",
+  "S2": "b295071f-7ea9-4e62-8d1a-919bf3732ff2",
+  "S4": "16be3651-8fe2-4159-8dd0-a803d4683dd3",
+  "E2": 1,
+  "E5": false,
+  "E17": "UsrRequesterContactId",
+  "E18": "UsrRequesterContactName"
+}
++ MetaData.Schema.D2 {
+  "UId": "1c2a6ea9-b504-4e15-95ac-df0f79102bc5",
+  "A2": "UsrState",
+  "A3": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A4": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e",
+  "S2": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd",
+  "E2": 1,
+  "E5": false
+}
++ MetaData.Schema.D2 {
+  "UId": "ff430f8e-fccc-4a88-a272-fcc5f3e1d751",
+  "A2": "UsrAttempts",
+  "A3": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A4": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e",
+  "S2": "6b6b74e2-820d-490e-a017-2b73d4ccf2b0",
+  "E5": false
+}
++ MetaData.Schema.D2 {
+  "UId": "e411fe8c-d558-4f96-b563-f1cee20be005",
+  "A2": "UsrNextAttempt",
+  "A3": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A4": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e",
+  "S2": "d21e9ef4-c064-4012-b286-fa1a8171da44",
+  "E5": false
+}
++ MetaData.Schema.D2 {
+  "UId": "3cb886cb-0a3b-42aa-8d90-6f53fa059f68",
+  "A2": "UsrClaimToken",
+  "A3": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A4": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e",
+  "S2": "23018567-a13c-4320-8687-fd6f9e3699bd",
+  "E5": false
+}
++ MetaData.Schema.D2 {
+  "UId": "f04bc52a-6ef3-4bb8-88db-d517ed234f33",
+  "A2": "UsrLeaseUntil",
+  "A3": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A4": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e",
+  "S2": "d21e9ef4-c064-4012-b286-fa1a8171da44",
+  "E5": false
+}
++ MetaData.Schema.D2 {
+  "UId": "b8929fde-ee61-473a-a47c-e52233deed0a",
+  "A2": "UsrDispatchedOn",
+  "A3": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A4": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e",
+  "S2": "d21e9ef4-c064-4012-b286-fa1a8171da44",
+  "E5": false
+}
++ MetaData.Schema.D2 {
+  "UId": "0111b626-f11d-4804-b318-256b375ac94b",
+  "A2": "UsrError",
+  "A3": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A4": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e",
+  "S2": "5ca35f10-a101-4c67-a96a-383da6afacfc",
+  "E5": false
+}
+~ MetaData.Schema.D2 [
+  "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+  "e80190a5-03b2-4095-90f7-a193a960adee",
+  "ebf6bb93-8aa6-4a01-900d-c6ea67affe21",
+  "9928edec-4272-425a-93bb-48743fee4b04",
+  "3015559e-cbc6-406a-88af-07f7930be832",
+  "3fabd836-6a53-4d8d-9069-6df88d9dae1e",
+  "c91bbefc-93c3-4481-aa6c-6b7a3eb1aafb",
+  "840697a1-c111-4628-8885-24b1e2e7af06",
+  "1c2a6ea9-b504-4e15-95ac-df0f79102bc5",
+  "ff430f8e-fccc-4a88-a272-fcc5f3e1d751",
+  "e411fe8c-d558-4f96-b563-f1cee20be005",
+  "3cb886cb-0a3b-42aa-8d90-6f53fa059f68",
+  "f04bc52a-6ef3-4bb8-88db-d517ed234f33",
+  "b8929fde-ee61-473a-a47c-e52233deed0a",
+  "0111b626-f11d-4804-b318-256b375ac94b"
+]
+= MetaData.Schema.D20.A2 "UsrMCITLifecycleApprovalOutboxEvents"
+= MetaData.Schema.D20.FA1 false
+= MetaData.Schema.D20.FA2 false
+= MetaData.Schema.D20.FA3 false
+= MetaData.Schema.D20.FA4 false
+= MetaData.Schema.D20.FA5 false
+= MetaData.Schema.D20.FA6 false
+= MetaData.Schema.D20.FA7 false
+= MetaData.Schema.D20.FA8 false
+= MetaData.Schema.D20.FA9 false
+= MetaData.Schema.D20.FA10 false
+= MetaData.Schema.D20.FA11 false
+= MetaData.Schema.D20.FA12 false
+= MetaData.Schema.D20.FA16 false
+= MetaData.Schema.D20.FA13 false
+= MetaData.Schema.D20.FA14 false
+= MetaData.Schema.D20.FA15 false
+= MetaData.Schema.D20.FA17 false
+= MetaData.Schema.D36.A3 "b9b92b73-4e1f-4bcf-8371-251a4f4594c6"
+= MetaData.Schema.D36.BS1 false
+- MetaData.Schema.EG1.B7
+- MetaData.Schema.D1
+- MetaData.Schema.B7
++ MetaData.Schema.B7 false
+= MetaData.Schema.D8 "1bab9dcf-17d5-49f8-9536-8e0064f1dce0"
++ MetaData.Schema.D2.["ae0e45ca-c495-4fe7-a39d-3ab7278e1617"].E16 false
++ MetaData.Schema.D2.["e80190a5-03b2-4095-90f7-a193a960adee"].E16 false
++ MetaData.Schema.D2.["ebf6bb93-8aa6-4a01-900d-c6ea67affe21"].E16 false
++ MetaData.Schema.D2.["9928edec-4272-425a-93bb-48743fee4b04"].E16 false
++ MetaData.Schema.D2.["3015559e-cbc6-406a-88af-07f7930be832"].E16 false
++ MetaData.Schema.D2.["3fabd836-6a53-4d8d-9069-6df88d9dae1e"].E16 false

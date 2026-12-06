@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Resources Culture="ru-RU">
+	<Group Type="String">
+		<Items>
+			<Item Name="BaseElements.CompleteRequest.Parameters.ConsiderTimeInFilter.Caption" Value="Учитывать время в фильтре" />
+			<Item Name="BaseElements.CompleteRequest.Parameters.DataSourceFilters.Caption" Value="Фильтры источника данных" />
+			<Item Name="BaseElements.CompleteRequest.Parameters.EntitySchemaUId.Caption" Value="Объект" />
+			<Item Name="BaseElements.CompleteRequest.Parameters.IgnoreErrors.Caption" Value="Продолжить выполнение при ошибках" />
+			<Item Name="BaseElements.CompleteRequest.Parameters.IsMatchConditions.Caption" Value="Если объект соответствует условиям" />
+			<Item Name="BaseElements.CompleteRequest.Parameters.RecordColumnValues.Caption" Value="Значения полей" />
+			<Item Name="Caption" Value="MCIT Close Provisioned Request" />
+		</Items>
+	</Group>
+</Resources>

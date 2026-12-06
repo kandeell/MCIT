@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Resources Culture="en-US">
+	<Group Type="String">
+		<Items>
+			<Item Name="BaseElements.CaptureInitiator.Caption" Value="Capture current user contact" />
+			<Item Name="BaseElements.CommitProvisionedRequest.Caption" Value="Validate and commit provisioned request" />
+			<Item Name="BaseElements.CommitmentSucceededGateway.Caption" Value="Commitment succeeded?" />
+			<Item Name="BaseElements.CompleteRequest.Caption" Value="Mark committed request completed" />
+			<Item Name="BaseElements.CompleteRequest.Parameters.ConsiderTimeInFilter.Caption" Value="Consider time in the filter" />
+			<Item Name="BaseElements.CompleteRequest.Parameters.ConsiderTimeInFilter.DisplayValue" Value="false" />
+			<Item Name="BaseElements.CompleteRequest.Parameters.DataSourceFilters.Caption" Value="Data source filters" />
+			<Item Name="BaseElements.CompleteRequest.Parameters.EntitySchemaUId.Caption" Value="Object" />
+			<Item Name="BaseElements.CompleteRequest.Parameters.IgnoreErrors.Caption" Value="Continue execution on errors" />
+			<Item Name="BaseElements.CompleteRequest.Parameters.IsMatchConditions.Caption" Value="If object meets the following conditions" />
+			<Item Name="BaseElements.CompleteRequest.Parameters.RecordColumnValues.Caption" Value="Set column values" />
+			<Item Name="BaseElements.Completed.Caption" Value="Request completed" />
+			<Item Name="BaseElements.ConditionalFlow_CommitmentSucceededGateway_CompleteRequest.Caption" Value="Committed" />
+			<Item Name="BaseElements.DefaultFlow_CommitmentSucceededGateway_NotCommitted.Caption" Value="Rejected" />
+			<Item Name="BaseElements.NotCommitted.Caption" Value="Commitment rejected" />
+			<Item Name="BaseElements.Start.Caption" Value="Close selected request" />
+			<Item Name="Caption" Value="MCIT Close Provisioned Request" />
+			<Item Name="NotificationCaption.DisplayValue" Value="[#[PropertyValue:Caption]#]" />
+			<Item Name="Parameters.CommitmentSucceeded.Caption" Value="Commitment succeeded" />
+			<Item Name="Parameters.CommitmentSucceeded.DisplayValue" Value="false" />
+			<Item Name="Parameters.EnableIsolatedCommitment.Caption" Value="Enable isolated commitment" />
+			<Item Name="Parameters.EnableIsolatedCommitment.DisplayValue" Value="false" />
+			<Item Name="Parameters.InitiatorContact.Caption" Value="Initiator contact" />
+			<Item Name="Parameters.RequestId.Caption" Value="Request ID" />
+			<Item Name="Parameters.ResultMessage.Caption" Value="Result message" />
+		</Items>
+	</Group>
+</Resources>

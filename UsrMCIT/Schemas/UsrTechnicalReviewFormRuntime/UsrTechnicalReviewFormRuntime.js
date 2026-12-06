@@ -3,7 +3,7 @@
  * All runtime helpers and CSS extracted from the provided Technical Form.
  * Schema Code: UsrTechnicalReviewFormRuntime (NON-VISUAL Client Module)
  * Paired native form: UsrTechnicalReview_FormPage
- * TECHNICAL actions do not directly mutate SysApproval or complete BPMN.
+ * Technical approval submits through the secured server operation; BPMN owns transitions.
  * This module is separate from UsrTechnicalReviewRuntime (the LIST runtime).
  */
 define("UsrTechnicalReviewFormRuntime", [], function() {
@@ -1041,19 +1041,61 @@ define("UsrTechnicalReviewFormRuntime", [], function() {
                     const state = typeof document !== "undefined" ?
                         document.__usrMCITTechnicalWorkspaceCleanV1 : null;
                     if (!state?.data?.task) {
-                        window.alert("No persisted review task loaded. This preview cannot approve requests.");
+                        if(state?.ctx){
+                            state.ctx.TW_Notice="Open a saved Technical Review before deciding.";
+                            state.ctx.TW_ShowError=true;
+                        }
                         return;
                     }
                     if (state.data.task.UsrIsCompleted) {
-                        window.alert("This review is already completed.");
+                        state.ctx.TW_Notice="This review has already been completed.";
+                        state.ctx.TW_ShowError=false;
                         return;
                     }
-                    // The two unavailable actions are disabled in Native Designer. A direct
-                    // write to SysApproval or UsrRequestApproval is intentionally NOT attempted.
-                    state.ctx.TW_Notice = request.decision === "return" ?
-                        "Return for Correction is not configured as a Technical Approval transition in the supplied BPMN. No decision was sent. Configure that branch before enabling it." :
-                        "Complete Approve or Reject through Creatio Approvals. No decision was sent.";
-                    state.ctx.TW_ShowError = true;
+                    if(request.decision!=="approve"){
+                        state.ctx.TW_Notice="Return for Correction has no configured Technical Approval transition. No decision was sent.";
+                        state.ctx.TW_ShowError=true;
+                        return;
+                    }
+                    if(state.approving)return;
+                    const approvalId=String(state.taskId||"");
+                    const linked=state.data.req?.Id;
+                    const requestId=String(linked?.value??linked?.Id??linked??"");
+                    if(!valid(approvalId)||!valid(requestId)){
+                        state.ctx.TW_Notice="A saved Technical Review and linked VM request are required.";
+                        state.ctx.TW_ShowError=true;
+                        return;
+                    }
+                    state.approving=true;
+                    try{
+                        if(!state.sdk)throw Error("Creatio SDK is not available.");
+                        const response=await new state.sdk.HttpClientService().post(
+                            "rest/UsrMCITTechnicalApprovalService/Approve",
+                            {approvalId,requestId});
+                        const result=response?.body?.ApproveResult??response?.body;
+                        if(!result?.Success)throw Error(result?.Message||
+                            "Creatio could not submit this Technical Review approval.");
+                        state.ctx.TW_Notice=result.Message||"Technical approval submitted.";
+                        state.ctx.TW_ShowError=false;
+                        // The existing approval BPMN owns the final task and request status.
+                        // It can resume asynchronously, so refresh the record after submission.
+                        for(let attempt=0;attempt<3&&!state.disposed;attempt++){
+                            if(attempt)await new Promise(resolve=>setTimeout(resolve,600));
+                            try{await state.refresh();}catch(refreshError){
+                                console.warn("Technical Review refresh pending",refreshError);
+                                break;
+                            }
+                            if(state.data?.task?.UsrIsCompleted)break;
+                        }
+                        if(!state.data?.task?.UsrIsCompleted){
+                            state.ctx.TW_Notice="Approval submitted; the workflow is still updating. Refresh shortly.";
+                            state.ctx.TW_ShowError=false;
+                        }
+                    }catch(error){
+                        state.ctx.TW_Notice=String(error?.message||error||
+                            "Technical approval failed.");
+                        state.ctx.TW_ShowError=true;
+                    }finally{state.approving=false;}
                 }
             },
             {

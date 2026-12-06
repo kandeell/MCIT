@@ -2,43 +2,6 @@
 <Resources Culture="tr-CY">
 	<Group Type="String">
 		<Items>
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Account.Caption" Value="Müşteri" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityCategory.Caption" Value="Kategori" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityPriority.Caption" Value="Öncelik" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityResult.Caption" Value="Aktivite sonucu" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Application.Caption" Value="Uygulama" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Case.Caption" Value="Vaka" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Change.Caption" Value="Değişiklik" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Contact.Caption" Value="Kişi" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Contract.Caption" Value="Sözleşme" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.CurrentActivityId.Caption" Value="Görev Kimliği" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Document.Caption" Value="Belge" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Duration.Caption" Value="Süre" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.DurationPeriod.Caption" Value="Süre (dönem)" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ExecutionContext.Caption" Value="Yürütme bağlamı" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.FinApplication.Caption" Value="Uygulama" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Incident.Caption" Value="Olay" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.InformationOnStep.Caption" Value="Adım bilgisi" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Invoice.Caption" Value="Fatura" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.IsActivityCompleted.Caption" Value="Aktivite tamamlandı" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Lead.Caption" Value="Potansiyel fırsat" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Listing.Caption" Value="Listeler" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Opportunity.Caption" Value="Fırsat" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Order.Caption" Value="Sipariş" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.OwnerId.Caption" Value="Sahip" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Problem.Caption" Value="Sorun" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Project.Caption" Value="Proje" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Property.Caption" Value="Özellikler" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.QueueItem.Caption" Value="Kuyruk öğesi" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Recommendation.Caption" Value="Öneri" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Release.Caption" Value="Sürüm" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBefore.Caption" Value="Sorumluya önceden hatırlatma" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBeforePeriod.Caption" Value="Sorumluya önceden hatırlatma (dönem)" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Requests.Caption" Value="Talep" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowExecutionPage.Caption" Value="Yürütme sayfasını otomatik olarak göster" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowInScheduler.Caption" Value="Takvimde göster" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartIn.Caption" Value="Yürütme başlangıcı" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartInPeriod.Caption" Value="Yürütme başlangıcı (dönem)" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.ConsiderTimeInFilter.Caption" Value="Filtrede zamanı dikkate al" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.DataSourceFilters.Caption" Value="Veri kaynağı filtreleri" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.EntitySchemaId.Caption" Value="Nesne" />

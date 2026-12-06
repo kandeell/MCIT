@@ -56,6 +56,8 @@
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartIn.DisplayValue" Value="0" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartInPeriod.Caption" Value="Start executing in (period)" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartInPeriod.DisplayValue" Value="0" />
+			<Item Name="BaseElements.ActivityUserTask1.Parameters.UsrMCITVMRequest.Caption" Value="MCIT VM Request" />
+			<Item Name="BaseElements.ActivityUserTask1.Parameters.UsrMCITVMRequest.DisplayValue" Value="VMRequestId" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.UsrUsrContractConfigVersion.Caption" Value="Contract Configuration Version" />
 			<Item Name="BaseElements.ActivityUserTask1.Parameters.UsrUsrVirtualMachine.Caption" Value="Virtual Machine" />
 			<Item Name="BaseElements.ActivityUserTask2.Caption" Value="Review Existing VM" />
@@ -112,6 +114,8 @@
 			<Item Name="BaseElements.ActivityUserTask2.Parameters.StartIn.DisplayValue" Value="0" />
 			<Item Name="BaseElements.ActivityUserTask2.Parameters.StartInPeriod.Caption" Value="Start executing in (period)" />
 			<Item Name="BaseElements.ActivityUserTask2.Parameters.StartInPeriod.DisplayValue" Value="0" />
+			<Item Name="BaseElements.ActivityUserTask2.Parameters.UsrMCITVMRequest.Caption" Value="MCIT VM Request" />
+			<Item Name="BaseElements.ActivityUserTask2.Parameters.UsrMCITVMRequest.DisplayValue" Value="VMRequestId" />
 			<Item Name="BaseElements.ActivityUserTask2.Parameters.UsrUsrContractConfigVersion.Caption" Value="Contract Configuration Version" />
 			<Item Name="BaseElements.ActivityUserTask2.Parameters.UsrUsrVirtualMachine.Caption" Value="Virtual Machine" />
 			<Item Name="BaseElements.AddDataUserTask1.Caption" Value="Record Provisioning Success" />
@@ -205,6 +209,7 @@
 			<Item Name="BaseElements.ConditionalSequenceFlow3.Caption" Value="PROVISIONED" />
 			<Item Name="BaseElements.ConditionalSequenceFlow4.Caption" Value="Not Found" />
 			<Item Name="BaseElements.ConditionalSequenceFlow5.Caption" Value="Found" />
+			<Item Name="BaseElements.DefaultFlow_ExclusiveGateway1_FormulaTask2.Caption" Value="Unclear VM identity" />
 			<Item Name="BaseElements.ExclusiveGateway1.Caption" Value="Existing VM?" />
 			<Item Name="BaseElements.FormulaTask1.Caption" Value="Set Provisioning Success" />
 			<Item Name="BaseElements.FormulaTask2.Caption" Value="Set Provisioning Failure" />
@@ -214,6 +219,27 @@
 			<Item Name="BaseElements.LinkEntityToProcessUserTask1.Parameters.EntityId.DisplayValue" Value="[#Read VM Request Item.First item of resulting collection.VM request#]" />
 			<Item Name="BaseElements.LinkEntityToProcessUserTask1.Parameters.EntitySchemaId.Caption" Value="Object schema" />
 			<Item Name="BaseElements.LinkEntityToProcessUserTask1.Parameters.EntitySchemaId.DisplayValue" Value="VM Request" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Caption" Value="Read approved VM request" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.AggregationColumnName.Caption" Value="Name of aggregate function column" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.CanReadUncommitedData.Caption" Value="Read uncommitted data" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.ConsiderTimeInFilter.Caption" Value="Consider time in the filter" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.ConsiderTimeInFilter.DisplayValue" Value="false" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.DataSourceFilters.Caption" Value="Data source of filters" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.EntityColumnMetaPathes.Caption" Value="Columns to read" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.FunctionType.Caption" Value="Aggregate function type" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.IgnoreDisplayValues.Caption" Value="Do not read displayed values of lookup columns" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.NumberOfRecords.Caption" Value="Number of records to read" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.OrderInfo.Caption" Value="Columns order" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.ReadSomeTopRecords.Caption" Value="Read first" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.ResultCompositeObjectList.Caption" Value="Collection of records" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.ResultCount.Caption" Value="Number of records" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.ResultDateTimeFunction.Caption" Value="Function result (Date/Time)" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.ResultEntity.Caption" Value="First item of resulting collection" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.ResultEntityCollection.Caption" Value="Resulting collection" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.ResultFloatFunction.Caption" Value="Function result (Decimal)" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.ResultIntegerFunction.Caption" Value="Function result (Integer)" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.ResultRowsCount.Caption" Value="Number of records read" />
+			<Item Name="BaseElements.ReadApprovedProvisioningRequest.Parameters.ResultType.Caption" Value="Type of result" />
 			<Item Name="BaseElements.ReadDataUserTask1.Caption" Value="Read VM Request Item" />
 			<Item Name="BaseElements.ReadDataUserTask1.Parameters.AggregationColumnName.Caption" Value="Name of aggregate function column" />
 			<Item Name="BaseElements.ReadDataUserTask1.Parameters.CanReadUncommitedData.Caption" Value="Read uncommitted data" />

@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Resources Culture="en-US">
+	<Group Type="String">
+		<Items>
+			<Item Name="Caption" Value="MCIT Termination Confirmation" />
+			<Item Name="Columns.UsrActivity.Caption" Value="Activity" />
+			<Item Name="Columns.UsrConfirmedBy.Caption" Value="Confirmed By" />
+			<Item Name="Columns.UsrConfirmedOn.Caption" Value="Confirmed On" />
+			<Item Name="Columns.UsrProcessInstanceId.Caption" Value="Process Instance ID" />
+			<Item Name="Columns.UsrRequest.Caption" Value="VM Request" />
+			<Item Name="Columns.UsrState.Caption" Value="State" />
+			<Item Name="Columns.UsrVirtualMachine.Caption" Value="Virtual Machine" />
+			<Item Name="EventsProcessSchema.Caption" Value="Business process" />
+		</Items>
+	</Group>
+</Resources>

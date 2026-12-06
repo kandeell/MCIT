@@ -2,8 +2,9 @@
   "Descriptor": {
     "UId": "a4916f98-7c6b-422a-b896-ee1d15e05f84",
     "Name": "UsrMCITVMTerminationRestorationService",
-    "ModifiedOnUtc": "\/Date(1795643283000)\/",
+    "ModifiedOnUtc": "\/Date(1796286854000)\/",
     "ManagerName": "SourceCodeSchemaManager",
-    "Caption": "UsrMCITVMTerminationRestorationService"
+    "Caption": "UsrMCITVMTerminationRestorationService",
+    "DependsOn": []
   }
 }

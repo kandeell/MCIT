@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Resources Culture="en-US">
+	<Group Type="String">
+		<Items>
+			<Item Name="Caption" Value="MCIT VM grant outbox" />
+			<Item Name="Columns.UsrAttempts.Caption" Value="Attempts" />
+			<Item Name="Columns.UsrError.Caption" Value="Last error" />
+			<Item Name="Columns.UsrEventKey.Caption" Value="Event key" />
+			<Item Name="Columns.UsrEventType.Caption" Value="Event type" />
+			<Item Name="Columns.UsrNextAttempt.Caption" Value="Next attempt" />
+			<Item Name="Columns.UsrObjectName.Caption" Value="Object name" />
+			<Item Name="Columns.UsrProcessedOn.Caption" Value="Processed on" />
+			<Item Name="Columns.UsrRecordId.Caption" Value="Record ID" />
+			<Item Name="Columns.UsrState.Caption" Value="State" />
+			<Item Name="EventsProcessSchema.Caption" Value="Business process" />
+		</Items>
+	</Group>
+</Resources>

@@ -2,8 +2,6 @@
 <Resources Culture="id-ID">
 	<Group Type="String">
 		<Items>
-			<Item Name="BaseElements.LinkEntityToProcessUserTask1.Parameters.EntityId.Caption" Value="Objek" />
-			<Item Name="BaseElements.LinkEntityToProcessUserTask1.Parameters.EntitySchemaId.Caption" Value="Skema objek" />
 			<Item Name="Caption" Value="MCIT Provision One VM Item" />
 		</Items>
 	</Group>

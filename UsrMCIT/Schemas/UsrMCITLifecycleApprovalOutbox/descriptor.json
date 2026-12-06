@@ -1,0 +1,14 @@
+﻿{
+  "Descriptor": {
+    "UId": "b9b92b73-4e1f-4bcf-8371-251a4f4594c6",
+    "Name": "UsrMCITLifecycleApprovalOutbox",
+    "ModifiedOnUtc": "\/Date(1796177976000)\/",
+    "Parent": {
+      "UId": "1bab9dcf-17d5-49f8-9536-8e0064f1dce0",
+      "Name": "BaseEntity"
+    },
+    "ManagerName": "EntitySchemaManager",
+    "Caption": "MCIT lifecycle approval outbox",
+    "DependsOn": []
+  }
+}

@@ -1,0 +1,11 @@
+﻿{
+  "SqlScript": {
+    "UId": "8208890c-bee5-483a-9122-aa7d6f7cdefd",
+    "Name": "UsrMCITVMGrantOutboxTriggers",
+    "DBEngineType": 0,
+    "InstallType": 2,
+    "ModifiedOnUtc": "\/Date(1796123505000)\/",
+    "BackwardCompatibilityConfirmed": false,
+    "DependsOn": []
+  }
+}

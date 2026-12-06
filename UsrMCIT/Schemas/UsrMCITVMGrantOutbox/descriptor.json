@@ -1,0 +1,14 @@
+﻿{
+  "Descriptor": {
+    "UId": "c14afe17-d8a4-4d55-b7e0-6432bdae46ab",
+    "Name": "UsrMCITVMGrantOutbox",
+    "ModifiedOnUtc": "\/Date(1796117048000)\/",
+    "Parent": {
+      "UId": "1bab9dcf-17d5-49f8-9536-8e0064f1dce0",
+      "Name": "BaseEntity"
+    },
+    "ManagerName": "EntitySchemaManager",
+    "Caption": "MCIT VM grant outbox",
+    "DependsOn": []
+  }
+}

@@ -1,0 +1,10 @@
+﻿{
+  "Descriptor": {
+    "UId": "967704f3-810a-4d24-805e-3a8823bd4b63",
+    "Name": "UsrMCITLifecycleApprovalDispatch",
+    "ModifiedOnUtc": "\/Date(1796233643000)\/",
+    "ManagerName": "SourceCodeSchemaManager",
+    "Caption": "MCIT Lifecycle Approval Dispatch",
+    "DependsOn": []
+  }
+}

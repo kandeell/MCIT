@@ -1,9 +1,10 @@
 ﻿{
   "Descriptor": {
-    "UId": "6787534c-90c5-4955-a44f-e9ffd9184291",
+    "UId": "cfb86081-a50d-4964-a346-e51b20c011d8",
     "Name": "UsrVMPortalService",
-    "ModifiedOnUtc": "\/Date(1795955866000)\/",
+    "ModifiedOnUtc": "\/Date(1796286536000)\/",
     "ManagerName": "SourceCodeSchemaManager",
-    "Caption": "VM Portal Service"
+    "Caption": "VM Portal Service",
+    "DependsOn": []
   }
 }

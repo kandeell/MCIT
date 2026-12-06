@@ -2,43 +2,6 @@
 <Resources Culture="th-TH">
 	<Group Type="String">
 		<Items>
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Account.Caption" Value="ลูกค้า (บริษัท)" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityCategory.Caption" Value="หมวดหมู่" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityPriority.Caption" Value="ลำดับความสำคัญ" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ActivityResult.Caption" Value="ผลลัพธ์ของกิจกรรม" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Application.Caption" Value="แอปพลิเคชั่น" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Case.Caption" Value="เคส" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Change.Caption" Value="เปลี่ยน" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Contact.Caption" Value="ผู้ติดต่อ" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Contract.Caption" Value="สัญญา" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.CurrentActivityId.Caption" Value="ไอดีของงาน" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Document.Caption" Value="เอกสาร" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Duration.Caption" Value="ระยะเวลา" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.DurationPeriod.Caption" Value="ระยะเวลา (ช่วงเวลา)" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ExecutionContext.Caption" Value="บริบทการดำเนินการ" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.FinApplication.Caption" Value="แอปพลิเคชั่น" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Incident.Caption" Value="อุบัติการณ์" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.InformationOnStep.Caption" Value="ข้อมูลข่าวสารเกี่ยวกับขั้นตอน" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Invoice.Caption" Value="ใบแจ้งหนี้" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.IsActivityCompleted.Caption" Value="กิจกรรมแล้วเสร็จ" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Lead.Caption" Value="Lead" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Listing.Caption" Value="การทำรายการ" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Opportunity.Caption" Value="Opportunity" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Order.Caption" Value="คำสั่งซื้อ" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.OwnerId.Caption" Value="เจ้าของ" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Problem.Caption" Value="ปัญหา" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Project.Caption" Value="โครงการ" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Property.Caption" Value="คุณสมบัติ" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.QueueItem.Caption" Value="รายการที่อยู่ในคิว" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Recommendation.Caption" Value="การเสนอแนะ" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Release.Caption" Value="รีลีส" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBefore.Caption" Value="เตือนเจ้าของล่วงหน้า" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.RemindBeforePeriod.Caption" Value="เตือนความจำเจ้าของล่วงหน้า (ระยะเวลา)" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.Requests.Caption" Value="ร้องขอ" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowExecutionPage.Caption" Value="แสดงหน้าการดำเนินการโดยอัตโนมัติ" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.ShowInScheduler.Caption" Value="แสดงในปฏิทิน" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartIn.Caption" Value="เริ่มดำเนินการใน" />
-			<Item Name="BaseElements.ActivityUserTask1.Parameters.StartInPeriod.Caption" Value="เริ่มการดำเนินการใน (ระยะเวลา)" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.ConsiderTimeInFilter.Caption" Value="พิจารณาเวลาที่ใช้ในการกรอง" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.DataSourceFilters.Caption" Value="ตัวกรองแหล่งข้อมูล" />
 			<Item Name="BaseElements.AddDataUserTask1.Parameters.EntitySchemaId.Caption" Value="ออบเจ็กต์" />
