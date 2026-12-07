@@ -51,7 +51,7 @@ namespace Terrasoft.Configuration
         internal UsrMCITPointsConsumptionResult PostConsumptionWithinTransaction(
             DBExecutor db, Guid contractId, Guid requestId, Guid requestItemId,
             Guid virtualMachineId, Guid operationId, decimal pointsRequired,
-            bool isBaseResize = false)
+            bool isBaseResize = false, bool allowConfiguredAddOns = false)
         {
             if (db == null || contractId == Guid.Empty || requestId == Guid.Empty ||
                 operationId == Guid.Empty || pointsRequired <= 0)
@@ -59,6 +59,8 @@ namespace Terrasoft.Configuration
             if (isBaseResize && (requestItemId == Guid.Empty ||
                 virtualMachineId == Guid.Empty || operationId != requestItemId))
                 throw new ArgumentException("Invalid base-resize operation identity.");
+            if (allowConfiguredAddOns && !isBaseResize)
+                throw new ArgumentException("Configured add-ons require the atomic resize route.");
             Guid actorId = _uc.CurrentUser.ContactId;
             const string sql = @"
 SET NOCOUNT ON;
@@ -261,9 +263,9 @@ BEGIN
           AND ISNULL(i.UsrOperatingSystemId, @Zero) = ISNULL(v.UsrOperatingSystemId, @Zero)
           AND (SELECT COUNT(*) FROM dbo.UsrVMRequestItem
                WHERE UsrRequestId = @RequestId) = 1
-          AND NOT EXISTS (
+          AND (@AllowConfiguredAddOns = 1 OR NOT EXISTS (
               SELECT 1 FROM dbo.UsrVMRequestItemAddOn
-              WHERE UsrRequestItemId = i.Id)
+              WHERE UsrRequestItemId = i.Id))
     )
         THROW 51117, 'Base resize delta or target VM is inconsistent.', 1;
 END;
@@ -522,6 +524,7 @@ SELECT CAST(1 AS int),
                 .WithParameter("OperationId", operationId)
                 .WithParameter("Required", pointsRequired)
                 .WithParameter("IsBaseResize", isBaseResize)
+                .WithParameter("AllowConfiguredAddOns", allowConfiguredAddOns)
                 .WithParameter("ActorId", actorId);
             using (IDataReader reader = query.ExecuteReader(db)) {
                 if (!reader.Read())

@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "52148c57-b414-4555-9a92-307cd042ac8a",
     "Name": "SysModuleInWorkplace_UsrFinanceConfig",
-    "ModifiedOnUtc": "\/Date(1792433749000)\/",
+    "ModifiedOnUtc": "/Date(1796643358299)/",
     "InstallType": 0,
     "Schema": {
       "UId": "a8b20179-02be-4a13-8908-9fc51cb9f66d",

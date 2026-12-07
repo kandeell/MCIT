@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "c71e6d32-68a9-444c-9d21-bcb72f92e516",
     "Name": "SysModuleEntity_UsrFinancialReview",
-    "ModifiedOnUtc": "\/Date(1794729148000)\/",
+    "ModifiedOnUtc": "/Date(1796643358223)/",
     "InstallType": 0,
     "Schema": {
       "UId": "9c762665-90ad-497b-ac4b-45bb729630a1",

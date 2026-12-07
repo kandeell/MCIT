@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "441666d0-bfa1-4d29-aea2-4102cdb08eef",
     "Name": "SysModule_UsrVMLifecycle",
-    "ModifiedOnUtc": "\/Date(1796114475000)\/",
+    "ModifiedOnUtc": "/Date(1796643358359)/",
     "InstallType": 0,
     "Schema": {
       "UId": "2b2ed767-0b4b-4a7b-9de2-d48e14a2c0c5",

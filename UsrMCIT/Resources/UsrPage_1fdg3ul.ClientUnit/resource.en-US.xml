@@ -43,6 +43,12 @@
 			<Item Name="LocalizableStrings.IndicatorWidget_lqmx8vv_config_text_template.Value" Value="{0}" />
 			<Item Name="LocalizableStrings.IndicatorWidget_lqmx8vv_hint.Value" Value="Components.IndicatorWidget.Hint" />
 			<Item Name="LocalizableStrings.IndicatorWidget_lqmx8vv_title.Value" Value="Contract Value" />
+			<Item Name="LocalizableStrings.IndicatorWidget_mcitFinancialCommitment_hint.Value" Value="Calculated from the current contract and its financial ledger, in the contract currency." />
+			<Item Name="LocalizableStrings.IndicatorWidget_mcitFinancialCommitment_title.Value" Value="Financial commitment" />
+			<Item Name="LocalizableStrings.IndicatorWidget_mcitInitialBudget_hint.Value" Value="Calculated from the current contract and its financial ledger, in the contract currency." />
+			<Item Name="LocalizableStrings.IndicatorWidget_mcitInitialBudget_title.Value" Value="Initial budget" />
+			<Item Name="LocalizableStrings.IndicatorWidget_mcitRemainingBudget_hint.Value" Value="Calculated from the current contract and its financial ledger, in the contract currency." />
+			<Item Name="LocalizableStrings.IndicatorWidget_mcitRemainingBudget_title.Value" Value="Remaining budget" />
 			<Item Name="LocalizableStrings.IndicatorWidget_pls0lz2_config_text_template.Value" Value="{0}" />
 			<Item Name="LocalizableStrings.IndicatorWidget_pls0lz2_hint.Value" Value="Components.IndicatorWidget.Hint" />
 			<Item Name="LocalizableStrings.IndicatorWidget_pls0lz2_title.Value" Value="Contract Value" />

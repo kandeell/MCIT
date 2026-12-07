@@ -15,6 +15,20 @@
   "A4": "1c31a193-8e6c-4ac6-958d-aa14907dda95",
   "A5": "742d6898-a0fa-4d2e-ae5a-84dc21971c5e"
 }
++ MetaData.Schema.B2 {
+  "UId": "b877d900-5b1c-4d6d-98e6-2de93538c983",
+  "A2": "MCITRequestedVMName",
+  "A3": "1c31a193-8e6c-4ac6-958d-aa14907dda95",
+  "A4": "1c31a193-8e6c-4ac6-958d-aa14907dda95",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e"
+}
++ MetaData.Schema.B2 {
+  "UId": "dd7e70d6-9fbd-48ab-938d-cf68f1814ccf",
+  "A2": "MCITOriginalRequestId",
+  "A3": "1c31a193-8e6c-4ac6-958d-aa14907dda95",
+  "A4": "1c31a193-8e6c-4ac6-958d-aa14907dda95",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e"
+}
 = MetaData.Schema.B2.["dad6907c-fd30-c781-3680-4546c3fd73f9"].A4 "1c31a193-8e6c-4ac6-958d-aa14907dda95"
 = MetaData.Schema.B2.["e7ae710e-6562-fbc2-ba24-ac93d8e2c076"].A4 "1c31a193-8e6c-4ac6-958d-aa14907dda95"
 = MetaData.Schema.B2.["31e1cae9-bf6b-bb43-e922-ac61fdc10520"].A4 "1c31a193-8e6c-4ac6-958d-aa14907dda95"
@@ -36,6 +50,8 @@
 ~ MetaData.Schema.B2 [
   "a410de05-e4f2-7725-a35f-5fa71d074d18",
   "34cb6bad-9f4b-8dca-d525-b73a21865d56",
+  "b877d900-5b1c-4d6d-98e6-2de93538c983",
+  "dd7e70d6-9fbd-48ab-938d-cf68f1814ccf",
   "dad6907c-fd30-c781-3680-4546c3fd73f9",
   "e7ae710e-6562-fbc2-ba24-ac93d8e2c076",
   "31e1cae9-bf6b-bb43-e922-ac61fdc10520",

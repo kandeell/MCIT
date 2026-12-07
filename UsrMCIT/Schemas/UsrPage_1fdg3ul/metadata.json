@@ -406,6 +406,48 @@
 = MetaData.Schema.B2.["67995f5e-d70a-e2a3-5494-a22737ff9c44"].A4 "826de05f-f107-4df8-9427-f1a1e32ae4be"
 = MetaData.Schema.B2.["be578da5-5d7d-ab2f-1e20-3e60b2942dd8"].A4 "826de05f-f107-4df8-9427-f1a1e32ae4be"
 = MetaData.Schema.B2.["bdd7993a-a255-b4d6-62d6-fe0785da6821"].A4 "826de05f-f107-4df8-9427-f1a1e32ae4be"
++ MetaData.Schema.B2 {
+  "UId": "23c30a03-e885-4396-a957-ebc1a6c10c8b",
+  "A2": "IndicatorWidget_mcitInitialBudget_title",
+  "A3": "826de05f-f107-4df8-9427-f1a1e32ae4be",
+  "A4": "826de05f-f107-4df8-9427-f1a1e32ae4be",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e"
+}
++ MetaData.Schema.B2 {
+  "UId": "74b41dec-5e0e-4f5a-b66e-7164315d1c68",
+  "A2": "IndicatorWidget_mcitInitialBudget_hint",
+  "A3": "826de05f-f107-4df8-9427-f1a1e32ae4be",
+  "A4": "826de05f-f107-4df8-9427-f1a1e32ae4be",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e"
+}
++ MetaData.Schema.B2 {
+  "UId": "ba6c3814-859d-45d8-9303-aba8215185b8",
+  "A2": "IndicatorWidget_mcitFinancialCommitment_title",
+  "A3": "826de05f-f107-4df8-9427-f1a1e32ae4be",
+  "A4": "826de05f-f107-4df8-9427-f1a1e32ae4be",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e"
+}
++ MetaData.Schema.B2 {
+  "UId": "01ca1b67-fc5e-4019-a0f3-9a880ab9cfbc",
+  "A2": "IndicatorWidget_mcitFinancialCommitment_hint",
+  "A3": "826de05f-f107-4df8-9427-f1a1e32ae4be",
+  "A4": "826de05f-f107-4df8-9427-f1a1e32ae4be",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e"
+}
++ MetaData.Schema.B2 {
+  "UId": "b2b22382-c436-4d0a-bf00-dfd23904467d",
+  "A2": "IndicatorWidget_mcitRemainingBudget_title",
+  "A3": "826de05f-f107-4df8-9427-f1a1e32ae4be",
+  "A4": "826de05f-f107-4df8-9427-f1a1e32ae4be",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e"
+}
++ MetaData.Schema.B2 {
+  "UId": "a8bfbea8-720f-4820-ba07-b8ef0da39872",
+  "A2": "IndicatorWidget_mcitRemainingBudget_hint",
+  "A3": "826de05f-f107-4df8-9427-f1a1e32ae4be",
+  "A4": "826de05f-f107-4df8-9427-f1a1e32ae4be",
+  "A5": "0a07faf7-f6e2-439e-ab7c-961d7c56566e"
+}
 ~ MetaData.Schema.B2 [
   "5bb58632-1159-b009-05dd-a37d6a206463",
   "3b82b6b0-7708-c8c2-0460-66f9da9b39cd",
@@ -475,7 +517,13 @@
   "0011a5bb-3302-742c-a621-c833f2ec8174",
   "67995f5e-d70a-e2a3-5494-a22737ff9c44",
   "be578da5-5d7d-ab2f-1e20-3e60b2942dd8",
-  "bdd7993a-a255-b4d6-62d6-fe0785da6821"
+  "bdd7993a-a255-b4d6-62d6-fe0785da6821",
+  "23c30a03-e885-4396-a957-ebc1a6c10c8b",
+  "74b41dec-5e0e-4f5a-b66e-7164315d1c68",
+  "ba6c3814-859d-45d8-9303-aba8215185b8",
+  "01ca1b67-fc5e-4019-a0f3-9a880ab9cfbc",
+  "b2b22382-c436-4d0a-bf00-dfd23904467d",
+  "a8bfbea8-720f-4820-ba07-b8ef0da39872"
 ]
 = MetaData.Schema.B6 "5dcca910-bc4c-42b7-bfe0-2ad5c8cc3965"
 = MetaData.Schema.B8 "10.0.0.858"

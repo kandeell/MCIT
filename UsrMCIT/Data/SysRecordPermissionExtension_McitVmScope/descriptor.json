@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "2de80f9d-4159-be9f-c1e2-3920fd3b92f3",
     "Name": "SysRecordPermissionExtension_McitVmScope",
-    "ModifiedOnUtc": "\/Date(1796121802000)\/",
+    "ModifiedOnUtc": "/Date(1796121802000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "bd64fae3-a3da-4527-9e3e-2f8db7cd7c7b",

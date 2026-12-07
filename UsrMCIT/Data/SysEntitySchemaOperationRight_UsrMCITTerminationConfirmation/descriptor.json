@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "c88aa14d-1e72-48c8-a945-06638398d15f",
     "Name": "SysEntitySchemaOperationRight_UsrMCITTerminationConfirmation",
-    "ModifiedOnUtc": "\/Date(1796255909000)\/",
+    "ModifiedOnUtc": "/Date(1796255909000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "f028c2c5-facc-4109-8cfa-75b2b6620527",

@@ -1,4 +1,4 @@
-﻿{
+{
   "PackageData": [
     {
       "Row": [
@@ -7,8 +7,8 @@
           "Value": "78793f4f-6598-4424-8abd-c78fe82e08f2"
         },
         {
-          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
-          "Value": "Request Queue"
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
         },
         {
           "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
@@ -23,16 +23,2612 @@
           "Value": "REQUEST_QUEUE"
         },
         {
-          "SchemaColumnUId": "9928edec-4272-425a-93bb-48743fee4b04",
-          "Value": "\/Date(1792874450960+0300)\/"
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Request Queue"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "6f4baacb-9ecc-41e3-9dc1-19a8ef70529b"
         },
         {
           "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
           "Value": true
         },
         {
-          "SchemaColumnUId": "e80190a5-03b2-4095-90f7-a193a960adee",
-          "Value": "\/Date(1792874374740+0300)\/"
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "Configuration"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Configuration"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "721a4b06-5126-45f7-99b9-e4eed9d9c779"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "Activity"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Activities"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "f1e561a7-b1b6-4159-8544-87f58b4c6393"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "SysWorkspace"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Workspaces"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "73a5e374-baa0-440c-a826-602edee4c1b3"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "SysProcessSection"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Process design"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "1d4ffa41-7b71-4687-8877-3c2ea31fb592"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "Changelog"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Change log"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "138aa8f3-c50e-4f9e-9aa0-ada19079279d"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "SysDashboard"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Main page (system)"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "935ae42a-bcef-4390-840a-7dcdaf43460d"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "AdministrativeObjects"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Objects permissions"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "fb29c9c1-58ad-4fc1-91a5-fe282185d84d"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "Approval"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Approvals"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "32ea31b9-c714-4173-b570-8bc20a384255"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MkpInstalledAppNews"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Installed app news"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "57e1171a-896d-4dfc-86c9-cff5238c49fe"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "OmniChat"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Chats"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "6e79eb81-a638-40f8-94ee-9027dbfaf135"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "Maps"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Maps"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "0153e930-b53d-4661-afc6-3f08170de8d3"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "HR"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "HR"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "62ad097c-0e58-4ef7-9ad6-f087ee28ee01"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 210
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "TE OPS"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "TE_OPS_DASHBOARD"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "TE OPS Dashboard"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "a7d89df8-0877-49e4-83d0-a60b87785a33"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 220
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "TE OPS"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "POINT_EXPIRY"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Point Expiry"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "feb7ba98-2902-47b3-acb5-7e0579ff2311"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "UsrProvisioning"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Provisioning"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "922cdc5e-b910-46d3-8942-078122b24d46"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "UsrRequestApproval"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Technical Review"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "6d71ba21-bcea-4d19-88be-19e9cc254d9d"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "UsrVMRequest"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "My Requests"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "3500f2f4-9732-4d90-a27b-c74c74049c88"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "UsrFinancialReview"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Financial Review"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "44165e52-6d52-4cc8-830c-97d646babb40"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "UsrReports"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Reports"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "203eeb84-94cd-4707-af71-b8ba8321326d"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "UsrDashboard"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Dashboard"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "a9a728fc-df90-4057-b4a0-547bc7f6b59e"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "UsrCompletion"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Completion"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "b7c7a193-f824-4514-8fe4-cc340eeff8a4"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "UsrVirtualMachineInven"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "virtual machine inventory"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "224cab33-ba06-4d41-b265-cdcdd195d114"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 1000
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": ""
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "UsrVMLifecycle"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "VM Lifecycle"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "c19005b9-b747-d8f9-e524-ca837de3c647"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 100
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:Account"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Accounts"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "fddf9ff6-549e-396f-2d4f-43aaf973c80d"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 101
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:Activity"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Tasks"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "12584e7b-71ea-bcb1-bce6-1dbb5d808115"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 102
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:AIPlatformEntityEvents"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Creatio.ai agentic bridge"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "ea2d4209-cf9a-117c-9320-ef018535e8e8"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 103
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:AISkillsDashboards"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Creatio.ai dashboards"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "319ddd9b-0c06-0a6d-f378-21303623e540"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 104
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:AppFeature"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Feature toggling"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "99443618-440a-450e-4256-8ae49093b9e2"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 105
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:AppFeatureState"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Feature state"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "321b5cf9-96bc-c48c-a879-518e28bc1a92"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 106
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:Call"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Calls"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "4d02dac8-1e6f-efd5-7e7e-a138f566210b"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 107
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:ConfActivityLog"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Configuration activity log"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "2aba3b89-1775-a1ca-9846-89c2b1508344"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 108
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:Contact"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Contacts"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "cb4e655a-ea24-240d-b0da-1a940f29b2f7"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 109
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:CopilotAgent"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Creatio.ai agents"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "27c94642-3912-591d-a881-fd8b1439a6b4"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 110
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:CopilotIntents"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Creatio.ai sub-agents"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "8d635993-65be-a272-9caa-9acc5cc8305b"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 111
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:CreatioAIModels"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Creatio.ai models"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "9ad44fc8-d3d1-0ad3-90a4-4aa0fbb91687"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 112
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:DuplicatesRule"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Duplicates rules"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "1a87858d-1cf9-f8f9-ec31-c6c27eda082e"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 113
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:EmailTemplate"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Message templates"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "a27a61ed-426d-59c9-0614-b6317834e1c4"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 114
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:Employee"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Employees"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "ae5f84a5-0833-0985-fd7f-6df26b9a94a1"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 115
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:EntityEditPagesUITypes"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "UI Management"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "e6df04f5-f573-cb97-40c6-b39074f04455"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 116
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:ESNFeed"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Feed"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "eeb4284e-d569-56ad-04b0-7e5ade8b224d"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 117
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:ExternalAccess"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "External access"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "f95056ec-204d-0343-e375-0c54e21e9c7b"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 118
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:FreedomDashboards"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Dashboards"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "8b158593-e4f3-b280-f89a-f2b4e50d59c3"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 119
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:FuncRoles"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Functional roles"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "fb1580b2-c660-5946-c8d1-a2ab67b54543"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 120
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:GeneratedWebForm"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Landing pages and web forms"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "66753dee-bcb0-7cac-0f9c-ef6192074f2a"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 121
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:KnowledgeBase"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Knowledge base"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "484ce9f1-e117-eaf2-9ec9-9c3da3bead79"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 122
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:KnwSource"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Creatio.ai knowledge library"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "3ef9b054-70c4-f574-09fd-819c385fb305"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 123
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:Lookup"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Lookups"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "7a5bbb82-fcc2-ebeb-c2f3-69bb9ee416c9"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 124
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:McpServer"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Published MCP servers"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "34ba2697-2caa-41bf-e3f2-4f1aeecdb3f1"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 125
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:MLModel"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "ML models"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "aff32ae0-0f94-748a-9f58-eea6d5047bd2"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 126
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:MobileSyncSett"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Mobile synchronization settings"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "6eea7eeb-79ea-252d-1591-0329551c97d8"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 127
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:OAuth20App"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "OAuth 2.0 applications"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "476b885d-62a7-8c2c-9be5-48191138b705"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 128
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:OmniChat"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Chat"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "71f639e3-57e9-6af9-cd6b-58aa0e253111"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 129
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:ScoringModel"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Scoring models"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "5b1935ff-400a-57d8-c9f8-6a27f75be034"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 130
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:SsoIdentityProvider"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Single Sign On setup"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "f72461bd-68d2-c3bb-b8cf-ca3954fbb61e"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 131
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:SsoProvider"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Single Sign-On Settings"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "56eafc22-01fc-be1a-d763-5fc6c4881573"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 132
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:SysAdminOperation"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Operations permissions"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "7104eb9d-79c4-8ba1-107c-a6f6fda130b3"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 133
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:SysAdminUnit"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Organizational structure"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "a23e8494-d5eb-136a-4919-7e7febc3fbbb"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 134
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:SysDataSegment"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Segments"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "08a14ffc-4828-1823-80f7-3cbc3d6c49b5"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 135
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:SysSettings"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "System settings"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "465913a9-f42a-77e6-35ad-0b99b26e3e19"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 136
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:SystemUsers"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Users"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "aac68cb8-10c6-90bd-13ea-d3af63d87679"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 137
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:SysTranslation"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Translation"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "93470b4d-4d8b-263b-e67c-708a0c5a258f"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": false
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 138
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:UsrAdministrationHome"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Administration Home"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "85285441-c41a-4a6d-855f-baf98fc55a2b"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 10
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Projects"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "PROJECTS"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Projects"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "f86abc19-df21-4d34-bf05-af1800079de5"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 20
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Finance"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "FINANCE_CONFIGURATION"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Finance Configuration"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "d23d9b4e-37fc-4a82-b2ee-f5c9c4fb2522"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 30
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Roles & Permissions"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "ROLES"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Roles"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "02da1070-1f1d-4fae-a33d-bbf64f9ce1f9"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 40
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Roles & Permissions"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "ROLE_EDITOR"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Role Editor"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "bb58e504-d58f-4af3-ac66-357cf3083778"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 50
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Resources"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "VM_INVENTORY"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "VM Inventory"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "31357d07-5bcb-4e09-acd7-a7807ec2fe67"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 60
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Resources"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "RESOURCE_CATALOG"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Resource Catalog"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "a7a26119-558f-43d3-aab0-887c27fc7903"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 70
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Contracts & Points"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "CONTRACTS"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Contracts"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "a4b40350-d490-4603-9da0-5c579c9cf407"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 80
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Users & Access"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "USER_DIRECTORY"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "User Directory"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "3df8ab48-5fc9-479e-ad76-e3c6e93f1581"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 90
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Administration"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "ADMINISTRATION_HOME"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Administration Home"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "f450a399-faf1-44bb-bb31-6c9e3009d719"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 100
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Administration"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MCIT"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "MCIT"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "4d77ae9b-c814-47ae-aaab-da0def9adfc6"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 110
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Reference Data"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "ADDON_CONFIGURATION"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Add-on Configuration"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "a47bdbf4-863a-4187-8f88-b4ec9d1c0cbd"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 120
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Reference Data"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "LOOKUP_DATA"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Lookup Data"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "34473484-c62f-49e5-b470-5250519612c7"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 130
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Reports"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "REPORT_CATALOG"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Report Catalog"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "2d8fe8df-6ab4-4c7a-b67f-e32efe22c1d9"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 140
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Reports"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "AUDIT_LOG"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Audit Log"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "571c94f9-227a-d933-dfa5-cc570ebd8a3d"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": false
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 139
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:UsrFinanceConfig"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Finance Configuration"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "66755532-1910-ecc4-e587-499d67a4fc26"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": false
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 140
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:UsrMCIT"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "MCIT"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "868ff786-af95-dea6-b030-e278259a98cd"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": false
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 141
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:UsrMCITAddOn"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Add-on Configuration"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "bab394f4-32eb-9b95-1497-b713450f808e"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": false
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 142
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:UsrMCITAuditLog"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Audit Log"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "c24719f8-6c08-e146-f343-dc04dbfd80e6"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": false
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 143
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:UsrMCITContract"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Contracts"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "8bf1b951-dd98-725e-e9a5-e5ba5b2c5d4a"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": false
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 144
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:UsrMCITLookupGroup"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Lookup Data"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "59be72f9-e056-202e-8ea1-119df85063cf"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": false
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 145
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:UsrMCITPortalUserAccess"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "User Directory"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "2099e3e5-e81d-6806-b214-8a2872711318"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": false
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 146
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:UsrMCITReportCatalog"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Report Catalog"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "4c0f49bc-afcb-0e9e-9515-2f2ca7397330"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": false
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 147
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:UsrMCITResourceType"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Resource Catalog"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "835d9167-dd22-35fe-602b-869622e445aa"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": false
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 148
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:UsrMCITRole"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Roles"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "24fe4813-05ee-66bb-6854-7524bbbb3688"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": false
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 149
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:UsrProject"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Projects"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "1a07ad6d-c4c0-752f-203e-24529f014f5c"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": false
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 150
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:UsrVirtualMachine"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "VM Inventory"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "1c403f90-fe3b-a390-8a01-0fdfe93c34fa"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 151
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:VwProcessLib"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Process library"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "f73464a2-d901-9d1f-6a0d-c2e8e43559c6"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 152
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:VwSysDcmLib"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "DCM library"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "da1c2842-0a5c-04cd-b667-e47b80aa6aed"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 153
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:VwSysProcessLog"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Process log"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "40736591-2c96-8c42-37f2-44aa1bc5d208"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 154
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:Webhook"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Webhooks"
+        }
+      ]
+    },
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "03784564-87c1-ce35-d1f5-c820402f950a"
+        },
+        {
+          "SchemaColumnUId": "a1ce70fd-5ae5-8bf2-7de9-266361dfa8bb",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "40e883d8-eed7-54f4-22a5-a990a7ba4586",
+          "Value": 155
+        },
+        {
+          "SchemaColumnUId": "4c43c96e-c4f7-1842-1cce-9e1209e1505a",
+          "Value": "Registered sections"
+        },
+        {
+          "SchemaColumnUId": "95ad8270-89bd-21fc-9304-1acd09e42c33",
+          "Value": "MODULE:WebServiceV2"
+        },
+        {
+          "SchemaColumnUId": "04b4eafa-a7bc-62f0-b0be-8f59e6f4b4bf",
+          "Value": "Web services"
         }
       ]
     }

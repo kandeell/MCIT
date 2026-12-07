@@ -1,4 +1,4 @@
-﻿{
+{
   "PackageData": [
     {
       "Row": [
@@ -17,7 +17,7 @@
         {
           "SchemaColumnUId": "3f098e0d-6cbd-4e8f-bc3e-00709f2d8d82",
           "Value": "ef8e789c-b121-47b0-9450-4e548cbe6495",
-          "DisplayValue": "null"
+          "DisplayValue": "ef8e789c-b121-47b0-9450-4e548cbe6495"
         },
         {
           "SchemaColumnUId": "a0fd39b2-b680-4515-ac3c-72322db4f1b8",

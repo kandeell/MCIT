@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "dddcb1ff-b72b-4473-8392-6202ef6a8676",
     "Name": "SysModuleInWorkplace_UsrMCITTechQueueNav",
-    "ModifiedOnUtc": "\/Date(1795357129000)\/",
+    "ModifiedOnUtc": "/Date(1796643358306)/",
     "InstallType": 0,
     "Schema": {
       "UId": "a8b20179-02be-4a13-8908-9fc51cb9f66d",

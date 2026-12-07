@@ -255,8 +255,11 @@
 			<Item Name="BaseElements.DefaultFlow_CheckRetryCommitmentOutcome_EndRetryCommitment.Caption" Value="Commitment failed" />
 			<Item Name="BaseElements.DefaultFlow_CheckRetryCommitmentPolicy_EndRetryDisabled.Caption" Value="Posting disabled" />
 			<Item Name="BaseElements.DefaultFlow_ConfirmLifecycleExecution_ChangeDataUserTask3.Caption" Value="Execution not confirmed" />
+			<Item Name="BaseElements.DefaultFlow_ConfirmLifecycleExecution_TerminateEvent4.Caption" Value="Execution not confirmed" />
 			<Item Name="BaseElements.DefaultFlow_RouteConfirmedLifecycleAction_ChangeDataUserTask3.Caption" Value="Other action remains pending" />
+			<Item Name="BaseElements.DefaultFlow_RouteConfirmedLifecycleAction_TerminateEvent4.Caption" Value="Other action remains pending" />
 			<Item Name="BaseElements.DefaultFlow_RouteExistingLifecycle_ChangeDataUserTask3.Caption" Value="Existing resize retry remains manual" />
+			<Item Name="BaseElements.DefaultFlow_RouteExistingLifecycle_TerminateEvent4.Caption" Value="Existing resize retry remains manual" />
 			<Item Name="BaseElements.DefaultFlow_RouteExistingVMRequest_ReadDataUserTask2.Caption" Value="New VM: existing provisioning" />
 			<Item Name="BaseElements.DefaultFlow_ValidateTerminationRecovery_EndTerminationRecoveryRejected.Caption" Value="Recovery rejected" />
 			<Item Name="BaseElements.DefaultSequenceFlow1.Caption" Value="Not All Provisioned" />
@@ -453,6 +456,8 @@
 			<Item Name="Parameters.ConfirmedTerminationRecoveryValidated.DisplayValue" Value="false" />
 			<Item Name="Parameters.DowngradeRestorationEnabled.Caption" Value="Enable downgrade restoration after approval" />
 			<Item Name="Parameters.DowngradeRestorationEnabled.DisplayValue" Value="false" />
+			<Item Name="Parameters.EnableAutomaticNewVMCommitment.Caption" Value="Enable automatic new VM commitment" />
+			<Item Name="Parameters.EnableAutomaticNewVMCommitment.DisplayValue" Value="true" />
 			<Item Name="Parameters.EnableConfirmedTerminationRecovery.Caption" Value="EnableConfirmedTerminationRecovery" />
 			<Item Name="Parameters.EnableConfirmedTerminationRecovery.DisplayValue" Value="false" />
 			<Item Name="Parameters.EnableIsolatedProvisioningCommitment.Caption" Value="Enable isolated provisioning commitment" />
@@ -467,6 +472,8 @@
 			<Item Name="Parameters.EnableProvisioningRecovery.DisplayValue" Value="[#Boolean value.False#]" />
 			<Item Name="Parameters.InitiatorContact.Caption" Value="Recovery initiator contact" />
 			<Item Name="Parameters.IsolatedProvisioningRequestId.Caption" Value="Isolated provisioning request ID" />
+			<Item Name="Parameters.LifecycleConfirmationActivityId.Caption" Value="Lifecycle Confirmation Activity ID" />
+			<Item Name="Parameters.LifecycleConfirmationActivityId.DisplayValue" Value="[#Confirm existing VM lifecycle execution.Task Id#]" />
 			<Item Name="Parameters.LifecycleDowngradeRecoveryRequestId.Caption" Value="LifecycleDowngradeRecoveryRequestId" />
 			<Item Name="Parameters.LifecycleTerminationRecoveryRequestId.Caption" Value="Approved termination request for recovery" />
 			<Item Name="Parameters.LifecycleUpgradeRecoveryRequestId.Caption" Value="Existing approved upgrade request ID" />

@@ -1,0 +1,22 @@
+Security review package - proposal only, NOT applied
+
+1. Approval ownership portability:
+UsrMCITSubmitVMRequest UID 0c7a91f9-d1d8-4747-a7dc-a21dca6d5625 currently references trial123 in both native approval tasks.
+Proposed: ApprovalUserTask1 -> TE Financial Reviewer (83f4f096-dda0-494a-af3b-4ace2de2016a); ApprovalUserTask2 -> TE Technical Reviewer (22dc246e-b91e-43a3-8a08-c5bdb4a13986).
+The proposed metadata file changes exactly four RoleId/formula references while preserving process, task and parameter UIDs. Proposed native role binding contains two empty functional roles and no users/memberships. Do not merge/apply without approval. Configure genuine reviewer users, native approval/Activity permissions, MCIT screen permissions and contract scope before enabling requests.
+
+2. Native security cutover:
+Current object/record/column administration switches are false for key requests/contracts/VM/ledger objects. Broader scope listeners remain deferred. Prepare a reviewed matrix for requester, financial reviewer, technical reviewer, VM operator and administrator, including direct DataService/API access. Do not grant broad access merely to make tests pass.
+
+3. Ledger immutability:
+Current service locks/transactions do not establish append-only protection for every ordinary entity access path. Review trusted insert paths and deny unauthorized insert/update/delete without breaking existing native workflows. This correction requires controlled tests and separate approval; it is not silently activated in the release.
+
+4. Permission-extension mismatch:
+Source has three active VM extension registrations; package definitions remain inactive pending approved cutover. Decide and verify target state through supported native permission administration.
+
+5. Source-user grants:
+Four existing grants to source user principals were withheld from mandatory data. Original evidence remains in the private reference/security review workspace. Map required rights to approved destination roles, not source Supervisor/user IDs.
+
+6. No source users, passwords, memberships, customer scope assignments or trial roles are mandatory seeds. TE VM Lifecycle Operator and its existing decommission operation grant are included, without users assigned.
+
+Security approval and destination acceptance are required before claiming safe non-administrator or second-device business access.

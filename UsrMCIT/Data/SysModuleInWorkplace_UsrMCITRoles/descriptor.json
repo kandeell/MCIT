@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "65d88647-3fad-4c43-bd40-13613abe6471",
     "Name": "SysModuleInWorkplace_UsrMCITRoles",
-    "ModifiedOnUtc": "\/Date(1792675485000)\/",
+    "ModifiedOnUtc": "/Date(1796643358305)/",
     "InstallType": 0,
     "Schema": {
       "UId": "a8b20179-02be-4a13-8908-9fc51cb9f66d",

@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "8ee9dbeb-869c-45c1-8b91-1107e99f60e6",
     "Name": "SysModuleEntity_UsrMCITAddOnSection",
-    "ModifiedOnUtc": "\/Date(1793565342000)\/",
+    "ModifiedOnUtc": "/Date(1796643358228)/",
     "InstallType": 0,
     "Schema": {
       "UId": "9c762665-90ad-497b-ac4b-45bb729630a1",

@@ -2,9 +2,8 @@
   "Descriptor": {
     "UId": "254ae31c-cb21-4baa-ad71-291bf9efbc07",
     "Name": "UsrMCITAtomicCommitmentService",
-    "ModifiedOnUtc": "\/Date(1796216137000)\/",
+    "ModifiedOnUtc": "\/Date(1796599619000)\/",
     "ManagerName": "SourceCodeSchemaManager",
-    "Caption": "MCIT atomic financial and points commitment",
-    "DependsOn": []
+    "Caption": "MCIT atomic financial and points commitment"
   }
 }

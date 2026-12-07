@@ -1,0 +1,7 @@
+{
+  "strictDiffCheck": "1763 inherited trailing-whitespace reports; no conflict markers",
+  "affectedFiles": [
+    "UsrMCIT/Schemas/UsrVirtualMachineInven_ListPage/UsrVirtualMachineInven_ListPage.js"
+  ],
+  "decision": "Preserve exact captured live source and original validated archives; avoid unrelated formatting changes."
+}

@@ -23,7 +23,7 @@ namespace Terrasoft.Configuration {
             var uc=((Entity)sender).UserConnection;
             Guid systemId;
             if(uc==null || uc.CurrentUser==null ||
-               !Guid.TryParse(Convert.ToString(SysSettings.GetValue(uc,"SystemUser")),out systemId) ||
+               !Guid.TryParse(Convert.ToString(Terrasoft.Core.Configuration.SysSettings.GetValue(uc,"SystemUser")),out systemId) ||
                systemId==Guid.Empty || uc.CurrentUser.Id!=systemId)
                 throw new UnauthorizedAccessException("Lifecycle dispatch queue is system managed.");
         }
@@ -48,7 +48,7 @@ namespace Terrasoft.Configuration {
 
         private static Guid SystemId(UserConnection uc) {
             Guid id;
-            if (!Guid.TryParse(Convert.ToString(SysSettings.GetValue(uc,"SystemUser")),out id) ||
+            if (!Guid.TryParse(Convert.ToString(Terrasoft.Core.Configuration.SysSettings.GetValue(uc,"SystemUser")),out id) ||
                 id==Guid.Empty) throw new UnauthorizedAccessException("SystemUser setting unavailable.");
             return id;
         }
@@ -58,7 +58,7 @@ namespace Terrasoft.Configuration {
         }
         public static bool IsEnabled(UserConnection uc) {
             bool value;
-            return Boolean.TryParse(Convert.ToString(SysSettings.GetValue(
+            return Boolean.TryParse(Convert.ToString(Terrasoft.Core.Configuration.SysSettings.GetValue(
                 uc,"UsrMCITLifecycleApprovalDispatchEnabled")),out value) && value;
         }
         // Executed by the new manual BPMN entry before the shared request read.
@@ -498,7 +498,7 @@ SELECT @@ROWCOUNT")
                 var app=context.Application["AppConnection"] as AppConnection;
                 var uc=app==null?null:app.SystemUserConnection;
                 bool enabled;
-                if(uc==null || !Boolean.TryParse(Convert.ToString(SysSettings.GetValue(
+                if(uc==null || !Boolean.TryParse(Convert.ToString(Terrasoft.Core.Configuration.SysSettings.GetValue(
                     uc,"UsrMCITLifecycleApprovalDispatchEnabled")),out enabled) || !enabled)
                     return;
                 var scheduler=new AppSchedulerWraper();

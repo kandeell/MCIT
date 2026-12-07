@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "9a282e7b-8d3c-48ab-950a-e29a7b426f89",
     "Name": "SysModuleInWorkplace_UsrMCITLookupSection",
-    "ModifiedOnUtc": "\/Date(1793575346000)\/",
+    "ModifiedOnUtc": "/Date(1796643358303)/",
     "InstallType": 0,
     "Schema": {
       "UId": "a8b20179-02be-4a13-8908-9fc51cb9f66d",

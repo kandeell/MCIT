@@ -1,0 +1,15 @@
+Required post-install configuration
+
+Verify package UIDs: UsrMCIT=5dcca910-bc4c-42b7-bfe0-2ad5c8cc3965; wrapper=76e08cb3-8bff-46e0-abbe-d0ac5a625fc7.
+Verify all 321 schemas; 43 process definitions and their selected versions; source-only Type 1 assembly configuration.
+Verify all 26 live registered module identities and their workplace placement, including Financial Review and My Tasks. Preserve duplicate module codes where they represent different existing registrations; do not infer identity by Code alone.
+Verify required reference IDs using reference manifest and post-install SQL. Existing records with non-force-update bindings must be checked; do not assume upgrades overwrite destination customization.
+
+Map reviewer ownership through supported Process Designer after approving the separate role proposal; preserve process/task UIDs. Assign genuine destination users and minimum approved native/MCIT permissions. Do not recreate trial123. Configure user contract/project/authority scope and grant synchronization only through the separately approved security cutover.
+Keep UsrMCITLifecycleApprovalDispatchEnabled=false and UsrMCITVMGrantSyncEnabled=false. Preserve Batch A disabled and its execution user unset until authorization. LifecycleSubmissionRouteReady=true mirrors the source; dispatch remains gated false.
+Daily restored-points expiry is disabled on the source independently of its active-version property. Reconcile disabled process records, timers and existing waiting dispatcher jobs using native administration before allowing customer operations.
+Permission extensions are active in source but inactive in delivered binding definitions; do not activate them without reviewed authorization. This is a documented security cutover gate, not an automatic state transfer.
+
+Create/import approved customer reference data, contracts, effective configurations, add-ons/rates and scopes through supported tools. Do not invent infrastructure records or migrate historical financial transactions as seed data. Test native approval/provisioning with genuine operator confirmation when an authorized isolated environment is available.
+The preserved NewResourceCatalogPage script must run after schema data. Verify the V2 page mapping without creating another section.
+Recovery storage is included only to preserve existing structures. Do not enable recovery parameters or execute test/repair processes.

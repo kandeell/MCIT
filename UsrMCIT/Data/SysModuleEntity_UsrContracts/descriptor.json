@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "884c4f5d-8089-4ba4-aaa5-39b238cc9b87",
     "Name": "SysModuleEntity_UsrContracts",
-    "ModifiedOnUtc": "\/Date(1792346768000)\/",
+    "ModifiedOnUtc": "/Date(1796643358217)/",
     "InstallType": 0,
     "Schema": {
       "UId": "9c762665-90ad-497b-ac4b-45bb729630a1",

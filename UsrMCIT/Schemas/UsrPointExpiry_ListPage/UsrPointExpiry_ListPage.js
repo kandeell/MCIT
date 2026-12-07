@@ -1067,15 +1067,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -1170,10 +1169,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryHeadRestored",
+    "name": "ExpiryHeadOriginal",
     "values": {
       "type": "crt.Label",
-      "caption": "Restoration date",
+      "caption": "Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1197,10 +1196,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryHeadExpires",
+    "name": "ExpiryHeadConsumed",
     "values": {
       "type": "crt.Label",
-      "caption": "Expiry date",
+      "caption": "Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1224,10 +1223,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryHeadOriginal",
+    "name": "ExpiryHeadExpired",
     "values": {
       "type": "crt.Label",
-      "caption": "Original",
+      "caption": "Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1251,10 +1250,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryHeadConsumed",
+    "name": "ExpiryHeadRemaining",
     "values": {
       "type": "crt.Label",
-      "caption": "Consumed",
+      "caption": "Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1278,10 +1277,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryHeadExpired",
+    "name": "ExpiryHeadType",
     "values": {
       "type": "crt.Label",
-      "caption": "Expired",
+      "caption": "Restoration type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1305,10 +1304,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryHeadRemaining",
+    "name": "ExpiryHeadStatus",
     "values": {
       "type": "crt.Label",
-      "caption": "Remaining",
+      "caption": "Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1332,10 +1331,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryHeadType",
+    "name": "ExpiryHeadRestored",
     "values": {
       "type": "crt.Label",
-      "caption": "Restoration type",
+      "caption": "Restoration date",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1359,10 +1358,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryHeadStatus",
+    "name": "ExpiryHeadExpires",
     "values": {
       "type": "crt.Label",
-      "caption": "Status",
+      "caption": "Expiry date",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1386,33 +1385,6 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryHeadDays",
-    "values": {
-      "type": "crt.Label",
-      "caption": "Days left",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-head"
-      ]
-    },
-    "parentName": "ExpiryTableHead",
-    "propertyName": "items",
-    "index": 11
-  },
-  {
-    "operation": "insert",
     "name": "ExpiryRecord0",
     "values": {
       "type": "crt.GridContainer",
@@ -1420,15 +1392,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -1528,10 +1499,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow0Restored",
+    "name": "ExpiryRow0Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow0Restored",
+      "caption": "$ExpiryRow0Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1555,10 +1526,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow0Expires",
+    "name": "ExpiryRow0Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow0Expires",
+      "caption": "$ExpiryRow0Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1582,10 +1553,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow0Original",
+    "name": "ExpiryRow0Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow0Original",
+      "caption": "$ExpiryRow0Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1609,10 +1580,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow0Consumed",
+    "name": "ExpiryRow0Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow0Consumed",
+      "caption": "$ExpiryRow0Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1627,7 +1598,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord0",
@@ -1636,10 +1608,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow0Expired",
+    "name": "ExpiryRow0Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow0Expired",
+      "caption": "$ExpiryRow0Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1663,10 +1635,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow0Remaining",
+    "name": "ExpiryRow0Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow0Remaining",
+      "caption": "$ExpiryRow0Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1682,7 +1654,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord0",
@@ -1691,10 +1663,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow0Type",
+    "name": "ExpiryRow0Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow0Type",
+      "caption": "$ExpiryRow0Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1718,10 +1690,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow0Status",
+    "name": "ExpiryRow0Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow0Status",
+      "caption": "$ExpiryRow0Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1736,41 +1708,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord0",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow0Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow0Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord0",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -1781,15 +1724,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -1889,10 +1831,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow1Restored",
+    "name": "ExpiryRow1Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow1Restored",
+      "caption": "$ExpiryRow1Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1916,10 +1858,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow1Expires",
+    "name": "ExpiryRow1Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow1Expires",
+      "caption": "$ExpiryRow1Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1943,10 +1885,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow1Original",
+    "name": "ExpiryRow1Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow1Original",
+      "caption": "$ExpiryRow1Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1970,10 +1912,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow1Consumed",
+    "name": "ExpiryRow1Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow1Consumed",
+      "caption": "$ExpiryRow1Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -1988,7 +1930,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord1",
@@ -1997,10 +1940,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow1Expired",
+    "name": "ExpiryRow1Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow1Expired",
+      "caption": "$ExpiryRow1Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2024,10 +1967,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow1Remaining",
+    "name": "ExpiryRow1Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow1Remaining",
+      "caption": "$ExpiryRow1Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2043,7 +1986,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord1",
@@ -2052,10 +1995,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow1Type",
+    "name": "ExpiryRow1Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow1Type",
+      "caption": "$ExpiryRow1Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2079,10 +2022,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow1Status",
+    "name": "ExpiryRow1Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow1Status",
+      "caption": "$ExpiryRow1Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2097,41 +2040,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord1",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow1Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow1Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord1",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -2142,15 +2056,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -2250,10 +2163,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow2Restored",
+    "name": "ExpiryRow2Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow2Restored",
+      "caption": "$ExpiryRow2Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2277,10 +2190,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow2Expires",
+    "name": "ExpiryRow2Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow2Expires",
+      "caption": "$ExpiryRow2Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2304,10 +2217,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow2Original",
+    "name": "ExpiryRow2Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow2Original",
+      "caption": "$ExpiryRow2Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2331,10 +2244,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow2Consumed",
+    "name": "ExpiryRow2Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow2Consumed",
+      "caption": "$ExpiryRow2Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2349,7 +2262,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord2",
@@ -2358,10 +2272,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow2Expired",
+    "name": "ExpiryRow2Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow2Expired",
+      "caption": "$ExpiryRow2Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2385,10 +2299,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow2Remaining",
+    "name": "ExpiryRow2Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow2Remaining",
+      "caption": "$ExpiryRow2Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2404,7 +2318,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord2",
@@ -2413,10 +2327,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow2Type",
+    "name": "ExpiryRow2Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow2Type",
+      "caption": "$ExpiryRow2Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2440,10 +2354,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow2Status",
+    "name": "ExpiryRow2Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow2Status",
+      "caption": "$ExpiryRow2Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2458,41 +2372,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord2",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow2Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow2Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord2",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -2503,15 +2388,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -2611,10 +2495,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow3Restored",
+    "name": "ExpiryRow3Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow3Restored",
+      "caption": "$ExpiryRow3Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2638,10 +2522,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow3Expires",
+    "name": "ExpiryRow3Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow3Expires",
+      "caption": "$ExpiryRow3Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2665,10 +2549,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow3Original",
+    "name": "ExpiryRow3Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow3Original",
+      "caption": "$ExpiryRow3Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2692,10 +2576,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow3Consumed",
+    "name": "ExpiryRow3Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow3Consumed",
+      "caption": "$ExpiryRow3Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2710,7 +2594,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord3",
@@ -2719,10 +2604,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow3Expired",
+    "name": "ExpiryRow3Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow3Expired",
+      "caption": "$ExpiryRow3Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2746,10 +2631,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow3Remaining",
+    "name": "ExpiryRow3Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow3Remaining",
+      "caption": "$ExpiryRow3Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2765,7 +2650,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord3",
@@ -2774,10 +2659,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow3Type",
+    "name": "ExpiryRow3Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow3Type",
+      "caption": "$ExpiryRow3Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2801,10 +2686,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow3Status",
+    "name": "ExpiryRow3Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow3Status",
+      "caption": "$ExpiryRow3Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2819,41 +2704,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord3",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow3Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow3Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord3",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -2864,15 +2720,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -2972,10 +2827,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow4Restored",
+    "name": "ExpiryRow4Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow4Restored",
+      "caption": "$ExpiryRow4Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -2999,10 +2854,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow4Expires",
+    "name": "ExpiryRow4Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow4Expires",
+      "caption": "$ExpiryRow4Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3026,10 +2881,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow4Original",
+    "name": "ExpiryRow4Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow4Original",
+      "caption": "$ExpiryRow4Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3053,10 +2908,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow4Consumed",
+    "name": "ExpiryRow4Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow4Consumed",
+      "caption": "$ExpiryRow4Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3071,7 +2926,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord4",
@@ -3080,10 +2936,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow4Expired",
+    "name": "ExpiryRow4Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow4Expired",
+      "caption": "$ExpiryRow4Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3107,10 +2963,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow4Remaining",
+    "name": "ExpiryRow4Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow4Remaining",
+      "caption": "$ExpiryRow4Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3126,7 +2982,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord4",
@@ -3135,10 +2991,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow4Type",
+    "name": "ExpiryRow4Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow4Type",
+      "caption": "$ExpiryRow4Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3162,10 +3018,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow4Status",
+    "name": "ExpiryRow4Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow4Status",
+      "caption": "$ExpiryRow4Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3180,41 +3036,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord4",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow4Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow4Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord4",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -3225,15 +3052,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -3333,10 +3159,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow5Restored",
+    "name": "ExpiryRow5Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow5Restored",
+      "caption": "$ExpiryRow5Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3360,10 +3186,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow5Expires",
+    "name": "ExpiryRow5Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow5Expires",
+      "caption": "$ExpiryRow5Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3387,10 +3213,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow5Original",
+    "name": "ExpiryRow5Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow5Original",
+      "caption": "$ExpiryRow5Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3414,10 +3240,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow5Consumed",
+    "name": "ExpiryRow5Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow5Consumed",
+      "caption": "$ExpiryRow5Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3432,7 +3258,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord5",
@@ -3441,10 +3268,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow5Expired",
+    "name": "ExpiryRow5Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow5Expired",
+      "caption": "$ExpiryRow5Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3468,10 +3295,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow5Remaining",
+    "name": "ExpiryRow5Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow5Remaining",
+      "caption": "$ExpiryRow5Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3487,7 +3314,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord5",
@@ -3496,10 +3323,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow5Type",
+    "name": "ExpiryRow5Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow5Type",
+      "caption": "$ExpiryRow5Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3523,10 +3350,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow5Status",
+    "name": "ExpiryRow5Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow5Status",
+      "caption": "$ExpiryRow5Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3541,41 +3368,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord5",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow5Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow5Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord5",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -3586,15 +3384,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -3694,10 +3491,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow6Restored",
+    "name": "ExpiryRow6Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow6Restored",
+      "caption": "$ExpiryRow6Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3721,10 +3518,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow6Expires",
+    "name": "ExpiryRow6Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow6Expires",
+      "caption": "$ExpiryRow6Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3748,10 +3545,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow6Original",
+    "name": "ExpiryRow6Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow6Original",
+      "caption": "$ExpiryRow6Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3775,10 +3572,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow6Consumed",
+    "name": "ExpiryRow6Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow6Consumed",
+      "caption": "$ExpiryRow6Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3793,7 +3590,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord6",
@@ -3802,10 +3600,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow6Expired",
+    "name": "ExpiryRow6Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow6Expired",
+      "caption": "$ExpiryRow6Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3829,10 +3627,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow6Remaining",
+    "name": "ExpiryRow6Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow6Remaining",
+      "caption": "$ExpiryRow6Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3848,7 +3646,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord6",
@@ -3857,10 +3655,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow6Type",
+    "name": "ExpiryRow6Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow6Type",
+      "caption": "$ExpiryRow6Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3884,10 +3682,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow6Status",
+    "name": "ExpiryRow6Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow6Status",
+      "caption": "$ExpiryRow6Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -3902,41 +3700,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord6",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow6Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow6Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord6",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -3947,15 +3716,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -4055,10 +3823,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow7Restored",
+    "name": "ExpiryRow7Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow7Restored",
+      "caption": "$ExpiryRow7Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4082,10 +3850,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow7Expires",
+    "name": "ExpiryRow7Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow7Expires",
+      "caption": "$ExpiryRow7Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4109,10 +3877,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow7Original",
+    "name": "ExpiryRow7Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow7Original",
+      "caption": "$ExpiryRow7Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4136,10 +3904,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow7Consumed",
+    "name": "ExpiryRow7Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow7Consumed",
+      "caption": "$ExpiryRow7Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4154,7 +3922,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord7",
@@ -4163,10 +3932,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow7Expired",
+    "name": "ExpiryRow7Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow7Expired",
+      "caption": "$ExpiryRow7Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4190,10 +3959,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow7Remaining",
+    "name": "ExpiryRow7Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow7Remaining",
+      "caption": "$ExpiryRow7Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4209,7 +3978,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord7",
@@ -4218,10 +3987,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow7Type",
+    "name": "ExpiryRow7Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow7Type",
+      "caption": "$ExpiryRow7Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4245,10 +4014,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow7Status",
+    "name": "ExpiryRow7Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow7Status",
+      "caption": "$ExpiryRow7Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4263,41 +4032,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord7",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow7Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow7Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord7",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -4308,15 +4048,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -4416,10 +4155,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow8Restored",
+    "name": "ExpiryRow8Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow8Restored",
+      "caption": "$ExpiryRow8Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4443,10 +4182,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow8Expires",
+    "name": "ExpiryRow8Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow8Expires",
+      "caption": "$ExpiryRow8Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4470,10 +4209,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow8Original",
+    "name": "ExpiryRow8Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow8Original",
+      "caption": "$ExpiryRow8Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4497,10 +4236,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow8Consumed",
+    "name": "ExpiryRow8Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow8Consumed",
+      "caption": "$ExpiryRow8Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4515,7 +4254,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord8",
@@ -4524,10 +4264,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow8Expired",
+    "name": "ExpiryRow8Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow8Expired",
+      "caption": "$ExpiryRow8Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4551,10 +4291,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow8Remaining",
+    "name": "ExpiryRow8Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow8Remaining",
+      "caption": "$ExpiryRow8Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4570,7 +4310,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord8",
@@ -4579,10 +4319,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow8Type",
+    "name": "ExpiryRow8Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow8Type",
+      "caption": "$ExpiryRow8Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4606,10 +4346,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow8Status",
+    "name": "ExpiryRow8Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow8Status",
+      "caption": "$ExpiryRow8Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4624,41 +4364,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord8",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow8Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow8Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord8",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -4669,15 +4380,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -4777,10 +4487,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow9Restored",
+    "name": "ExpiryRow9Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow9Restored",
+      "caption": "$ExpiryRow9Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4804,10 +4514,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow9Expires",
+    "name": "ExpiryRow9Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow9Expires",
+      "caption": "$ExpiryRow9Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4831,10 +4541,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow9Original",
+    "name": "ExpiryRow9Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow9Original",
+      "caption": "$ExpiryRow9Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4858,10 +4568,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow9Consumed",
+    "name": "ExpiryRow9Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow9Consumed",
+      "caption": "$ExpiryRow9Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4876,7 +4586,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord9",
@@ -4885,10 +4596,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow9Expired",
+    "name": "ExpiryRow9Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow9Expired",
+      "caption": "$ExpiryRow9Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4912,10 +4623,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow9Remaining",
+    "name": "ExpiryRow9Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow9Remaining",
+      "caption": "$ExpiryRow9Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4931,7 +4642,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord9",
@@ -4940,10 +4651,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow9Type",
+    "name": "ExpiryRow9Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow9Type",
+      "caption": "$ExpiryRow9Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4967,10 +4678,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow9Status",
+    "name": "ExpiryRow9Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow9Status",
+      "caption": "$ExpiryRow9Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -4985,41 +4696,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord9",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow9Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow9Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord9",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -5030,15 +4712,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -5138,10 +4819,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow10Restored",
+    "name": "ExpiryRow10Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow10Restored",
+      "caption": "$ExpiryRow10Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5165,10 +4846,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow10Expires",
+    "name": "ExpiryRow10Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow10Expires",
+      "caption": "$ExpiryRow10Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5192,10 +4873,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow10Original",
+    "name": "ExpiryRow10Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow10Original",
+      "caption": "$ExpiryRow10Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5219,10 +4900,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow10Consumed",
+    "name": "ExpiryRow10Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow10Consumed",
+      "caption": "$ExpiryRow10Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5237,7 +4918,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord10",
@@ -5246,10 +4928,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow10Expired",
+    "name": "ExpiryRow10Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow10Expired",
+      "caption": "$ExpiryRow10Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5273,10 +4955,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow10Remaining",
+    "name": "ExpiryRow10Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow10Remaining",
+      "caption": "$ExpiryRow10Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5292,7 +4974,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord10",
@@ -5301,10 +4983,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow10Type",
+    "name": "ExpiryRow10Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow10Type",
+      "caption": "$ExpiryRow10Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5328,10 +5010,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow10Status",
+    "name": "ExpiryRow10Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow10Status",
+      "caption": "$ExpiryRow10Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5346,41 +5028,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord10",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow10Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow10Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord10",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -5391,15 +5044,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -5499,10 +5151,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow11Restored",
+    "name": "ExpiryRow11Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow11Restored",
+      "caption": "$ExpiryRow11Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5526,10 +5178,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow11Expires",
+    "name": "ExpiryRow11Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow11Expires",
+      "caption": "$ExpiryRow11Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5553,10 +5205,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow11Original",
+    "name": "ExpiryRow11Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow11Original",
+      "caption": "$ExpiryRow11Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5580,10 +5232,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow11Consumed",
+    "name": "ExpiryRow11Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow11Consumed",
+      "caption": "$ExpiryRow11Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5598,7 +5250,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord11",
@@ -5607,10 +5260,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow11Expired",
+    "name": "ExpiryRow11Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow11Expired",
+      "caption": "$ExpiryRow11Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5634,10 +5287,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow11Remaining",
+    "name": "ExpiryRow11Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow11Remaining",
+      "caption": "$ExpiryRow11Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5653,7 +5306,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord11",
@@ -5662,10 +5315,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow11Type",
+    "name": "ExpiryRow11Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow11Type",
+      "caption": "$ExpiryRow11Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5689,10 +5342,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow11Status",
+    "name": "ExpiryRow11Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow11Status",
+      "caption": "$ExpiryRow11Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5707,41 +5360,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord11",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow11Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow11Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord11",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -5752,15 +5376,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -5860,10 +5483,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow12Restored",
+    "name": "ExpiryRow12Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow12Restored",
+      "caption": "$ExpiryRow12Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5887,10 +5510,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow12Expires",
+    "name": "ExpiryRow12Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow12Expires",
+      "caption": "$ExpiryRow12Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5914,10 +5537,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow12Original",
+    "name": "ExpiryRow12Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow12Original",
+      "caption": "$ExpiryRow12Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5941,10 +5564,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow12Consumed",
+    "name": "ExpiryRow12Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow12Consumed",
+      "caption": "$ExpiryRow12Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5959,7 +5582,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord12",
@@ -5968,10 +5592,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow12Expired",
+    "name": "ExpiryRow12Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow12Expired",
+      "caption": "$ExpiryRow12Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -5995,10 +5619,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow12Remaining",
+    "name": "ExpiryRow12Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow12Remaining",
+      "caption": "$ExpiryRow12Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6014,7 +5638,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord12",
@@ -6023,10 +5647,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow12Type",
+    "name": "ExpiryRow12Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow12Type",
+      "caption": "$ExpiryRow12Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6050,10 +5674,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow12Status",
+    "name": "ExpiryRow12Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow12Status",
+      "caption": "$ExpiryRow12Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6068,41 +5692,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord12",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow12Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow12Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord12",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -6113,15 +5708,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -6221,10 +5815,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow13Restored",
+    "name": "ExpiryRow13Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow13Restored",
+      "caption": "$ExpiryRow13Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6248,10 +5842,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow13Expires",
+    "name": "ExpiryRow13Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow13Expires",
+      "caption": "$ExpiryRow13Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6275,10 +5869,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow13Original",
+    "name": "ExpiryRow13Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow13Original",
+      "caption": "$ExpiryRow13Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6302,10 +5896,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow13Consumed",
+    "name": "ExpiryRow13Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow13Consumed",
+      "caption": "$ExpiryRow13Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6320,7 +5914,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord13",
@@ -6329,10 +5924,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow13Expired",
+    "name": "ExpiryRow13Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow13Expired",
+      "caption": "$ExpiryRow13Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6356,10 +5951,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow13Remaining",
+    "name": "ExpiryRow13Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow13Remaining",
+      "caption": "$ExpiryRow13Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6375,7 +5970,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord13",
@@ -6384,10 +5979,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow13Type",
+    "name": "ExpiryRow13Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow13Type",
+      "caption": "$ExpiryRow13Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6411,10 +6006,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow13Status",
+    "name": "ExpiryRow13Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow13Status",
+      "caption": "$ExpiryRow13Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6429,41 +6024,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord13",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow13Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow13Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord13",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -6474,15 +6040,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -6582,10 +6147,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow14Restored",
+    "name": "ExpiryRow14Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow14Restored",
+      "caption": "$ExpiryRow14Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6609,10 +6174,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow14Expires",
+    "name": "ExpiryRow14Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow14Expires",
+      "caption": "$ExpiryRow14Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6636,10 +6201,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow14Original",
+    "name": "ExpiryRow14Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow14Original",
+      "caption": "$ExpiryRow14Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6663,10 +6228,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow14Consumed",
+    "name": "ExpiryRow14Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow14Consumed",
+      "caption": "$ExpiryRow14Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6681,7 +6246,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord14",
@@ -6690,10 +6256,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow14Expired",
+    "name": "ExpiryRow14Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow14Expired",
+      "caption": "$ExpiryRow14Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6717,10 +6283,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow14Remaining",
+    "name": "ExpiryRow14Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow14Remaining",
+      "caption": "$ExpiryRow14Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6736,7 +6302,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord14",
@@ -6745,10 +6311,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow14Type",
+    "name": "ExpiryRow14Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow14Type",
+      "caption": "$ExpiryRow14Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6772,10 +6338,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow14Status",
+    "name": "ExpiryRow14Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow14Status",
+      "caption": "$ExpiryRow14Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6790,41 +6356,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord14",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow14Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow14Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord14",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -6835,15 +6372,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -6943,10 +6479,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow15Restored",
+    "name": "ExpiryRow15Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow15Restored",
+      "caption": "$ExpiryRow15Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6970,10 +6506,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow15Expires",
+    "name": "ExpiryRow15Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow15Expires",
+      "caption": "$ExpiryRow15Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -6997,10 +6533,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow15Original",
+    "name": "ExpiryRow15Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow15Original",
+      "caption": "$ExpiryRow15Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7024,10 +6560,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow15Consumed",
+    "name": "ExpiryRow15Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow15Consumed",
+      "caption": "$ExpiryRow15Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7042,7 +6578,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord15",
@@ -7051,10 +6588,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow15Expired",
+    "name": "ExpiryRow15Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow15Expired",
+      "caption": "$ExpiryRow15Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7078,10 +6615,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow15Remaining",
+    "name": "ExpiryRow15Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow15Remaining",
+      "caption": "$ExpiryRow15Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7097,7 +6634,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord15",
@@ -7106,10 +6643,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow15Type",
+    "name": "ExpiryRow15Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow15Type",
+      "caption": "$ExpiryRow15Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7133,10 +6670,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow15Status",
+    "name": "ExpiryRow15Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow15Status",
+      "caption": "$ExpiryRow15Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7151,41 +6688,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord15",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow15Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow15Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord15",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -7196,15 +6704,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -7304,10 +6811,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow16Restored",
+    "name": "ExpiryRow16Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow16Restored",
+      "caption": "$ExpiryRow16Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7331,10 +6838,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow16Expires",
+    "name": "ExpiryRow16Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow16Expires",
+      "caption": "$ExpiryRow16Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7358,10 +6865,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow16Original",
+    "name": "ExpiryRow16Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow16Original",
+      "caption": "$ExpiryRow16Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7385,10 +6892,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow16Consumed",
+    "name": "ExpiryRow16Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow16Consumed",
+      "caption": "$ExpiryRow16Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7403,7 +6910,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord16",
@@ -7412,10 +6920,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow16Expired",
+    "name": "ExpiryRow16Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow16Expired",
+      "caption": "$ExpiryRow16Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7439,10 +6947,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow16Remaining",
+    "name": "ExpiryRow16Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow16Remaining",
+      "caption": "$ExpiryRow16Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7458,7 +6966,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord16",
@@ -7467,10 +6975,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow16Type",
+    "name": "ExpiryRow16Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow16Type",
+      "caption": "$ExpiryRow16Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7494,10 +7002,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow16Status",
+    "name": "ExpiryRow16Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow16Status",
+      "caption": "$ExpiryRow16Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7512,41 +7020,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord16",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow16Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow16Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord16",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -7557,15 +7036,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -7665,10 +7143,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow17Restored",
+    "name": "ExpiryRow17Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow17Restored",
+      "caption": "$ExpiryRow17Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7692,10 +7170,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow17Expires",
+    "name": "ExpiryRow17Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow17Expires",
+      "caption": "$ExpiryRow17Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7719,10 +7197,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow17Original",
+    "name": "ExpiryRow17Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow17Original",
+      "caption": "$ExpiryRow17Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7746,10 +7224,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow17Consumed",
+    "name": "ExpiryRow17Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow17Consumed",
+      "caption": "$ExpiryRow17Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7764,7 +7242,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord17",
@@ -7773,10 +7252,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow17Expired",
+    "name": "ExpiryRow17Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow17Expired",
+      "caption": "$ExpiryRow17Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7800,10 +7279,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow17Remaining",
+    "name": "ExpiryRow17Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow17Remaining",
+      "caption": "$ExpiryRow17Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7819,7 +7298,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord17",
@@ -7828,10 +7307,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow17Type",
+    "name": "ExpiryRow17Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow17Type",
+      "caption": "$ExpiryRow17Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7855,10 +7334,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow17Status",
+    "name": "ExpiryRow17Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow17Status",
+      "caption": "$ExpiryRow17Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -7873,41 +7352,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord17",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow17Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow17Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord17",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -7918,15 +7368,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -8026,10 +7475,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow18Restored",
+    "name": "ExpiryRow18Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow18Restored",
+      "caption": "$ExpiryRow18Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8053,10 +7502,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow18Expires",
+    "name": "ExpiryRow18Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow18Expires",
+      "caption": "$ExpiryRow18Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8080,10 +7529,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow18Original",
+    "name": "ExpiryRow18Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow18Original",
+      "caption": "$ExpiryRow18Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8107,10 +7556,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow18Consumed",
+    "name": "ExpiryRow18Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow18Consumed",
+      "caption": "$ExpiryRow18Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8125,7 +7574,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord18",
@@ -8134,10 +7584,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow18Expired",
+    "name": "ExpiryRow18Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow18Expired",
+      "caption": "$ExpiryRow18Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8161,10 +7611,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow18Remaining",
+    "name": "ExpiryRow18Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow18Remaining",
+      "caption": "$ExpiryRow18Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8180,7 +7630,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord18",
@@ -8189,10 +7639,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow18Type",
+    "name": "ExpiryRow18Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow18Type",
+      "caption": "$ExpiryRow18Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8216,10 +7666,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow18Status",
+    "name": "ExpiryRow18Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow18Status",
+      "caption": "$ExpiryRow18Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8234,41 +7684,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord18",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow18Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow18Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord18",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -8279,15 +7700,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -8387,10 +7807,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow19Restored",
+    "name": "ExpiryRow19Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow19Restored",
+      "caption": "$ExpiryRow19Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8414,10 +7834,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow19Expires",
+    "name": "ExpiryRow19Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow19Expires",
+      "caption": "$ExpiryRow19Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8441,10 +7861,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow19Original",
+    "name": "ExpiryRow19Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow19Original",
+      "caption": "$ExpiryRow19Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8468,10 +7888,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow19Consumed",
+    "name": "ExpiryRow19Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow19Consumed",
+      "caption": "$ExpiryRow19Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8486,7 +7906,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord19",
@@ -8495,10 +7916,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow19Expired",
+    "name": "ExpiryRow19Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow19Expired",
+      "caption": "$ExpiryRow19Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8522,10 +7943,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow19Remaining",
+    "name": "ExpiryRow19Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow19Remaining",
+      "caption": "$ExpiryRow19Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8541,7 +7962,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord19",
@@ -8550,10 +7971,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow19Type",
+    "name": "ExpiryRow19Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow19Type",
+      "caption": "$ExpiryRow19Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8577,10 +7998,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow19Status",
+    "name": "ExpiryRow19Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow19Status",
+      "caption": "$ExpiryRow19Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8595,41 +8016,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord19",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow19Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow19Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord19",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -8640,15 +8032,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -8748,10 +8139,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow20Restored",
+    "name": "ExpiryRow20Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow20Restored",
+      "caption": "$ExpiryRow20Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8775,10 +8166,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow20Expires",
+    "name": "ExpiryRow20Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow20Expires",
+      "caption": "$ExpiryRow20Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8802,10 +8193,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow20Original",
+    "name": "ExpiryRow20Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow20Original",
+      "caption": "$ExpiryRow20Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8829,10 +8220,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow20Consumed",
+    "name": "ExpiryRow20Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow20Consumed",
+      "caption": "$ExpiryRow20Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8847,7 +8238,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord20",
@@ -8856,10 +8248,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow20Expired",
+    "name": "ExpiryRow20Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow20Expired",
+      "caption": "$ExpiryRow20Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8883,10 +8275,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow20Remaining",
+    "name": "ExpiryRow20Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow20Remaining",
+      "caption": "$ExpiryRow20Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8902,7 +8294,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord20",
@@ -8911,10 +8303,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow20Type",
+    "name": "ExpiryRow20Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow20Type",
+      "caption": "$ExpiryRow20Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8938,10 +8330,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow20Status",
+    "name": "ExpiryRow20Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow20Status",
+      "caption": "$ExpiryRow20Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -8956,41 +8348,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord20",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow20Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow20Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord20",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -9001,15 +8364,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -9109,10 +8471,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow21Restored",
+    "name": "ExpiryRow21Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow21Restored",
+      "caption": "$ExpiryRow21Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9136,10 +8498,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow21Expires",
+    "name": "ExpiryRow21Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow21Expires",
+      "caption": "$ExpiryRow21Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9163,10 +8525,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow21Original",
+    "name": "ExpiryRow21Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow21Original",
+      "caption": "$ExpiryRow21Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9190,10 +8552,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow21Consumed",
+    "name": "ExpiryRow21Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow21Consumed",
+      "caption": "$ExpiryRow21Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9208,7 +8570,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord21",
@@ -9217,10 +8580,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow21Expired",
+    "name": "ExpiryRow21Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow21Expired",
+      "caption": "$ExpiryRow21Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9244,10 +8607,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow21Remaining",
+    "name": "ExpiryRow21Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow21Remaining",
+      "caption": "$ExpiryRow21Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9263,7 +8626,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord21",
@@ -9272,10 +8635,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow21Type",
+    "name": "ExpiryRow21Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow21Type",
+      "caption": "$ExpiryRow21Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9299,10 +8662,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow21Status",
+    "name": "ExpiryRow21Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow21Status",
+      "caption": "$ExpiryRow21Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9317,41 +8680,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord21",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow21Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow21Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord21",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -9362,15 +8696,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -9470,10 +8803,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow22Restored",
+    "name": "ExpiryRow22Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow22Restored",
+      "caption": "$ExpiryRow22Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9497,10 +8830,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow22Expires",
+    "name": "ExpiryRow22Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow22Expires",
+      "caption": "$ExpiryRow22Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9524,10 +8857,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow22Original",
+    "name": "ExpiryRow22Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow22Original",
+      "caption": "$ExpiryRow22Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9551,10 +8884,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow22Consumed",
+    "name": "ExpiryRow22Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow22Consumed",
+      "caption": "$ExpiryRow22Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9569,7 +8902,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord22",
@@ -9578,10 +8912,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow22Expired",
+    "name": "ExpiryRow22Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow22Expired",
+      "caption": "$ExpiryRow22Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9605,10 +8939,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow22Remaining",
+    "name": "ExpiryRow22Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow22Remaining",
+      "caption": "$ExpiryRow22Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9624,7 +8958,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord22",
@@ -9633,10 +8967,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow22Type",
+    "name": "ExpiryRow22Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow22Type",
+      "caption": "$ExpiryRow22Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9660,10 +8994,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow22Status",
+    "name": "ExpiryRow22Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow22Status",
+      "caption": "$ExpiryRow22Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9678,41 +9012,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord22",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow22Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow22Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord22",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -9723,15 +9028,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -9831,10 +9135,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow23Restored",
+    "name": "ExpiryRow23Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow23Restored",
+      "caption": "$ExpiryRow23Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9858,10 +9162,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow23Expires",
+    "name": "ExpiryRow23Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow23Expires",
+      "caption": "$ExpiryRow23Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9885,10 +9189,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow23Original",
+    "name": "ExpiryRow23Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow23Original",
+      "caption": "$ExpiryRow23Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9912,10 +9216,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow23Consumed",
+    "name": "ExpiryRow23Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow23Consumed",
+      "caption": "$ExpiryRow23Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9930,7 +9234,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord23",
@@ -9939,10 +9244,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow23Expired",
+    "name": "ExpiryRow23Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow23Expired",
+      "caption": "$ExpiryRow23Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9966,10 +9271,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow23Remaining",
+    "name": "ExpiryRow23Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow23Remaining",
+      "caption": "$ExpiryRow23Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -9985,7 +9290,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord23",
@@ -9994,10 +9299,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow23Type",
+    "name": "ExpiryRow23Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow23Type",
+      "caption": "$ExpiryRow23Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -10021,10 +9326,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow23Status",
+    "name": "ExpiryRow23Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow23Status",
+      "caption": "$ExpiryRow23Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -10039,41 +9344,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord23",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow23Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow23Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord23",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",
@@ -10084,15 +9360,14 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "minmax(180px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(180px, 1fr)",
-        "minmax(115px, 1fr)",
-        "minmax(115px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(92px, 1fr)",
         "minmax(100px, 1fr)",
         "minmax(150px, 1fr)",
         "minmax(145px, 1fr)",
-        "minmax(75px, 1fr)"
+        "minmax(115px, 1fr)",
+        "minmax(115px, 1fr)"
       ],
       "rows": "minmax(max-content, 32px)",
       "items": [],
@@ -10192,10 +9467,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow24Restored",
+    "name": "ExpiryRow24Original",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow24Restored",
+      "caption": "$ExpiryRow24Original",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -10219,10 +9494,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow24Expires",
+    "name": "ExpiryRow24Consumed",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow24Expires",
+      "caption": "$ExpiryRow24Consumed",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -10246,10 +9521,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow24Original",
+    "name": "ExpiryRow24Expired",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow24Original",
+      "caption": "$ExpiryRow24Expired",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -10273,10 +9548,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow24Consumed",
+    "name": "ExpiryRow24Remaining",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow24Consumed",
+      "caption": "$ExpiryRow24Remaining",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -10291,7 +9566,8 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell"
+        "mcit-pe-cell",
+        "mcit-pe-remaining"
       ]
     },
     "parentName": "ExpiryRecord24",
@@ -10300,10 +9576,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow24Expired",
+    "name": "ExpiryRow24Type",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow24Expired",
+      "caption": "$ExpiryRow24Type",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -10327,10 +9603,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow24Remaining",
+    "name": "ExpiryRow24Status",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow24Remaining",
+      "caption": "$ExpiryRow24Status",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -10346,7 +9622,7 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
       },
       "classes": [
         "mcit-pe-cell",
-        "mcit-pe-remaining"
+        "mcit-pe-status"
       ]
     },
     "parentName": "ExpiryRecord24",
@@ -10355,10 +9631,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow24Type",
+    "name": "ExpiryRow24Restored",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow24Type",
+      "caption": "$ExpiryRow24Restored",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -10382,10 +9658,10 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
   },
   {
     "operation": "insert",
-    "name": "ExpiryRow24Status",
+    "name": "ExpiryRow24Expires",
     "values": {
       "type": "crt.Label",
-      "caption": "$ExpiryRow24Status",
+      "caption": "$ExpiryRow24Expires",
       "labelType": "body",
       "labelThickness": "default",
       "labelEllipsis": false,
@@ -10400,41 +9676,12 @@ define("UsrPointExpiry_ListPage", /**SCHEMA_DEPS*/["UsrMCITPointExpiryNativeRunt
         "rowSpan": 1
       },
       "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-status"
+        "mcit-pe-cell"
       ]
     },
     "parentName": "ExpiryRecord24",
     "propertyName": "items",
     "index": 10
-  },
-  {
-    "operation": "insert",
-    "name": "ExpiryRow24Days",
-    "values": {
-      "type": "crt.Label",
-      "caption": "$ExpiryRow24Days",
-      "labelType": "body",
-      "labelThickness": "default",
-      "labelEllipsis": false,
-      "labelColor": "auto",
-      "labelBackgroundColor": "transparent",
-      "labelTextAlign": "start",
-      "headingLevel": "label",
-      "layoutConfig": {
-        "column": 12,
-        "colSpan": 1,
-        "row": 1,
-        "rowSpan": 1
-      },
-      "classes": [
-        "mcit-pe-cell",
-        "mcit-pe-days"
-      ]
-    },
-    "parentName": "ExpiryRecord24",
-    "propertyName": "items",
-    "index": 11
   },
   {
     "operation": "insert",

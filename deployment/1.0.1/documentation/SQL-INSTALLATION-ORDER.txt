@@ -1,0 +1,9 @@
+SQL Server scripts
+
+UsrMCITResizeRecoveryStorage: original UID e938c4b6-fb07-4f1a-ba8d-be3a7baf4fe3, original installed 12,643-character body, type 1 after package. Creates/validates two existing recovery storage tables only. No workflow activation.
+UsrMCITLifecycleApprovalOutboxIndex: original UID/body/type preserved.
+UsrMCITDeploymentProtections: new packaging script reproduces existing filtered unique indexes UX_MCIT_Expiry_Restoration, UX_MCITTerminationConfirmation_Activity and UX_MCITTerminationConfirmation_Request; type 1 after entity/package creation. It does not modify business rows and refuses missing tables or unusable existing protection definitions.
+NewResourceCatalogPage: original UID/body, changed release installation phase from 1 to 2 after schema data because section registrations must exist.
+UsrMCITVMGrantOutboxTriggers: original type 2 and body. Its SESSION_CONTEXT cutover guard returns without activation during ordinary installation. Do not supply the approval token.
+
+SQL scripts were inspected offline, not executed against Realese or a destination. Native destination installation and index/filter verification remain required. No external SQL parser was installed or downloaded.

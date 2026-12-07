@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "a93136b0-5d65-4135-92f1-507b5826ce54",
     "Name": "SysModuleInWorkplace_UsrProvisioning",
-    "ModifiedOnUtc": "\/Date(1794769455000)\/",
+    "ModifiedOnUtc": "/Date(1796643358311)/",
     "InstallType": 0,
     "Schema": {
       "UId": "a8b20179-02be-4a13-8908-9fc51cb9f66d",

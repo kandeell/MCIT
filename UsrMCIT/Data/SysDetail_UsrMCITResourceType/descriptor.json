@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "fb9e276d-dbd4-4a9d-9bf8-6087a7310e0e",
     "Name": "SysDetail_UsrMCITResourceType",
-    "ModifiedOnUtc": "\/Date(1792970098000)\/",
+    "ModifiedOnUtc": "/Date(1792970098000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "363c2008-c733-407d-9b01-9e6a7cd9a77a",

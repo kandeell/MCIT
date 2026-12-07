@@ -1,10 +1,10 @@
-﻿{
+{
   "SqlScript": {
     "UId": "96782510-4b0b-8167-18b1-25028bc026f1",
     "Name": "NewResourceCatalogPage",
     "DBEngineType": 0,
-    "InstallType": 1,
-    "ModifiedOnUtc": "\/Date(1793540474000)\/",
+    "InstallType": 2,
+    "ModifiedOnUtc": "/Date(1796643358372)/",
     "BackwardCompatibilityConfirmed": false,
     "DependsOn": []
   }

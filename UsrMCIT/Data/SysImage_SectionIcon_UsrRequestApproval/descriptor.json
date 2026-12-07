@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "dea233c6-3444-4417-abc5-aab9c2ff14c3",
     "Name": "SysImage_SectionIcon_UsrRequestApproval",
-    "ModifiedOnUtc": "\/Date(1795357129000)\/",
+    "ModifiedOnUtc": "/Date(1795357129000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "93986bfe-2dbd-46bc-9bf9-d03dfefbf3b8",

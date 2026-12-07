@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "83ef9813-1be1-4280-a0eb-2224617b7ee9",
     "Name": "SysImage_SectionIcon_UsrAdministrationHome",
-    "ModifiedOnUtc": "\/Date(1792930221000)\/",
+    "ModifiedOnUtc": "/Date(1792930221000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "93986bfe-2dbd-46bc-9bf9-d03dfefbf3b8",

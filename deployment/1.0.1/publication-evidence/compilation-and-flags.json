@@ -1,0 +1,38 @@
+{
+  "checkedUtc": "2026-12-07T12:55:31.171Z",
+  "latestPersistedCompilation": {
+    "success": true,
+    "compilation-succeeded": true,
+    "build-result": 0,
+    "diagnostics": []
+  },
+  "history": [
+    {
+      "Id": "e49ceb7d-b283-47af-a822-e4d78e5e28d4",
+      "CreatedOn": "2026-12-07T12:25:39.7",
+      "ProjectName": "Terrasoft.Configuration.ODataEntities.csproj",
+      "Result": true,
+      "DurationInSeconds": 4,
+      "DiagnosticCharacters": 2
+    },
+    {
+      "Id": "897f61d4-8f75-4f09-82d0-645327a2e60f",
+      "CreatedOn": "2026-12-07T12:25:26.44",
+      "ProjectName": "UsrMCIT.csproj",
+      "Result": true,
+      "DurationInSeconds": 3,
+      "DiagnosticCharacters": 2
+    }
+  ],
+  "protectedFlags": [
+    {
+      "Code": "UsrMCITLifecycleApprovalDispatchEnabled",
+      "BooleanValue": false
+    },
+    {
+      "Code": "UsrMCITVMGrantSyncEnabled",
+      "BooleanValue": false
+    }
+  ],
+  "operations": "Read-only inspections; no compilation or live modification initiated"
+}

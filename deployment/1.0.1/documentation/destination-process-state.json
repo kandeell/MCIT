@@ -1,0 +1,25 @@
+{
+  "status": "Destination plan only; not applied",
+  "sourceDisabledProcesses": [
+    {
+      "Name": "UsrMCITCreateFunctionalRole",
+      "UId": "3553f8ed-90a5-4b04-8529-be12a64edbbb"
+    },
+    {
+      "Name": "UsrMCITDailyRestoredPointsExpiryReset",
+      "UId": "c0b3ab29-f6ae-42f1-81c2-04020e67dc59"
+    },
+    {
+      "Name": "UsrMCITUpdateFunctionalRole",
+      "UId": "01d0a074-5c4e-4d99-9dea-524991df9985"
+    }
+  ],
+  "protectedDefaults": {
+    "UsrMCITLifecycleApprovalDispatchEnabled": false,
+    "UsrMCITVMGrantSyncEnabled": false,
+    "UsrMCITBatchAEnabled": false
+  },
+  "permissionExtensionsDefault": "Inactive binding definitions; source has three active registrations; review required",
+  "recoveryParameters": "Preserve existing false defaults; do not authorize or execute recovery/test branches",
+  "instructions": "Pause destination scheduling through supported administration before import, resolve by schema UID/name, preserve disabled processes and reconcile native timers before customer data or access. Do not bind source SysSchema database row IDs."
+}

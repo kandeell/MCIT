@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "d85e3aeb-d185-42f0-b115-dc0fde421899",
     "Name": "SysDetail_UsrFinanceConfig",
-    "ModifiedOnUtc": "\/Date(1792433749000)\/",
+    "ModifiedOnUtc": "/Date(1792433749000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "363c2008-c733-407d-9b01-9e6a7cd9a77a",

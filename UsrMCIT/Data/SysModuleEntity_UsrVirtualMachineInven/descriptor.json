@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "1d5561b5-d471-4b54-a40a-479c892ce0d3",
     "Name": "SysModuleEntity_UsrVirtualMachineInven",
-    "ModifiedOnUtc": "\/Date(1794906006000)\/",
+    "ModifiedOnUtc": "/Date(1796643358271)/",
     "InstallType": 0,
     "Schema": {
       "UId": "9c762665-90ad-497b-ac4b-45bb729630a1",

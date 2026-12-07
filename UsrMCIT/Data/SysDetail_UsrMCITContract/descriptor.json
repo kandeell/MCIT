@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "20e7899c-1a8a-43ec-8edd-a1b11159dd34",
     "Name": "SysDetail_UsrMCITContract",
-    "ModifiedOnUtc": "\/Date(1792347638000)\/",
+    "ModifiedOnUtc": "/Date(1792347638000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "363c2008-c733-407d-9b01-9e6a7cd9a77a",

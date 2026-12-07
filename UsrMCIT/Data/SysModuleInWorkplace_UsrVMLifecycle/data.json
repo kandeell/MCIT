@@ -13,12 +13,12 @@
         {
           "SchemaColumnUId": "0e3d3857-2203-40e4-b1ec-8e972007650e",
           "Value": "c9969eef-85a8-4d8c-87ab-5cb6dc4534a0",
-          "DisplayValue": "My applications"
+          "DisplayValue": "c9969eef-85a8-4d8c-87ab-5cb6dc4534a0"
         },
         {
           "SchemaColumnUId": "991cf5ef-ffb8-49a5-add3-074a595f6c43",
           "Value": "63abc0a5-f39c-4ac3-bff9-7ec23eaa3558",
-          "DisplayValue": "VM Lifecycle"
+          "DisplayValue": "63abc0a5-f39c-4ac3-bff9-7ec23eaa3558"
         }
       ]
     }

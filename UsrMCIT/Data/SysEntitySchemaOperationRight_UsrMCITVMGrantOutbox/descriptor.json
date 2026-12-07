@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "1a6cb53e-3a1e-45e1-8c3e-d63f0b8c2e7a",
     "Name": "SysEntitySchemaOperationRight_UsrMCITVMGrantOutbox",
-    "ModifiedOnUtc": "\/Date(1796118339000)\/",
+    "ModifiedOnUtc": "/Date(1796118339000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "f028c2c5-facc-4109-8cfa-75b2b6620527",

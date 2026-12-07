@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "263e6f1b-9194-4082-bda3-c75e97c17c12",
     "Name": "SysModuleEntity_UsrVMInventory",
-    "ModifiedOnUtc": "\/Date(1792485844000)\/",
+    "ModifiedOnUtc": "/Date(1796643358275)/",
     "InstallType": 0,
     "Schema": {
       "UId": "9c762665-90ad-497b-ac4b-45bb729630a1",

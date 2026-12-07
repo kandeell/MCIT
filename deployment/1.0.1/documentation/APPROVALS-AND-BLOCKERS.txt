@@ -1,0 +1,8 @@
+Required before destination business use:
+1. Approve concrete financial/technical role mapping and minimum role/object/operation/Activity/scope permissions in security-review.
+2. Approve and validate native ledger/request/VM security corrections and deferred cutover state.
+3. Specify authorized destination and maintenance window for installation/compilation/activation.
+4. Approve hostname/DNS/certificate/IIS/firewall/AD/VPN/session changes; none applied.
+5. Supply genuine destination business configuration and users/scopes.
+6. Complete destination and second-device acceptance.
+No Git push, live Realese changes or general SRS work is requested by these artifacts.

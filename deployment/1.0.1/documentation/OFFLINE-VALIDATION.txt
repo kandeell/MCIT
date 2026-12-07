@@ -1,0 +1,10 @@
+Validation scope
+
+321 original schema metadata files preserved byte-for-byte.
+117 JavaScript units parsed without executing them; 10 mobile JSON page definitions parsed as JSON.
+All 31 backend source schemas plus both additional C# files pass reference-based offline compilation after explicit native helper/enum qualification in three release-only files.
+Binding keys/columns/localizations, duplicate identities, prohibited historical/user/secret seed data, required reference IDs, protected flags, package UIDs/type/project paths, SQL UID/body preservation and dependency acyclicity checked by validate-release.cjs.
+All 58 prior live/repository differences captured from live.
+Native grouped archive and both constituent packages were extracted using clio. All 11,337 packaged files match the prepared source byte-for-byte. SHA256SUMS.txt and RELEASE-MANIFEST.json cover the portable bundle contents.
+
+Not proved: clean-destination build, native SQL execution, assembly activation, runtime workflows, role/scope isolation or second-device access. Security review gates remain explicit.

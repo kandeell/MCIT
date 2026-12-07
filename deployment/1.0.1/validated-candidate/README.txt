@@ -1,0 +1,1 @@
+These original manifests and app descriptor are preserved from the validated candidate. Their relative paths apply to the extracted ORIGINAL MCIT-Deployment-1.0.1.zip, not to this reorganized Git directory. Archives and original checksums are unchanged.

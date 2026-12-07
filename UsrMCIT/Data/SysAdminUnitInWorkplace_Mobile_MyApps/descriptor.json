@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "a6e12c81-38f9-4e93-b93f-81c57d08af8c",
     "Name": "SysAdminUnitInWorkplace_Mobile_MyApps",
-    "ModifiedOnUtc": "\/Date(1791930629000)\/",
+    "ModifiedOnUtc": "/Date(1791930629000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "c24608d4-6299-45ab-8b08-84cbdff67d9a",

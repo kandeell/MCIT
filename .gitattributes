@@ -1,0 +1,7 @@
+# Keep validated installation archives byte-identical.
+*.zip -text
+*.gz -text
+*.png -text
+*.jpg -text
+*.gif -text
+*.ico -text

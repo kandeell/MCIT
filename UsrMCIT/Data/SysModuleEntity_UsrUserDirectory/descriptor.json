@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "cffae6b2-f892-4741-a6a4-25ea198b2178",
     "Name": "SysModuleEntity_UsrUserDirectory",
-    "ModifiedOnUtc": "\/Date(1792741324000)\/",
+    "ModifiedOnUtc": "/Date(1796643358269)/",
     "InstallType": 0,
     "Schema": {
       "UId": "9c762665-90ad-497b-ac4b-45bb729630a1",

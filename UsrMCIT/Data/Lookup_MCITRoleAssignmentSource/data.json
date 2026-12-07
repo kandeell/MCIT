@@ -1,4 +1,4 @@
-﻿{
+{
   "PackageData": [
     {
       "Row": [
@@ -18,14 +18,6 @@
         {
           "SchemaColumnUId": "91f76f42-e24d-4ebd-95b3-5b5517e917c3",
           "Value": "null"
-        },
-        {
-          "SchemaColumnUId": "9928edec-4272-425a-93bb-48743fee4b04",
-          "Value": "\/Date(1792848452962+0300)\/"
-        },
-        {
-          "SchemaColumnUId": "e80190a5-03b2-4095-90f7-a193a960adee",
-          "Value": "\/Date(1792848452962+0300)\/"
         }
       ]
     }

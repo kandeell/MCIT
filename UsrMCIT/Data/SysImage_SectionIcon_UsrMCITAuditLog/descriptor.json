@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "dc573d18-f2aa-454b-a369-75baaaecf80a",
     "Name": "SysImage_SectionIcon_UsrMCITAuditLog",
-    "ModifiedOnUtc": "\/Date(1793762960000)\/",
+    "ModifiedOnUtc": "/Date(1793762960000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "93986bfe-2dbd-46bc-9bf9-d03dfefbf3b8",

@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "647652a6-1cc0-4192-8a01-3c3806f1f153",
     "Name": "SysImage_SectionIcon_UsrVMLifecycle",
-    "ModifiedOnUtc": "\/Date(1793783172000)\/",
+    "ModifiedOnUtc": "/Date(1793783172000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "93986bfe-2dbd-46bc-9bf9-d03dfefbf3b8",

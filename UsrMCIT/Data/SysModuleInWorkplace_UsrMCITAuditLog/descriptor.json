@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "52559687-4518-4496-a076-b95c4a9cde18",
     "Name": "SysModuleInWorkplace_UsrMCITAuditLog",
-    "ModifiedOnUtc": "\/Date(1793762960000)\/",
+    "ModifiedOnUtc": "/Date(1796643358302)/",
     "InstallType": 0,
     "Schema": {
       "UId": "a8b20179-02be-4a13-8908-9fc51cb9f66d",

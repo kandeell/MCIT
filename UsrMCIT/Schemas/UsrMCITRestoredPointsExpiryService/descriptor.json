@@ -2,9 +2,8 @@
   "Descriptor": {
     "UId": "7507cd68-7572-425c-a3ed-21ed736e2b24",
     "Name": "UsrMCITRestoredPointsExpiryService",
-    "ModifiedOnUtc": "\/Date(1796077609000)\/",
+    "ModifiedOnUtc": "\/Date(1796599622000)\/",
     "ManagerName": "SourceCodeSchemaManager",
-    "Caption": "MCIT Restored Points Expiry Service",
-    "DependsOn": []
+    "Caption": "MCIT Restored Points Expiry Service"
   }
 }

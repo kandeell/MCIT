@@ -1,42 +1,5 @@
-﻿{
+{
   "PackageData": [
-    {
-      "Row": [
-        {
-          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
-          "Value": "9f1b08cf-ef41-4ebd-9802-23a91ed7d77c"
-        },
-        {
-          "SchemaColumnUId": "134c280f-f7a7-4ac5-beeb-4ab1ed9e4ff5",
-          "Value": "c14afe17-d8a4-4d55-b7e0-6432bdae46ab"
-        },
-        {
-          "SchemaColumnUId": "21a61238-45dc-4089-9882-cc1be097cbf8",
-          "Value": true
-        },
-        {
-          "SchemaColumnUId": "2cda2c20-d48a-44d0-b266-5542730b1ad9",
-          "Value": true
-        },
-        {
-          "SchemaColumnUId": "379b41a2-dfb5-4069-a267-88ec0653e391",
-          "Value": true
-        },
-        {
-          "SchemaColumnUId": "a3dc68d6-f74e-4a57-8411-77a88dfe0bbb",
-          "Value": true
-        },
-        {
-          "SchemaColumnUId": "a72532ba-4755-4b2f-8079-c382ae6d0e9a",
-          "Value": 0
-        },
-        {
-          "SchemaColumnUId": "d27e9964-a7a6-46dd-9f9a-7cb470c33b98",
-          "Value": "7f3b869f-34f3-4f20-ab4d-7480a5fdf647",
-          "DisplayValue": "Supervisor"
-        }
-      ]
-    },
     {
       "Row": [
         {

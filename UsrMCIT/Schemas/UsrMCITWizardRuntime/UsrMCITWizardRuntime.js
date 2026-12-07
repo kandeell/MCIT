@@ -88,7 +88,7 @@ define("UsrMCITWizardRuntime", ["@creatio-devkit/common"], function(sdk) {
             const points = row.UsrInitialPoints == null ? null : Number(row.UsrInitialPoints);
             context.WZ_InitialPoints = points == null || !Number.isFinite(points)
                 ? "—" : points.toLocaleString("en-US") + " pts";
-            context.WZ_InitialPointsNote = "Initial contract points: " + context.WZ_InitialPoints;
+            context.WZ_InitialPointsNote = "Initial contract points: " + (await context.WZ_InitialPoints);
             context.WZ_ContractInitialPointsValue = Number.isFinite(points) ? points : null;
         } catch (error) {
             if (!(await stillSelected())) { return; }

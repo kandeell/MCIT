@@ -5,6 +5,8 @@
 			<Item Name="Caption" Value="Virtual Machines list page" />
 			<Item Name="LocalizableStrings.Label_80khigr_caption.Value" Value="Showing VMs within your authorised scope · " />
 			<Item Name="LocalizableStrings.Label_l7lywgt_caption.Value" Value="Virtual Machines" />
+			<Item Name="LocalizableStrings.MCITOriginalRequestId.Value" Value="Request record ID" />
+			<Item Name="LocalizableStrings.MCITRequestedVMName.Value" Value="Requested VM name" />
 		</Items>
 	</Group>
 </Resources>

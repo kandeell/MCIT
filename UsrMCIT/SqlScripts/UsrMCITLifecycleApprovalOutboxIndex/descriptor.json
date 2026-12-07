@@ -1,10 +1,10 @@
-﻿{
+{
   "SqlScript": {
     "UId": "a0b788e6-f91d-4246-b1ce-b3eb097ab878",
     "Name": "UsrMCITLifecycleApprovalOutboxIndex",
     "DBEngineType": 0,
     "InstallType": 1,
-    "ModifiedOnUtc": "\/Date(1796222156000)\/",
+    "ModifiedOnUtc": "/Date(1796222156848)/",
     "BackwardCompatibilityConfirmed": false,
     "DependsOn": []
   }

@@ -1,0 +1,11 @@
+{
+  "SqlScript": {
+    "UId": "e783e3be-fdf0-4009-818e-df8006fef257",
+    "Name": "UsrMCITDeploymentProtections",
+    "DBEngineType": 0,
+    "InstallType": 1,
+    "ModifiedOnUtc": "/Date(1796643673111)/",
+    "BackwardCompatibilityConfirmed": false,
+    "DependsOn": []
+  }
+}

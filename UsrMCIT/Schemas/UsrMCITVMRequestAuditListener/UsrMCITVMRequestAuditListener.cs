@@ -29,6 +29,19 @@ namespace Terrasoft.Configuration
         private static readonly Guid SubmittedStatus =
             new Guid("413c2c0c-63c6-49c1-8589-4923ced10b56");
 
+        public override void OnInserting(object sender, EntityBeforeEventArgs e)
+        {
+            base.OnInserting(sender, e);
+            var request = (Entity)sender;
+            if (String.IsNullOrWhiteSpace(request.GetTypedColumnValue<string>("UsrNumber")))
+            {
+                // Stable from the record identity; no counter race or changes to existing requests.
+                if (request.PrimaryColumnValue == Guid.Empty)
+                    request.PrimaryColumnValue = Guid.NewGuid();
+                request.SetColumnValue("UsrNumber", "REQ-" +
+                    request.PrimaryColumnValue.ToString("N").ToUpperInvariant());
+            }
+        }
         public override void OnUpdating(object sender, EntityBeforeEventArgs e)
         {
             base.OnUpdating(sender, e);
@@ -60,6 +73,38 @@ else
 
 request.SetColumnValue("UsrResizeAdditionalPointsPreview", validated.Item3);
 request.SetColumnValue("UsrResizeReductionPointsPreview", validated.Item4);
+
+                // Record the first successful New VM submission timestamp.
+                // Keep the dedicated lifecycle submission route unchanged.
+                if (!lifecycleDraft && targetVmId == Guid.Empty)
+                {
+                    DateTime? existingSubmittedOn = null;
+
+                    const string sql = @"
+SELECT UsrSubmittedOn
+FROM dbo.UsrVMRequest
+WHERE Id = @RequestId";
+
+                    using (var db = request.UserConnection.EnsureDBConnection())
+                    using (var reader = new CustomQuery(request.UserConnection, sql)
+                        .WithParameter("RequestId", request.PrimaryColumnValue)
+                        .ExecuteReader(db))
+                    {
+                        if (!reader.Read())
+                        {
+                            throw new InvalidOperationException(
+                                "The VM request could not be verified.");
+                        }
+
+                        if (!reader.IsDBNull(0))
+                        {
+                            existingSubmittedOn = reader.GetDateTime(0);
+                        }
+                    }
+
+                    request.SetColumnValue("UsrSubmittedOn",
+                        existingSubmittedOn ?? DateTime.UtcNow);
+                }
             }
         }
 

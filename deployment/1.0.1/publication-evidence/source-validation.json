@@ -1,0 +1,23 @@
+{
+  "checkedUtc": "2026-12-07T13:02:37.8767903Z",
+  "status": "PASSED_WITH_DESTINATION_SECURITY_GATES",
+  "schemaCount": 321,
+  "schemaCounts": {
+    "AddonSchemaManager": 34,
+    "SourceCodeSchemaManager": 31,
+    "EntitySchemaManager": 84,
+    "ProcessSchemaManager": 43,
+    "DcmSchemaManager": 2,
+    "ClientUnitSchemaManager": 127
+  },
+  "distinctPackages": 2,
+  "currentSourceResourceFilesVerified": 8324,
+  "deploymentPackagingFilesVerified": 3013,
+  "bindings": 226,
+  "boundRows": 468,
+  "sqlScripts": 5,
+  "liveCaptureFilesVerified": 11318,
+  "liveFilesChangedDuringPublication": [],
+  "errors": [],
+  "limits": "Offline publication validation only. Immutable candidate has interim project; current canonical project follows successful user Compile All. No new compilation or destination acceptance."
+}

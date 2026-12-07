@@ -1,0 +1,9 @@
+{
+  "checkedUtc": "2026-12-07T13:03:21.7720087Z",
+  "textPayloadsScanned": 34149,
+  "zipMembersRead": 11421,
+  "recognizedNativeGzipOccurrences": 12,
+  "nativePayloadInspection": "Native clio extracted source scanned; all gzip hashes matched original validated packages",
+  "findings": [],
+  "limitations": "Static known-pattern and file-type scan, not a mathematical proof of absence of secrets; customer/history seed checks are separate."
+}

@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "ac87a4a5-734f-4b64-ab8f-a7add323fc31",
     "Name": "SysModuleEntity_UsrDashboard",
-    "ModifiedOnUtc": "\/Date(1794131459000)\/",
+    "ModifiedOnUtc": "/Date(1796643358219)/",
     "InstallType": 0,
     "Schema": {
       "UId": "9c762665-90ad-497b-ac4b-45bb729630a1",
@@ -29,6 +29,13 @@
         "IsKey": true,
         "ColumnName": "Id",
         "DataTypeValueUId": "23018567-a13c-4320-8687-fd6f9e3699bd"
+      },
+      {
+        "ColumnUId": "3fabd836-6a53-4d8d-9069-6df88d9dae1e",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "ProcessListeners",
+        "DataTypeValueUId": "6b6b74e2-820d-490e-a017-2b73d4ccf2b0"
       }
     ]
   }

@@ -2,9 +2,8 @@
   "Descriptor": {
     "UId": "7f33256f-8b83-4db0-89cb-c09f041471a2",
     "Name": "UsrMCITVMTerminationListener",
-    "ModifiedOnUtc": "\/Date(1796247966000)\/",
+    "ModifiedOnUtc": "\/Date(1796599629000)\/",
     "ManagerName": "SourceCodeSchemaManager",
-    "Caption": "UsrMCITVMTerminationListener",
-    "DependsOn": []
+    "Caption": "UsrMCITVMTerminationListener"
   }
 }

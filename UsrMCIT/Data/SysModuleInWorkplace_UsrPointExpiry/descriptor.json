@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "425c23f1-80f4-44af-ac32-3c16eeede960",
     "Name": "SysModuleInWorkplace_UsrPointExpiry",
-    "ModifiedOnUtc": "\/Date(1796078195000)\/",
+    "ModifiedOnUtc": "/Date(1796643358309)/",
     "InstallType": 0,
     "Schema": {
       "UId": "a8b20179-02be-4a13-8908-9fc51cb9f66d",

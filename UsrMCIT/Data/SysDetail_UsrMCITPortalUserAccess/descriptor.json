@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "7979e231-29f3-4975-a24a-31f7d0027fe2",
     "Name": "SysDetail_UsrMCITPortalUserAccess",
-    "ModifiedOnUtc": "\/Date(1792741324000)\/",
+    "ModifiedOnUtc": "/Date(1792741324000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "363c2008-c733-407d-9b01-9e6a7cd9a77a",

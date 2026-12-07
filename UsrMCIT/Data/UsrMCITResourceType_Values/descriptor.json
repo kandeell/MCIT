@@ -1,35 +1,14 @@
-﻿{
+{
   "Descriptor": {
     "UId": "237cdaf9-cd4a-47d1-97f2-72bf9436925e",
     "Name": "UsrMCITResourceType_Values",
-    "ModifiedOnUtc": "\/Date(1792439821000)\/",
+    "ModifiedOnUtc": "/Date(1796642542446)/",
     "InstallType": 0,
     "Schema": {
       "UId": "237cdaf9-cd4a-47d1-97f2-72bf9436925e",
       "Name": "UsrMCITResourceType"
     },
     "Columns": [
-      {
-        "ColumnUId": "736c30a7-c0ec-4fa9-b034-2552b319b633",
-        "IsForceUpdate": false,
-        "IsKey": false,
-        "ColumnName": "Name",
-        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
-      },
-      {
-        "ColumnUId": "8404c0d4-f1cb-3e94-f25c-5594749deb9a",
-        "IsForceUpdate": false,
-        "IsKey": false,
-        "ColumnName": "UsrCode",
-        "DataTypeValueUId": "325a73b8-0f47-44a0-8412-7606f78003ac"
-      },
-      {
-        "ColumnUId": "9928edec-4272-425a-93bb-48743fee4b04",
-        "IsForceUpdate": false,
-        "IsKey": false,
-        "ColumnName": "ModifiedOn",
-        "DataTypeValueUId": "d21e9ef4-c064-4012-b286-fa1a8171da44"
-      },
       {
         "ColumnUId": "9e53fd7c-dde4-4502-a64c-b9e34148108b",
         "IsForceUpdate": false,
@@ -45,6 +24,13 @@
         "DataTypeValueUId": "23018567-a13c-4320-8687-fd6f9e3699bd"
       },
       {
+        "ColumnUId": "736c30a7-c0ec-4fa9-b034-2552b319b633",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "Name",
+        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
+      },
+      {
         "ColumnUId": "b306c0c1-6b15-8327-5492-7e20556f65b1",
         "IsForceUpdate": false,
         "IsKey": false,
@@ -52,11 +38,74 @@
         "DataTypeValueUId": "90b65bf8-0ffc-4141-8779-2420877af907"
       },
       {
-        "ColumnUId": "e80190a5-03b2-4095-90f7-a193a960adee",
+        "ColumnUId": "614c6d7f-720a-89d8-9e5e-d3fd8e1fc02d",
         "IsForceUpdate": false,
         "IsKey": false,
-        "ColumnName": "CreatedOn",
-        "DataTypeValueUId": "d21e9ef4-c064-4012-b286-fa1a8171da44"
+        "ColumnName": "UsrAllContracts",
+        "DataTypeValueUId": "90b65bf8-0ffc-4141-8779-2420877af907"
+      },
+      {
+        "ColumnUId": "fefd7c44-7a73-cc5b-611e-5ec66fce8524",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrArabicName",
+        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
+      },
+      {
+        "ColumnUId": "15adf70b-4168-00c0-0948-fbb03aea9f74",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrCategory",
+        "DataTypeValueUId": "b295071f-7ea9-4e62-8d1a-919bf3732ff2"
+      },
+      {
+        "ColumnUId": "8404c0d4-f1cb-3e94-f25c-5594749deb9a",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrCode",
+        "DataTypeValueUId": "325a73b8-0f47-44a0-8412-7606f78003ac"
+      },
+      {
+        "ColumnUId": "98c0e1d7-6160-00bc-72f1-d87d303108cd",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrEndDate",
+        "DataTypeValueUId": "603d4960-a1a2-45e9-b232-206a54421b01"
+      },
+      {
+        "ColumnUId": "5b5a5c6f-f262-81bb-dc72-1a7232fe8d20",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrIncrement",
+        "DataTypeValueUId": "3509b9dd-2c90-4540-b82e-8f6ae85d8248"
+      },
+      {
+        "ColumnUId": "33ebb4cf-81e4-5d5a-7a77-514e03c9fa93",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrMaxValue",
+        "DataTypeValueUId": "3509b9dd-2c90-4540-b82e-8f6ae85d8248"
+      },
+      {
+        "ColumnUId": "454bb3de-92e0-219f-91fa-67f5d2170598",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrMinValue",
+        "DataTypeValueUId": "3509b9dd-2c90-4540-b82e-8f6ae85d8248"
+      },
+      {
+        "ColumnUId": "44410b9f-0db1-3893-a3b1-f28f60ca992a",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrStartDate",
+        "DataTypeValueUId": "603d4960-a1a2-45e9-b232-206a54421b01"
+      },
+      {
+        "ColumnUId": "06480841-3d75-dbc5-b056-a452c804b9ac",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrUnit",
+        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
       }
     ]
   }

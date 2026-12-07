@@ -2,9 +2,8 @@
   "Descriptor": {
     "UId": "43b047c4-8383-4656-b077-884f907fecb9",
     "Name": "UsrMCITWizardRuntime",
-    "ModifiedOnUtc": "\/Date(1795996102000)\/",
+    "ModifiedOnUtc": "\/Date(1796597925000)\/",
     "ManagerName": "ClientUnitSchemaManager",
-    "Caption": "UsrMCITWizardRuntime",
-    "DependsOn": []
+    "Caption": "UsrMCITWizardRuntime"
   }
 }

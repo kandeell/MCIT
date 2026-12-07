@@ -32,7 +32,14 @@ namespace Terrasoft.Configuration {
         public UsrMCITApprovedDowngradeRestorationService(UserConnection uc) {
             _uc=uc ?? throw new ArgumentNullException("uc");
         }
+        // Legacy callers may reconcile a completed operation, but cannot post
+        // new restoration without authenticated Activity evidence.
         public bool Apply(Guid requestId, Guid vmId, Guid itemId, Guid initiator) {
+            return Apply(requestId, vmId, itemId, initiator, Guid.Empty);
+        }
+
+        public bool Apply(Guid requestId, Guid vmId, Guid itemId, Guid initiator,
+            Guid confirmationActivityId) {
             if(requestId==Guid.Empty || vmId==Guid.Empty || itemId==Guid.Empty ||
                initiator==Guid.Empty || _uc.CurrentUser==null ||
                _uc.CurrentUser.ContactId!=initiator)
@@ -54,6 +61,8 @@ SELECT @Result")
                         .WithParameter("Resource","MCIT-Downgrade-"+vmId)
                         .ExecuteScalar<int>(db);
                     if(lockId<0) throw new InvalidOperationException("VM downgrade is already executing.");
+                    Guid status;
+                    bool itemProvisioned;
                     using(var row=new CustomQuery(_uc,@"
 SELECT r.UsrContractId,r.UsrStatusId,r.UsrRequesterId,
  r.UsrResizeReductionPointsPreview,r.UsrResizeAdditionalPointsPreview,
@@ -118,31 +127,18 @@ WHERE r.Id=@RequestId AND r.UsrLifecycleAction=N'downgrade'
                         newPoints=row.GetDecimal(9);newCpu=row.GetInt32(10);
                         newRam=row.GetDecimal(11);newStorage=row.GetDecimal(12);
                         release=row.GetDecimal(3);
-                        var status=row.GetGuid(1);
-                        if(status==Completed) {
-                            var previous=new CustomQuery(_uc,@"
-SELECT COALESCE(SUM(UsrQuantity),0) FROM dbo.UsrPointTransaction
-WHERE UsrName=@Name AND UsrRequestId=@RequestId
- AND UsrVirtualMachineId=@VmId AND UsrContractId=@ContractId
- AND UsrTransactionTypeId=@Restoration")
-                                .WithParameter("Name",operation).WithParameter("RequestId",requestId)
-                                .WithParameter("VmId",vmId).WithParameter("ContractId",contractId)
-                                .WithParameter("Restoration",Restoration).ExecuteScalar<decimal>(db);
-                            if(previous==release && row.GetGuid(13)==Provisioned &&
-                               oldPoints==newPoints && oldCpu==newCpu &&
-                               oldRam==newRam && oldStorage==newStorage) {
-                                db.CommitTransaction();return true;
-                            }
-                            throw new InvalidOperationException("Completed downgrade does not match its restoration.");
+                        status=row.GetGuid(1);
+                        itemProvisioned=!row.IsDBNull(13) && row.GetGuid(13)==Provisioned;
+                        if(status!=Completed) {
+                            if(release<=0 || oldPoints-newPoints!=release ||
+                               row.GetDecimal(4)!=0 || newCpu>oldCpu ||
+                               newRam>oldRam || newStorage>oldStorage ||
+                               (newCpu==oldCpu && newRam==oldRam && newStorage==oldStorage) ||
+                               status!=Pending)
+                                throw new InvalidOperationException("Downgrade resource or point snapshot changed.");
+                            if(itemProvisioned)
+                                throw new InvalidOperationException("Downgrade item was already provisioned.");
                         }
-                        if(release<=0 || oldPoints-newPoints!=release ||
-                           row.GetDecimal(4)!=0 || newCpu>oldCpu ||
-                           newRam>oldRam || newStorage>oldStorage ||
-                           (newCpu==oldCpu && newRam==oldRam && newStorage==oldStorage) ||
-                           status!=Pending)
-                            throw new InvalidOperationException("Downgrade resource or point snapshot changed.");
-                        if(!row.IsDBNull(13) && row.GetGuid(13)==Provisioned)
-                            throw new InvalidOperationException("Downgrade item was already provisioned.");
                     }
                     if(!UsrMCITDataScopeRuntime.ReadAuthorizedContractIds(_uc).Contains(contractId) ||
                        !UsrMCITDataScopeRuntime.ReadAuthorizedOperationalRecordIds(_uc,"UsrVirtualMachine").Contains(vmId) ||
@@ -179,6 +175,89 @@ SELECT COUNT(*) FROM latest WHERE rn=1 AND UsrIsCompleted=1
                         .WithParameter("Technical",Technical)
                         .WithParameter("Yes",Yes).ExecuteScalar<int>(db);
                     if(approvals!=2) throw new InvalidOperationException("Both downgrade approvals are required.");
+                    // A completed, reconciled operation is a no-op. Perform the
+                    // existing scope and approval checks before accepting it.
+                    if(status==Completed) {
+                        var previous=new CustomQuery(_uc,@"
+SELECT COALESCE(SUM(UsrQuantity),0) FROM dbo.UsrPointTransaction WITH(UPDLOCK,HOLDLOCK)
+WHERE UsrName=@Name AND UsrRequestId=@RequestId
+ AND UsrVirtualMachineId=@VmId AND UsrContractId=@ContractId
+ AND UsrTransactionTypeId=@Restoration")
+                            .WithParameter("Name",operation).WithParameter("RequestId",requestId)
+                            .WithParameter("VmId",vmId).WithParameter("ContractId",contractId)
+                            .WithParameter("Restoration",Restoration).ExecuteScalar<decimal>(db);
+                        if(release>0 && previous==release && itemProvisioned &&
+                           oldPoints==newPoints && oldCpu==newCpu &&
+                           oldRam==newRam && oldStorage==newStorage) {
+                            db.CommitTransaction();
+                            return true;
+                        }
+                        throw new InvalidOperationException("Completed downgrade does not match its restoration.");
+                    }
+
+                    // Require the exact native execution Activity before ANY new
+                    // point restoration, inventory or request state change.
+                    if(confirmationActivityId==Guid.Empty)
+                        throw new UnauthorizedAccessException("Verified lifecycle Activity is required.");
+
+                    var confirmed=new CustomQuery(_uc,@"
+SELECT COUNT(*)
+FROM dbo.Activity a WITH(UPDLOCK,HOLDLOCK)
+JOIN dbo.UsrVMRequest r WITH(UPDLOCK,HOLDLOCK)
+ ON r.Id=a.UsrMCITVMRequestId
+JOIN dbo.UsrVirtualMachine v WITH(UPDLOCK,HOLDLOCK)
+ ON v.Id=r.UsrTargetVirtualMachineId
+WHERE a.Id=@Activity
+ AND r.Id=@Request
+ AND r.UsrLifecycleAction=N'downgrade'
+ AND r.UsrStatusId=@Pending
+ AND r.UsrSubmittedOn IS NOT NULL
+ AND ISNULL(r.UsrIsArchived,0)=0
+ AND r.UsrContractId=@Contract
+ AND v.Id=@VM
+ AND v.UsrContractId=r.UsrContractId
+ AND v.UsrProjectId=r.UsrProjectId
+ AND v.UsrAccountId=r.UsrAccountId
+ AND v.UsrStatusId=@ActiveVm
+ AND a.StatusId=@ActivityCompleted
+ AND a.ResultId=@Successful
+ AND a.OwnerRoleId=@Role
+ AND a.UsrMCITConfirmationActorId IS NOT NULL
+ AND a.UsrMCITConfirmationActorId<>@Empty
+ AND a.UsrMCITConfirmationOn IS NOT NULL
+ AND (a.OwnerId IS NULL OR a.OwnerId=@Empty
+      OR a.OwnerId=a.UsrMCITConfirmationActorId)
+ AND EXISTS (
+     SELECT 1
+     FROM dbo.SysAdminUnit u
+     JOIN dbo.SysUserInRole m ON m.SysUserId=u.Id
+     JOIN dbo.SysAdminUnit opRole ON opRole.Id=m.SysRoleId
+     WHERE u.ContactId=a.UsrMCITConfirmationActorId
+       AND u.Active=1
+       AND u.SysAdminUnitTypeValue=4
+       AND m.SysRoleId=@Role
+       AND opRole.Active=1
+ )
+ AND NOT EXISTS (
+     SELECT 1 FROM dbo.Activity other WITH(UPDLOCK,HOLDLOCK)
+     WHERE other.UsrMCITVMRequestId=@Request
+       AND other.Id<>@Activity
+       AND other.UsrMCITConfirmationActorId IS NOT NULL
+       AND other.UsrMCITConfirmationActorId<>@Empty
+ )")
+                        .WithParameter("Activity",confirmationActivityId)
+                        .WithParameter("Request",requestId)
+                        .WithParameter("VM",vmId)
+                        .WithParameter("Contract",contractId)
+                        .WithParameter("Pending",Pending)
+                        .WithParameter("ActiveVm",ActiveVm)
+                        .WithParameter("Empty",Guid.Empty)
+                        .WithParameter("ActivityCompleted",new Guid("4BDBB88F-58E6-DF11-971B-001D60E938C6"))
+                        .WithParameter("Successful",new Guid("632AFDD2-F616-4EA6-87D2-8ED38EED8AFF"))
+                        .WithParameter("Role",new Guid("A2C5BBB3-76CC-45AD-9BB5-9D11668F4B18"))
+                        .ExecuteScalar<int>(db);
+                    if(confirmed!=1)
+                        throw new UnauthorizedAccessException("Lifecycle execution confirmation is missing, invalid or ambiguous.");
                     var prior=new CustomQuery(_uc,@"
 SELECT COUNT(*) FROM dbo.UsrPointTransaction WITH(UPDLOCK,HOLDLOCK)
 WHERE UsrName=@Name AND (UsrRequestId<>@RequestId OR

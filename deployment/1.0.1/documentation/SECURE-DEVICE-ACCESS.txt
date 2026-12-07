@@ -1,0 +1,23 @@
+Centralized browser access plan - NOT applied
+
+Observed host: HQ-SW-2638. Observed current Wi-Fi IPv4: 192.168.20.111 (DHCP address may change).
+Observed IIS: Default Web Site, HTTP *:80:, applications /Realese and /Realese/0, application pool Realese. No HTTPS binding was shown in inspected configuration.
+Firewall/CIM inspection was unavailable under current permissions; no firewall rules were changed. Database/Redis endpoint and complete authentication/session settings were not verified by the safe configuration inspection.
+
+Approved target design:
+1. Keep one central Creatio application server. Browser devices do not need their own Creatio, SQL Server or Redis installation.
+2. Select a stable server address and an approved private DNS name. Configure DNS through the responsible administrator; do not publish the application publicly.
+3. Issue/install a trusted HTTPS certificate covering that private hostname (including any intended aliases). Configure an approved IIS HTTPS/SNI binding on 443 and the correct certificate. Preserve /Realese and /Realese/0 paths and application pool. Plan HTTP redirect/closure only after verifying HTTPS.
+4. Permit TCP 443 only from approved VPN/internal-client ranges. Block client-subnet access to SQL Server and Redis ports, commonly 1433 and 6379; restrict backend access to the application server/authorized infrastructure only. Do not create a public NAT/port-forward.
+5. Configure approved AD authentication, VPN access, role memberships and licenses. Validate secure cookies, SameSite/SSO redirects, logout, session timeout, CSRF and correct external base URLs. Do not disable CSRF, authentication or TLS validation.
+6. Review native object/record/operation permissions and ledger immutability before non-administrator device access. Current security gaps are not solved by HTTPS alone.
+7. Test from a second approved device: DNS resolution, VPN route, certificate trust, login/logout, authorized sections and cross-scope denial. Verify SQL/Redis cannot be reached from that device. Record evidence; none was fabricated here.
+
+Exact browser path after the approved hostname/certificate/network changes:
+  https://<approved-private-hostname>/Realese/
+After login the application normally uses:
+  https://<approved-private-hostname>/Realese/0/Shell/
+The hostname is deliberately a placeholder until an administrator chooses it. Do not advertise the existing HTTP URL as production-ready access.
+All IIS, DNS, certificate, firewall, authentication and session changes require approval and have not been executed.
+
+Shared-host caution: Default Web Site also contains other Creatio applications. An approved HTTPS entry point must restrict access to Realese and must not inadvertently expose those unrelated applications. The hosting administrator should choose a supported isolated binding/routing arrangement and a controlled cutover; do not start a second independent Creatio application instance against the same database as a shortcut.

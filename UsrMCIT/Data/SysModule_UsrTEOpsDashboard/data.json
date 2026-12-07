@@ -1,4 +1,4 @@
-﻿{
+{
   "PackageData": [
     {
       "Row": [
@@ -13,7 +13,7 @@
         {
           "SchemaColumnUId": "3f098e0d-6cbd-4e8f-bc3e-00709f2d8d82",
           "Value": "7a51e595-6c5d-4889-93ea-420cb8484f9d",
-          "DisplayValue": "null"
+          "DisplayValue": "7a51e595-6c5d-4889-93ea-420cb8484f9d"
         },
         {
           "SchemaColumnUId": "48ed5be5-6dcd-44ba-6294-a29c8daef880",
@@ -26,7 +26,7 @@
         {
           "SchemaColumnUId": "d3afc924-2d21-4c0e-b2f3-9f8c180221f9",
           "Value": "b659d704-3955-e011-981f-00155d043204",
-          "DisplayValue": "Включать запись в несколько групп"
+          "DisplayValue": "b659d704-3955-e011-981f-00155d043204"
         },
         {
           "SchemaColumnUId": "d57c3c34-e293-4aed-bff6-91dc90408958",

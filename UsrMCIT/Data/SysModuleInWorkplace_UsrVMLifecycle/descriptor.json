@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "9635e796-2512-4cf7-8d15-8c4b25563545",
     "Name": "SysModuleInWorkplace_UsrVMLifecycle",
-    "ModifiedOnUtc": "\/Date(1793783172000)\/",
+    "ModifiedOnUtc": "/Date(1796643358318)/",
     "InstallType": 0,
     "Schema": {
       "UId": "a8b20179-02be-4a13-8908-9fc51cb9f66d",

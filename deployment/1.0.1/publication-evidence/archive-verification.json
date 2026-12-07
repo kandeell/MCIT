@@ -1,0 +1,30 @@
+{
+  "status": "ALL_ORIGINAL_ARCHIVES_BYTE_IDENTICAL",
+  "archives": [
+    {
+      "path": "MCIT-Deployment-1.0.1.zip",
+      "bytes": 13790608,
+      "sha256": "9fbd1b1f93a382997e3de6ae816e04062bb229d839d28995eea259700da2c866"
+    },
+    {
+      "path": "MCIT-1.0.1-Final-Deployment-Preparation.zip",
+      "bytes": 6248833,
+      "sha256": "4aa5cc16ec2daa794da31d796a11a64610fa7566cd30bf4e6de88fe4fd3fb07a"
+    },
+    {
+      "path": "artifacts/MCIT-1.0.1.zip",
+      "bytes": 2744996,
+      "sha256": "d56257ebfe66729edb4f47ed8ca01b4de365ae666a263fd8828133d7027386c8"
+    },
+    {
+      "path": "artifacts/UsrMCIT.gz",
+      "bytes": 2760794,
+      "sha256": "b5109301c87fc11abad661289be1218b9d6aecd41dfe01db85c9fae48a57f776"
+    },
+    {
+      "path": "artifacts/UsrMCITUsrMCITPortal.gz",
+      "bytes": 2674,
+      "sha256": "0d5974ec77f545a96e7c82c45d68d6f76cf0b9ed08f138e510e04c6577e44e37"
+    }
+  ]
+}

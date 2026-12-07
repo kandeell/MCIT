@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "2e1731a8-8171-44b2-804e-c4d89123c8e5",
     "Name": "SysSchemaAdminUnitRight_Dashboard_54262302cbb44c69b9d7889c0dc494b7",
-    "ModifiedOnUtc": "\/Date(1792345660000)\/",
+    "ModifiedOnUtc": "/Date(1792345660000)/",
     "InstallType": 3,
     "Schema": {
       "UId": "6cf74c22-48b9-4cde-b007-9b449d4c4582",

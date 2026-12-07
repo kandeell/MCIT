@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "e0d5a145-7b41-46ef-87ad-c2d35eb61aae",
     "Name": "SysImage_SectionIcon_UsrMCITResourceType",
-    "ModifiedOnUtc": "\/Date(1792970098000)\/",
+    "ModifiedOnUtc": "/Date(1792970098000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "93986bfe-2dbd-46bc-9bf9-d03dfefbf3b8",

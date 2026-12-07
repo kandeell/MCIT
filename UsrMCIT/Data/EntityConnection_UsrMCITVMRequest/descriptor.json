@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "df402022-6f2e-48c8-bb4c-c6c315c545d7",
     "Name": "EntityConnection_UsrMCITVMRequest",
-    "ModifiedOnUtc": "\/Date(1796244828000)\/",
+    "ModifiedOnUtc": "/Date(1796244828000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "187a8e9a-6f0e-465d-aeb0-9556dfa93b7d",

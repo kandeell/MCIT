@@ -2,9 +2,8 @@
   "Descriptor": {
     "UId": "97c023bb-33f3-41ef-94ed-59eab63e0860",
     "Name": "UsrMCITApprovedDowngradeRestorationService",
-    "ModifiedOnUtc": "\/Date(1796235377000)\/",
+    "ModifiedOnUtc": "\/Date(1796590852000)\/",
     "ManagerName": "SourceCodeSchemaManager",
-    "Caption": "MCIT Approved Downgrade Restoration Service",
-    "DependsOn": []
+    "Caption": "MCIT Approved Downgrade Restoration Service"
   }
 }

@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "d916dc15-5c1d-487d-b67a-87220e9cea69",
     "Name": "SysDetail_UsrCompletion",
-    "ModifiedOnUtc": "\/Date(1794770733000)\/",
+    "ModifiedOnUtc": "/Date(1794770733000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "363c2008-c733-407d-9b01-9e6a7cd9a77a",

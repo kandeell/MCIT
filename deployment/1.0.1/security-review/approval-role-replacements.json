@@ -1,0 +1,26 @@
+[
+  {
+    "task": "ApprovalUserTask1",
+    "property": "GS2",
+    "from": "416ccf57-b04b-49a6-a86a-180b641adf6f",
+    "to": "83f4f096-dda0-494a-af3b-4ace2de2016a"
+  },
+  {
+    "task": "ApprovalUserTask2",
+    "property": "GS2",
+    "from": "416ccf57-b04b-49a6-a86a-180b641adf6f",
+    "to": "22dc246e-b91e-43a3-8a08-c5bdb4a13986"
+  },
+  {
+    "task": "ApprovalUserTask1",
+    "property": "GS2",
+    "from": "416ccf57-b04b-49a6-a86a-180b641adf6f",
+    "to": "83f4f096-dda0-494a-af3b-4ace2de2016a"
+  },
+  {
+    "task": "ApprovalUserTask2",
+    "property": "GS2",
+    "from": "416ccf57-b04b-49a6-a86a-180b641adf6f",
+    "to": "22dc246e-b91e-43a3-8a08-c5bdb4a13986"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "SqlScript": {
+    "UId": "e938c4b6-fb07-4f1a-ba8d-be3a7baf4fe3",
+    "Name": "UsrMCITResizeRecoveryStorage",
+    "DBEngineType": 0,
+    "InstallType": 1,
+    "ModifiedOnUtc": "/Date(1796585969771)/",
+    "BackwardCompatibilityConfirmed": false,
+    "DependsOn": []
+  }
+}

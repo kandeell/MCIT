@@ -1,0 +1,22 @@
+MCIT 1.0.1 - proposed destination installation
+
+Do not run against Realese or an unspecified destination. These instructions are not evidence of an installation.
+The install may compile/reload the destination application and requires an approved maintenance window.
+
+1. Prepare a licensed, isolated Creatio 10.1.796.0-or-compatible SQL Server/.NET Framework environment. Validate the complete dependency-manifest.json against installed packages. The 133 platform packages come from the licensed compatible distribution, not from this release.
+2. Take a database backup plus matching application/package/configuration backups. Record versions, checksums and restore procedure. Keep external/business users blocked during installation and acceptance.
+3. Complete the approval-role and security review. The main preserved BPMN references trial123, which is intentionally not delivered. The separate review proposal is NOT applied automatically. Do not enable business workflow until approved destination ownership/permissions are configured.
+4. Pause destination process scheduling using supported administration during installation. After import, explicitly preserve disabled state for UsrMCITCreateFunctionalRole, UsrMCITUpdateFunctionalRole and UsrMCITDailyRestoredPointsExpiryReset. Reconcile all timer registrations before resuming approved work. Do not activate deferred jobs.
+5. Extract the release ZIP and verify checksums. Register the destination with installed clio using its approved authentication; do not put passwords in scripts or this release.
+6. Preferred supported command after approval, replacing DESTINATION with the actual registered environment:
+   clio install-application .\artifacts\MCIT-1.0.1.zip -e DESTINATION --check-compilation-errors true -r install.log
+   This is the native clio grouped package/application ZIP archive containing both custom packages. Do not upload the outer source/documentation ZIP as a native application archive.
+   Alternative sequential package installation, if selected by the destination administrator:
+   clio push-pkg .\artifacts\UsrMCIT.gz -e DESTINATION
+   clio push-pkg .\artifacts\UsrMCITUsrMCITPortal.gz -e DESTINATION
+   Keep SQL scripts, package data, constraints and validation enabled. Do not force-update all columns or continue after errors.
+7. Read the installation log. Verify both package UIDs, Type=1 and ProjectPath, application code UsrMCITUsrMCITPortal/version 1.0.1 and its associations to both packages. A fallback package-only import must not be assumed to have registered the installed application; verify through native Application Hub and use supported application registration if absent.
+8. Verify entity structures, all mandatory bindings and the five SQL scripts. NewResourceCatalogPage is after schema data (type 2); recovery/index creation is after package (type 1); grant-trigger script retains its explicit cutover guard. Never set its SESSION_CONTEXT cutover token during ordinary installation.
+9. Follow COMPILATION.txt. A successful package upload is not proof of activation.
+10. Perform POST-INSTALLATION.txt and SMOKE-TESTS.txt. Configure customer business data and approved identities separately.
+11. Only after approved security and HTTPS/VPN acceptance should another device access the application.

@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "3efef425-068f-4279-8af5-4bc89a659688",
     "Name": "SysModuleInWorkplace_UsrVirtualMachines",
-    "ModifiedOnUtc": "\/Date(1792511003000)\/",
+    "ModifiedOnUtc": "/Date(1796643358316)/",
     "InstallType": 0,
     "Schema": {
       "UId": "a8b20179-02be-4a13-8908-9fc51cb9f66d",

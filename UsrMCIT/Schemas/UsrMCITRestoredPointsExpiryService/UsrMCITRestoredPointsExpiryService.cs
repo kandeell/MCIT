@@ -395,7 +395,7 @@ SET NOCOUNT ON;
     ) a
     WHERE r.UsrContractId = @ContractId
       AND r.UsrTransactionTypeId IN (@RestorationTypeId, @TerminationRestorationTypeId)
-      AND r.UsrExpirationDate >= CONVERT(date, GETDATE())
+      AND r.UsrExpirationDate > CONVERT(date, GETDATE())
 )
 UPDATE c
 SET UsrRestoredPointsExpiring30Days = COALESCE((

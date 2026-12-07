@@ -1,4 +1,4 @@
-﻿{
+{
   "PackageData": [
     {
       "Row": [
@@ -11,7 +11,11 @@
           "Value": "UsrMCITLifecycleApprovalDispatchEnabled"
         },
         {
-          "SchemaColumnUId": "64fadca1-ab7c-4471-9d25-68599acc729b",
+          "SchemaColumnUId": "f7960a8a-1fd4-41d2-997a-fd78ea60075f",
+          "Value": "Boolean"
+        },
+        {
+          "SchemaColumnUId": "eb971f1a-dd41-4668-99aa-1f2a6b61a1b9",
           "Value": false
         },
         {
@@ -19,12 +23,8 @@
           "Value": false
         },
         {
-          "SchemaColumnUId": "eb971f1a-dd41-4668-99aa-1f2a6b61a1b9",
+          "SchemaColumnUId": "64fadca1-ab7c-4471-9d25-68599acc729b",
           "Value": false
-        },
-        {
-          "SchemaColumnUId": "f7960a8a-1fd4-41d2-997a-fd78ea60075f",
-          "Value": "Boolean"
         }
       ]
     }

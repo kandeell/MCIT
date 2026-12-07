@@ -21,7 +21,7 @@ namespace Terrasoft.Configuration
         internal static bool Enabled(UserConnection uc)
         {
             bool value;
-            return bool.TryParse(Convert.ToString(SysSettings.GetValue(uc,
+            return bool.TryParse(Convert.ToString(Terrasoft.Core.Configuration.SysSettings.GetValue(uc,
                 "UsrMCITVMGrantSyncEnabled")), out value) && value;
         }
 
@@ -58,7 +58,7 @@ if (!Enabled(uc))
 
 log.Info("MCIT dispatcher: runtime setting enabled.");
 			Guid systemId;
-            if (!Guid.TryParse(Convert.ToString(SysSettings.GetValue(uc,
+            if (!Guid.TryParse(Convert.ToString(Terrasoft.Core.Configuration.SysSettings.GetValue(uc,
                     "SystemUser")), out systemId) ||
                 uc.CurrentUser == null || uc.CurrentUser.Id != systemId)
                 throw new UnauthorizedAccessException("VM grant dispatcher requires SystemUser.");

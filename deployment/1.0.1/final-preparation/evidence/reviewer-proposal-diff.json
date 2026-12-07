@@ -1,0 +1,25 @@
+{
+  "status": "UNAPPLIED",
+  "differences": [
+    {
+      "path": "/MetaData/Schema/BK15/31/GT1/GS2",
+      "before": "[#Lookup.1f424900-3d1a-4ffe-badd-a76e62ed952b.416ccf57-b04b-49a6-a86a-180b641adf6f#]",
+      "proposed": "[#Lookup.1f424900-3d1a-4ffe-badd-a76e62ed952b.83f4f096-dda0-494a-af3b-4ace2de2016a#]"
+    },
+    {
+      "path": "/MetaData/Schema/BK15/55/GT1/GS2",
+      "before": "[#Lookup.1f424900-3d1a-4ffe-badd-a76e62ed952b.416ccf57-b04b-49a6-a86a-180b641adf6f#]",
+      "proposed": "[#Lookup.1f424900-3d1a-4ffe-badd-a76e62ed952b.22dc246e-b91e-43a3-8a08-c5bdb4a13986#]"
+    },
+    {
+      "path": "/MetaData/Schema/BK4/6/BP2/6/L8/GS2",
+      "before": "[#Lookup.1f424900-3d1a-4ffe-badd-a76e62ed952b.416ccf57-b04b-49a6-a86a-180b641adf6f#]",
+      "proposed": "[#Lookup.1f424900-3d1a-4ffe-badd-a76e62ed952b.83f4f096-dda0-494a-af3b-4ace2de2016a#]"
+    },
+    {
+      "path": "/MetaData/Schema/BK4/9/BP2/6/L8/GS2",
+      "before": "[#Lookup.1f424900-3d1a-4ffe-badd-a76e62ed952b.416ccf57-b04b-49a6-a86a-180b641adf6f#]",
+      "proposed": "[#Lookup.1f424900-3d1a-4ffe-badd-a76e62ed952b.22dc246e-b91e-43a3-8a08-c5bdb4a13986#]"
+    }
+  ]
+}

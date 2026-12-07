@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "e9c569f6-a2cf-4983-911f-147baceab089",
     "Name": "SysDetail_UsrProvisioning",
-    "ModifiedOnUtc": "\/Date(1794769455000)\/",
+    "ModifiedOnUtc": "/Date(1794769455000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "363c2008-c733-407d-9b01-9e6a7cd9a77a",

@@ -1,0 +1,19 @@
+{
+  "status": "PROPOSED FOR REVIEW ONLY; NOT INSTALLED OR ACTIVATED",
+  "principles": ["No users, passwords or memberships included", "Resolve actual destination role IDs before application", "Populate and verify scoped grants before enabling record administration", "Do not rely on UI visibility as authorization", "No broad All employees allow-grants", "Ledger immutability requires trusted-write enforcement in addition to object permissions"],
+  "roles": ["MCIT Request Creator", "TE Financial Reviewer", "TE Technical Reviewer", "TE VM Lifecycle Operator", "Approved MCIT Administrator"],
+  "objects": [
+    {"name":"UsrVMRequest","proposal":"Request creator: create/read/edit own eligible drafts and correction requests within assigned scope; reviewers/operators: scoped read plus only authorized workflow transitions; no ordinary delete"},
+    {"name":"UsrVMRequestItem","proposal":"Creator: edit eligible draft items through existing validation; reviewers/operators: scoped read; protect submitted snapshots"},
+    {"name":"UsrRequestApproval","proposal":"Assigned TE reviewer: scoped read and authorized native decision; protect outcome/actor/stage/request correlation; creator read only"},
+    {"name":"Activity","proposal":"Assigned/claimed authorized operator or reviewer only; preserve native owner/role checks and immutable confirmation evidence; no broad new grants"},
+    {"name":"UsrVirtualMachine","proposal":"Scoped read for permitted users; lifecycle writes only through existing authorized native execution/service paths; prohibit ordinary deletion"},
+    {"name":"UsrMCITContract","proposal":"Scoped read; approved finance/admin create/configure according to current workflow and history guards"},
+    {"name":"UsrFinancialTransaction","proposal":"Scoped inquiry/export; trusted authorized posting only; ordinary insert/update/delete denied. Reconcile existing service append-right demand with a trusted-write guard before activation"},
+    {"name":"UsrPointTransaction","proposal":"Scoped inquiry/export; trusted allocation/restoration/expiry only; ordinary insert/update/delete denied. Test legacy/native posting routes before activation"},
+    {"name":"UsrPointAllocation","proposal":"Trusted allocation service writes only; scoped inquiry; no ordinary mutation/deletion"},
+    {"name":"UsrMCITRole and permission/scope entities","proposal":"Approved administrator only for configuration writes; deny reviewer/operator administration; preserve change audit"}
+  ],
+  "cutoverOrder": ["Approve ownership and role matrix", "Configure genuine destination identities/licenses/memberships", "Apply role-only native object/operation/workplace permissions through supported tools", "Populate contract/project/authority grants and verify relationships", "Implement/review trusted ledger mutation protection without breaking existing routes", "Enable native record/object/column switches and permission extensions only after authorization", "Run cross-scope and direct API negative tests", "Approve external-device access"],
+  "mandatoryTests": ["Requester cannot read Contract B requests/VMs/ledgers", "Reviewer cannot approve outside assigned stage/scope", "Operator cannot reuse another request's Activity", "Ordinary SDK/DataService cannot forge or amend ledger postings", "Duplicate/concurrent posting leaves consistent balances", "Changing permissions takes effect server-side", "No deferred flag or scheduler activates accidentally"]
+}

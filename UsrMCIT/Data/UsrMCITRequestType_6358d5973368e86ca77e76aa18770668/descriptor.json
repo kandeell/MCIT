@@ -1,28 +1,14 @@
-﻿{
+{
   "Descriptor": {
     "UId": "6358d597-3368-e86c-a77e-76aa18770668",
     "Name": "UsrMCITRequestType_6358d5973368e86ca77e76aa18770668",
-    "ModifiedOnUtc": "\/Date(1793739298000)\/",
+    "ModifiedOnUtc": "/Date(1796642542446)/",
     "InstallType": 0,
     "Schema": {
       "UId": "7210209d-58d5-47f2-a7b6-b85284ad4dac",
       "Name": "UsrMCITRequestType"
     },
     "Columns": [
-      {
-        "ColumnUId": "736c30a7-c0ec-4fa9-b034-2552b319b633",
-        "IsForceUpdate": false,
-        "IsKey": false,
-        "ColumnName": "Name",
-        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
-      },
-      {
-        "ColumnUId": "9928edec-4272-425a-93bb-48743fee4b04",
-        "IsForceUpdate": false,
-        "IsKey": false,
-        "ColumnName": "ModifiedOn",
-        "DataTypeValueUId": "d21e9ef4-c064-4012-b286-fa1a8171da44"
-      },
       {
         "ColumnUId": "9e53fd7c-dde4-4502-a64c-b9e34148108b",
         "IsForceUpdate": false,
@@ -38,11 +24,53 @@
         "DataTypeValueUId": "23018567-a13c-4320-8687-fd6f9e3699bd"
       },
       {
-        "ColumnUId": "e80190a5-03b2-4095-90f7-a193a960adee",
+        "ColumnUId": "736c30a7-c0ec-4fa9-b034-2552b319b633",
         "IsForceUpdate": false,
         "IsKey": false,
-        "ColumnName": "CreatedOn",
-        "DataTypeValueUId": "d21e9ef4-c064-4012-b286-fa1a8171da44"
+        "ColumnName": "Name",
+        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
+      },
+      {
+        "ColumnUId": "f66c9ba4-ee17-50fc-3e26-19b787e7164a",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrActive",
+        "DataTypeValueUId": "90b65bf8-0ffc-4141-8779-2420877af907"
+      },
+      {
+        "ColumnUId": "e06a2101-fddb-518d-56a1-31a006cf426c",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrArabicName",
+        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
+      },
+      {
+        "ColumnUId": "d764a29e-f69e-5d1c-0a04-62f0ee3ad4ae",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrCode",
+        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
+      },
+      {
+        "ColumnUId": "06b9b5d6-337e-1f4b-d6c8-dfe43794db46",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrName",
+        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
+      },
+      {
+        "ColumnUId": "12e41f3d-17b7-fdb8-29db-30a6d6c0681f",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrParent",
+        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
+      },
+      {
+        "ColumnUId": "f2b85529-bff0-9862-b4eb-c6015813d919",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "UsrSortOrder",
+        "DataTypeValueUId": "6b6b74e2-820d-490e-a017-2b73d4ccf2b0"
       }
     ]
   }

@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "b42f5065-7164-450e-a67b-a29029b6d2e5",
     "Name": "SysModuleEntity_UsrMyTasksNav",
-    "ModifiedOnUtc": "\/Date(1795356315000)\/",
+    "ModifiedOnUtc": "/Date(1796643358253)/",
     "InstallType": 0,
     "Schema": {
       "UId": "9c762665-90ad-497b-ac4b-45bb729630a1",

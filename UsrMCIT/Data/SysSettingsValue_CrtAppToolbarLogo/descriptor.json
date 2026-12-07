@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "2e48453e-1a55-d30a-0537-33f46521d454",
     "Name": "SysSettingsValue_CrtAppToolbarLogo",
-    "ModifiedOnUtc": "\/Date(1792497455000)\/",
+    "ModifiedOnUtc": "/Date(1792497455000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "951b2bbb-0ba3-4049-9a29-b5d4c0b6d50f",
@@ -52,13 +52,6 @@
         "DataTypeValueUId": "b295071f-7ea9-4e62-8d1a-919bf3732ff2"
       },
       {
-        "ColumnUId": "9928edec-4272-425a-93bb-48743fee4b04",
-        "IsForceUpdate": false,
-        "IsKey": false,
-        "ColumnName": "ModifiedOn",
-        "DataTypeValueUId": "d21e9ef4-c064-4012-b286-fa1a8171da44"
-      },
-      {
         "ColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
         "IsForceUpdate": false,
         "IsKey": false,
@@ -85,13 +78,6 @@
         "IsKey": false,
         "ColumnName": "IntegerValue",
         "DataTypeValueUId": "6b6b74e2-820d-490e-a017-2b73d4ccf2b0"
-      },
-      {
-        "ColumnUId": "e80190a5-03b2-4095-90f7-a193a960adee",
-        "IsForceUpdate": false,
-        "IsKey": false,
-        "ColumnName": "CreatedOn",
-        "DataTypeValueUId": "d21e9ef4-c064-4012-b286-fa1a8171da44"
       },
       {
         "ColumnUId": "f1bc0b27-2c46-4cae-ad23-3b8940587d4f",

@@ -48,6 +48,11 @@ namespace Terrasoft.Configuration
         {
             base.OnInserting(sender, e);
             var vm = (Entity)sender;
+            if (vm.GetTypedColumnValue<Guid>("UsrSourceRequestItemId") != Guid.Empty &&
+                (String.IsNullOrWhiteSpace(vm.GetTypedColumnValue<string>("UsrName")) ||
+                 String.IsNullOrWhiteSpace(vm.GetTypedColumnValue<string>("UsrInfrastructureId"))))
+                throw new InvalidOperationException(
+                    "Verified VM hostname and infrastructure identifier are required before creating a provisioned VM.");
             if (vm.GetTypedColumnValue<bool>(ConfirmColumn))
             {
                 throw new InvalidOperationException(

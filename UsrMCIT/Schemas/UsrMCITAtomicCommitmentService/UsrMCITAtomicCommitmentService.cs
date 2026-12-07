@@ -482,6 +482,19 @@ SELECT @Result")
                         throw new InvalidOperationException("Completed downgrade differs from VM inventory.");
                     if(newCpu>=currentCpu && newRam>=currentRam && newStorage>=currentStorage)
                         throw new InvalidOperationException("Downgrade does not reduce any resource.");
+                    // Marked lifecycle requests must use the dedicated restoration service.
+                    // Do not let the legacy base-only path mutate inventory without evidence.
+                    if (new CustomQuery(_uc, @"
+SELECT COUNT(*) FROM dbo.UsrVMRequest WITH(UPDLOCK,HOLDLOCK)
+WHERE Id=@Request AND (
+    UsrLifecycleAction IN (N'upgrade', N'downgrade')
+    OR UsrLifecycleDetails LIKE N'%VM_LIFECYCLE_V5_DRAFT%'
+)")
+                            .WithParameter("Request", requestId)
+                            .ExecuteScalar<int>(db) != 0)
+                        throw new UnauthorizedAccessException(
+                            "Lifecycle downgrade requires the dedicated confirmed restoration route.");
+
                     int changed=new CustomQuery(_uc,@"
 UPDATE dbo.UsrVirtualMachine
 SET UsrCPU=@Cpu,UsrRAMGB=@Ram,UsrStorageGB=@Storage,
@@ -519,9 +532,17 @@ WHERE Id=@VmId AND UsrContractId=@ContractId AND UsrStatusId=@ActiveVmStatus
                 vmId,itemId,authorizedContractId,true,true);
         }
 
+        // The normal lifecycle workflow supplies the exact native execution Activity.
+        public bool CommitApprovedLifecycleUpgrade(Guid requestId, Guid initiatingContactId,
+            Guid vmId, Guid itemId, Guid authorizedContractId, Guid confirmationActivityId) {
+            return CommitApprovedResizeCore(requestId,initiatingContactId,
+                vmId,itemId,authorizedContractId,true,true,confirmationActivityId);
+        }
+
         private bool CommitApprovedResizeCore(Guid requestId, Guid initiatingContactId,
             Guid vmId, Guid itemId, Guid allowedTestContractId,
-            bool allowMonetaryCharges, bool includeConfiguredAddOns) {
+            bool allowMonetaryCharges, bool includeConfiguredAddOns,
+            Guid? confirmationActivityId = null) {
             if (requestId == Guid.Empty || initiatingContactId == Guid.Empty ||
                 vmId == Guid.Empty || itemId == Guid.Empty || allowedTestContractId==Guid.Empty ||
                 _uc.CurrentUser == null || _uc.CurrentUser.ContactId != initiatingContactId)
@@ -930,6 +951,75 @@ WHERE UsrRequestId=@RequestId AND UsrRequestItemId=@ItemId
                         "SELECT UsrResizeAdditionalPointsPreview FROM dbo.UsrVMRequest WHERE Id=@RequestId")
                         .WithParameter("RequestId",requestId).ExecuteScalar<decimal>(db))
                         throw new InvalidOperationException("Resize points differ from approved delta.");
+                    if (statusId == Completed)
+                        throw new InvalidOperationException(
+                            "Completed resize cannot create new postings.");
+
+                    // Legacy base-only resize callers cannot post marked lifecycle requests.
+                    if (!includeConfiguredAddOns &&
+                        new CustomQuery(_uc, @"
+SELECT COUNT(*) FROM dbo.UsrVMRequest WITH(UPDLOCK,HOLDLOCK)
+WHERE Id=@Request AND (
+    UsrLifecycleAction IN (N'upgrade', N'downgrade')
+    OR UsrLifecycleDetails LIKE N'%VM_LIFECYCLE_V5_DRAFT%'
+)")
+                            .WithParameter("Request", requestId)
+                            .ExecuteScalar<int>(db) != 0)
+                        throw new UnauthorizedAccessException(
+                            "Lifecycle requests require the dedicated confirmed execution route.");
+
+                    if (includeConfiguredAddOns) {
+                        if (!confirmationActivityId.HasValue ||
+                            confirmationActivityId.Value == Guid.Empty)
+                            throw new UnauthorizedAccessException(
+                                "Verified lifecycle Activity is required.");
+
+                        var confirmed = new CustomQuery(_uc, @"
+SELECT COUNT(*)
+FROM dbo.Activity a WITH(UPDLOCK,HOLDLOCK)
+JOIN dbo.UsrVMRequest r ON r.Id=a.UsrMCITVMRequestId
+JOIN dbo.UsrVirtualMachine v ON v.Id=r.UsrTargetVirtualMachineId
+WHERE a.Id=@Activity
+ AND r.Id=@Request AND r.UsrLifecycleAction=N'upgrade'
+ AND r.UsrContractId=@Contract
+ AND v.Id=@VM AND v.UsrContractId=r.UsrContractId
+ AND v.UsrProjectId=r.UsrProjectId AND v.UsrAccountId=r.UsrAccountId
+ AND a.StatusId=@ActivityCompleted AND a.ResultId=@Successful
+ AND a.OwnerRoleId=@Role
+ AND a.UsrMCITConfirmationActorId IS NOT NULL
+ AND a.UsrMCITConfirmationActorId<>@Empty
+ AND a.UsrMCITConfirmationOn IS NOT NULL
+ AND (a.OwnerId IS NULL OR a.OwnerId=@Empty
+      OR a.OwnerId=a.UsrMCITConfirmationActorId)
+ AND EXISTS (
+     SELECT 1 FROM dbo.SysAdminUnit u
+     JOIN dbo.SysUserInRole m ON m.SysUserId=u.Id
+     JOIN dbo.SysAdminUnit opRole ON opRole.Id=m.SysRoleId
+     WHERE u.ContactId=a.UsrMCITConfirmationActorId
+       AND u.Active=1 AND u.SysAdminUnitTypeValue=4
+       AND m.SysRoleId=@Role AND opRole.Active=1
+ )
+ AND NOT EXISTS (
+     SELECT 1 FROM dbo.Activity other WITH(UPDLOCK,HOLDLOCK)
+     WHERE other.UsrMCITVMRequestId=@Request AND other.Id<>@Activity
+       AND other.UsrMCITConfirmationActorId IS NOT NULL
+       AND other.UsrMCITConfirmationActorId<>@Empty
+ )")
+                            .WithParameter("Activity", confirmationActivityId.Value)
+                            .WithParameter("Request", requestId)
+                            .WithParameter("VM", vmId)
+                            .WithParameter("Contract", contractId)
+                            .WithParameter("Empty", Guid.Empty)
+                            .WithParameter("ActivityCompleted", new Guid("4BDBB88F-58E6-DF11-971B-001D60E938C6"))
+                            .WithParameter("Successful", new Guid("632AFDD2-F616-4EA6-87D2-8ED38EED8AFF"))
+                            .WithParameter("Role", new Guid("A2C5BBB3-76CC-45AD-9BB5-9D11668F4B18"))
+                            .ExecuteScalar<int>(db);
+
+                        if (confirmed != 1)
+                            throw new UnauthorizedAccessException(
+                                "Lifecycle execution confirmation is missing, invalid or ambiguous.");
+                    }
+
                     // The approved manual execution has already been confirmed.
                     // Points Consumption requires Provisioned; make that state
                     // visible on this same connection and transaction before
@@ -950,7 +1040,7 @@ WHERE Id=@ItemId AND UsrRequestId=@RequestId
                     }
                     var required=newPoints-oldPoints;
                     var result=points.PostConsumptionWithinTransaction(db,contractId,requestId,
-                        itemId,vmId,itemId,required,true);
+                        itemId,vmId,itemId,required,true,includeConfiguredAddOns);
                     if(!result.Success) throw new InvalidOperationException("Resize points were not committed.");
                     if(financialCount==0 && approvedMonetaryDelta>0) {
                         var inserted=new CustomQuery(_uc,@"

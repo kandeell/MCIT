@@ -1,0 +1,52 @@
+MCIT 1.0.1 - consolidated deployment preparation report
+Prepared 2026-12-07. Status: offline release candidate; NOT deployed or accepted on a destination.
+
+ARTIFACTS
+MCIT-Deployment-1.0.1.zip: complete portable source/documentation bundle. Extract into an ordinary Windows workspace; no Creatio installation is needed just to inspect it. Do not upload this outer ZIP to Creatio.
+artifacts/MCIT-1.0.1.zip: native clio installable grouped package archive.
+artifacts/UsrMCIT.gz and artifacts/UsrMCITUsrMCITPortal.gz: matching native individual package archives.
+packages/: both prepared source packages, including all 321 schemas, resources, five SQL scripts and 226 reference bindings containing 468 base rows.
+RELEASE-MANIFEST.json and SHA256SUMS.txt: per-file sizes/hashes. The outer ZIP has a separate .sha256 sidecar. VERIFY-RELEASE.ps1 provides optional read-only integrity verification under your organization's script policy.
+security-review/: UNAPPLIED corrections, separated from mandatory package data.
+
+PRESERVATION AND RESOLVED OMISSIONS
+The live Realese filesystem, not the older repository, was used as primary source. All 58 differences across 32 schemas were captured. All 321 schema metadata files and existing schema/package UIDs are preserved. All 84 entities, 43 processes, 127 client units, 31 backend schemas, 34 add-ons, 2 DCMs and both additional C# files are included.
+Missing points transaction types, lifecycle operator role, decommission permission/grant, seven system-setting pairs, Activity references and approved resource/OS references were prepared. Duplicate bindings were consolidated; source users, trial-role seeds, source audit identities, customer/test/history records were excluded from mandatory data.
+Missing Financial Review, My Tasks and Point Expiry registrations, a module entity and nine workplace placements were added; existing navigation was reconciled.
+The original recovery-storage SQL UID/body and both existing recovery tables are preserved without activation. Required existing expiry/termination unique indexes have an idempotent deployment script. The resource-catalog script now runs after bound data. Original guarded VM grant triggers remain guarded.
+Application metadata now identifies both actual package UIDs and release 1.0.1, with minimum build 10.1.796.0.
+Three release-only source files received explicit native namespace qualifications; no new business behavior was added.
+
+VALIDATION
+33 backend/additional source files passed offline compilation against installed platform references. This is not a clean-destination build.
+117 JavaScript units, 10 mobile JSON definitions, 7,136 XML resources and six project XML files passed parsing. Static binding/identity/dependency checks reported zero errors with explicit deployment gates.
+Native archives were extracted using clio; all 11,337 packaged files matched the prepared source byte-for-byte. The portable bundle is independently checked against every included file hash during creation.
+No destination installation, SQL execution, native compilation/activation, workflow, security, financial or second-device runtime acceptance was performed. No infrastructure execution evidence was fabricated. Outstanding SRS work remains outside this release preparation.
+
+DESTINATION REQUIREMENTS AND INSTALLATION ORDER
+Use a licensed Creatio 10.1.796.0 or validated compatible SQL Server/.NET Framework environment. Validate all 133 platform prerequisites in dependency-manifest.json; those licensed platform packages are not redistributed here.
+Custom order: UsrMCIT, then UsrMCITUsrMCITPortal. Prefer the grouped native archive through the supported installer.
+Before installation, name the authorized destination, take matching database/application/configuration backups, approve the maintenance window and complete the role/security/scheduler review. Keep business users blocked until acceptance. Do not target Realese as part of this preparation.
+After extracting the outer bundle and verifying its checksums, register the real destination securely in clio. From the extracted bundle root, the proposed authorized command is:
+  clio install-application .\artifacts\MCIT-1.0.1.zip -e DESTINATION --check-compilation-errors true -r install.log
+DESTINATION is a placeholder for the approved registered environment. Never put credentials in this document or source package.
+Inspect installation/compilation logs, both package identities, application association/version, entity structures, reference data and all five SQL scripts. Follow INSTALLATION.txt, COMPILATION.txt, POST-INSTALLATION.txt and SMOKE-TESTS.txt. Do not assume package upload means runtime acceptance; do not repeatedly compile or restart IIS as a precaution.
+Use VERIFY-POST-INSTALL.sql for supporting read-only checks. Configure genuine contracts/rates, users/licenses, role memberships and project/contract scopes separately. Apply only reviewed process scheduling state.
+
+REMAINING BLOCKERS AND USER/ADMINISTRATOR ACTIONS
+1. Approve destination financial/technical reviewer mapping. The preserved main approval BPMN still references excluded trial123; four exact proposed replacements and two empty reviewer-role bindings are separate, not installed. Workflow use is blocked until approved mapping is applied and tested.
+2. Approve native object/record/column/operation/Activity/scope permissions and ledger protection corrections. Deferred security cutover is not active. This is a blocker to safe non-administrator business access; HTTPS alone does not resolve it.
+3. Reconcile the three disabled processes and all timers using destination-process-state.json before resuming scheduling. Both UsrMCITLifecycleApprovalDispatchEnabled and UsrMCITVMGrantSyncEnabled must remain false until separately approved.
+4. Specify and authorize the destination, installation/compilation/activation window, backup/rollback owner and acceptance users. A clean-target install and controlled runtime/security tests remain required.
+5. Approve private hostname/DNS, trusted HTTPS certificate, scoped firewall/VPN and authentication/session configuration. The current shared IIS site must not expose its unrelated Creatio applications. No IIS/network/security changes were applied.
+6. Complete the second-device smoke test and record genuine evidence, including denial across scopes and inaccessible database/Redis ports. Genuine infrastructure provisioning confirmation remains a separate operator obligation wherever a workflow requires it.
+No Git changes/push are included or required to inspect this release.
+
+OTHER-DEVICE ACCESS
+Clients need only an approved browser and internal/VPN connectivity. SQL Server, Redis and Creatio stay centralized; database/Redis must not be reachable directly from client networks.
+After an administrator configures the approved private DNS/certificate/HTTPS binding and permissions, use:
+  https://<approved-private-hostname>/Realese/
+The normal shell after login is /Realese/0/Shell/. The hostname is intentionally unspecified; do not treat the currently observed HTTP address as production-ready. For a destination with another application alias, use that alias as configured by its administrator. Follow SECURE-DEVICE-ACCESS.txt.
+
+SOURCE-ENVIRONMENT OBSERVATION
+One generated live file, UsrMCIT/Files/UsrMCIT.csproj, changed during the native export attempt, consistent with project-reference regeneration. The other 11,315 captured source/resource files were unchanged. Both versions and their difference were retained privately; the current live project is in the release. No direct restoration/write to that live file was performed. No live schema, business-record, setting or permission changes, live compilation, IIS restart, historical-record modifications or Git changes were directly applied. REQ-2026-0066 was untouched.

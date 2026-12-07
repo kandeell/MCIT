@@ -159,7 +159,7 @@ IF @r < 0 THROW 51000, 'Role configuration is busy. Retry shortly.', 1;").Execut
                         if (!anchor.FetchFromDB(AllEmployees))
                             throw new InvalidOperationException("The native All employees anchor is missing.");
                         native.SetDefColumnValues(); native.Id = nativeId; native.Name = name;
-                        native.SysAdminUnitTypeValue = SysAdminUnitType.FunctionalRole;
+                        native.SysAdminUnitTypeValue = Terrasoft.Core.DB.SysAdminUnitType.FunctionalRole;
                         native.ConnectionType = UserType.General; native.ParentRoleId = AllEmployees;
                     }
                     if (!exists || native.Name != name || native.Active != active)

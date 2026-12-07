@@ -1,0 +1,30 @@
+{
+  "PackageData": [
+    {
+      "Row": [
+        {
+          "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+          "Value": "6aa06338-d623-4081-a7d2-98972423ba99"
+        },
+        {
+          "SchemaColumnUId": "a64eb826-4dc1-45fb-a5ac-d768275eb719",
+          "Value": "ff3cb3b9-9ba5-47ef-955d-00c95aea214b",
+          "DisplayValue": "Confirm VM Decommissioning"
+        },
+        {
+          "SchemaColumnUId": "423b165f-9759-437b-b532-95ef1b78063b",
+          "Value": "a2c5bbb3-76cc-45ad-9bb5-9d11668f4b18",
+          "DisplayValue": "TE VM Lifecycle Operator"
+        },
+        {
+          "SchemaColumnUId": "e1f978af-3b07-4c9f-a422-c6170cd1b1a4",
+          "Value": true
+        },
+        {
+          "SchemaColumnUId": "9d032101-3db5-4bba-ab16-294104cd15ad",
+          "Value": 0
+        }
+      ]
+    }
+  ]
+}

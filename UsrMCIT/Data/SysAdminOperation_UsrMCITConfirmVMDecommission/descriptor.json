@@ -1,0 +1,42 @@
+{
+  "Descriptor": {
+    "UId": "ce3ad85a-be1d-4b5c-9f8d-c0d770197fa2",
+    "Name": "SysAdminOperation_UsrMCITConfirmVMDecommission",
+    "ModifiedOnUtc": "/Date(1796642542446)/",
+    "InstallType": 0,
+    "Schema": {
+      "UId": "c8fd2fd0-1f44-48c7-84e4-045250b9a638",
+      "Name": "SysAdminOperation"
+    },
+    "Columns": [
+      {
+        "ColumnUId": "2aec9cef-232e-413a-9a5a-9ddde2e8a2af",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "Code",
+        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
+      },
+      {
+        "ColumnUId": "9e53fd7c-dde4-4502-a64c-b9e34148108b",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "Description",
+        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
+      },
+      {
+        "ColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
+        "IsForceUpdate": false,
+        "IsKey": true,
+        "ColumnName": "Id",
+        "DataTypeValueUId": "23018567-a13c-4320-8687-fd6f9e3699bd"
+      },
+      {
+        "ColumnUId": "736c30a7-c0ec-4fa9-b034-2552b319b633",
+        "IsForceUpdate": false,
+        "IsKey": false,
+        "ColumnName": "Name",
+        "DataTypeValueUId": "ddb3a1ee-07e8-4d62-b7a9-d0e618b00fbd"
+      }
+    ]
+  }
+}

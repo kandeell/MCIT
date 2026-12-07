@@ -1,8 +1,8 @@
-﻿{
+{
   "Descriptor": {
     "UId": "6b8d30d2-5b0e-4a0a-9107-2d67d1c4e60b",
     "Name": "SysImage_SectionIcon_UsrMCITPortalUserAccess",
-    "ModifiedOnUtc": "\/Date(1792741324000)\/",
+    "ModifiedOnUtc": "/Date(1792741324000)/",
     "InstallType": 0,
     "Schema": {
       "UId": "93986bfe-2dbd-46bc-9bf9-d03dfefbf3b8",

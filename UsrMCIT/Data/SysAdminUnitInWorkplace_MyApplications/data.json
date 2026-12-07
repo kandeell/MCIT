@@ -1,4 +1,4 @@
-﻿{
+{
   "PackageData": [
     {
       "Row": [
@@ -13,16 +13,8 @@
           "DisplayValue": "My applications"
         },
         {
-          "SchemaColumnUId": "9928edec-4272-425a-93bb-48743fee4b04",
-          "Value": "\/Date(1791930677050+0300)\/"
-        },
-        {
           "SchemaColumnUId": "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
           "Value": "a877c58b-00e9-4d30-b9bc-56a9fc9a7752"
-        },
-        {
-          "SchemaColumnUId": "e80190a5-03b2-4095-90f7-a193a960adee",
-          "Value": "\/Date(1791930673341+0300)\/"
         }
       ]
     }
