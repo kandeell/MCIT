@@ -1,6 +1,0 @@
-Mandatory seeds: status/type IDs, native result/status definitions, approved resource-type definitions, OS/environment/network/pricing references, screen/report definitions, operator role/operation grant, MCIT setting pairs and app/section/workplace registrations. Existing translations remain where provided; newly supplemented reference translations are verified in en-US, not invented in other languages.
-Business configuration: destination role matrices, reviewer memberships, catalog/add-on configuration, thresholds and approved effective rates.
-Customer-specific: authorities, projects, contracts, rate/configuration versions and user scopes. No existing customer contracts or transactions are mandatory seeds.
-Environment-specific: AD/VPN, licenses, execution principal, SMTP, certificates, DNS, application/backend connectivity and scheduler state.
-Historical: requests, approvals, Activities, VMs, ledgers, allocations and audit events are not reference data and are not seeded.
-Development/demo: trial123, source trial/test roles and three non-production resource entries are excluded. Test/repair process definitions remain preserved as requested; do not execute or expose them casually.

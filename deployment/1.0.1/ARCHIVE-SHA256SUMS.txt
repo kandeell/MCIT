@@ -1,5 +1,0 @@
-9fbd1b1f93a382997e3de6ae816e04062bb229d839d28995eea259700da2c866  MCIT-Deployment-1.0.1.zip
-4aa5cc16ec2daa794da31d796a11a64610fa7566cd30bf4e6de88fe4fd3fb07a  MCIT-1.0.1-Final-Deployment-Preparation.zip
-d56257ebfe66729edb4f47ed8ca01b4de365ae666a263fd8828133d7027386c8  artifacts/MCIT-1.0.1.zip
-b5109301c87fc11abad661289be1218b9d6aecd41dfe01db85c9fae48a57f776  artifacts/UsrMCIT.gz
-0d5974ec77f545a96e7c82c45d68d6f76cf0b9ed08f138e510e04c6577e44e37  artifacts/UsrMCITUsrMCITPortal.gz

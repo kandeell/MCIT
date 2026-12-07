@@ -1,7 +1,0 @@
-Backup and rollback
-
-Before installation: back up destination SQL database, application files/packages, configuration and security/feature state. Record versions and archive SHA-256 values. Verify backup accessibility and rehearse restoration on an authorized isolated target. Keep credentials out of release files.
-Do not rely on package uninstall as a rollback: this release includes database structures and reference identities. Preserve historical transaction data.
-On installation, compilation or smoke-test failure: stop rollout, keep user access blocked, collect native install/compile logs, and choose the approved coordinated database/application restore point. Do not drop tables or delete historical rows as an improvised recovery.
-After data entry begins, coordinate downtime and data reconciliation before restoring an older backup. Validate package/assembly/database alignment, protected flags, role/scope state and application access before reopening service.
-No backup or restore was executed during preparation.
